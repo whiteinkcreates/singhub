@@ -93,3 +93,24 @@ test('venue descriptions stay synchronized with November verified karaoke nights
   assert.match(bySlug(slug)?.source_3||'',/direct email|Operations email|GM direct email/);
  }
 });
+
+test("Urban MO's Sunday 6-10 karaoke is discoverable without inventing a rotating KJ",()=>{
+ const venue=venues.find(v=>v.slug==="urban-mos-bar-grill");
+ assert.ok(venue);
+ assert.equal(venue.karaoke_day,"Sunday");
+ assert.equal(venue.start_time,"6:00 PM");
+ assert.equal(venue.end_time,"10:00 PM");
+ assert.equal(venue.host_name,"");
+ assert.match(venue.description,/rotating hosts/i);
+ const current=events.filter(e=>e.venue_slug==="urban-mos-bar-grill");
+ const weekly=current.filter(e=>e.event_id==="weekly-urban-mos-bar-grill-sunday");
+ assert.equal(weekly.length,1);
+ assert.equal(weekly[0].active_status,"active");
+ assert.equal(weekly[0].host_id,"");
+ assert.equal(weekly[0].host_name,"");
+ assert.equal(weekly[0].karaoke_day,"Sunday");
+ assert.equal(weekly[0].start_time,"6:00 PM");
+ assert.equal(weekly[0].end_time,"10:00 PM");
+ assert.ok(!current.some(e=>e.event_id.startsWith("niko-urban-mos-bar-grill-2026-12")));
+ assert.equal(current.filter(e=>e.event_id.startsWith("niko-urban-mos-bar-grill-2026-11")).length,3);
+});
