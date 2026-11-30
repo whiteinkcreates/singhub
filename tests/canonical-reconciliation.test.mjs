@@ -114,3 +114,18 @@ test("Urban MO's Sunday 6-10 karaoke is discoverable without inventing a rotatin
  assert.ok(!current.some(e=>e.event_id.startsWith("niko-urban-mos-bar-grill-2026-12")));
  assert.equal(current.filter(e=>e.event_id.startsWith("niko-urban-mos-bar-grill-2026-11")).length,3);
 });
+
+test("Hennessey's La Jolla Thursday 9 PM-1 AM is weekly, not the historical twice-monthly August exception",()=>{
+ const venue=venues.find(v=>v.slug==="hennesseys-la-jolla");
+ const rows=events.filter(event=>event.venue_slug==="hennesseys-la-jolla");
+ assert.ok(venue);
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].event_id,"event-0024");
+ assert.equal(rows[0].karaoke_day,"Thursday");
+ assert.equal(rows[0].start_time,"9:00 PM");
+ assert.equal(rows[0].end_time,"1:00 AM");
+ assert.equal(rows[0].recurring,"TRUE");
+ assert.equal(rows[0].active_status,"active");
+ assert.match(venue.description,/every Thursday/);
+ assert.doesNotMatch(venue.description,/twice.monthly/i);
+});
