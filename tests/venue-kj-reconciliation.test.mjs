@@ -54,7 +54,7 @@ for(const sheet of [false,true])test(`confirmed Rodney identity attaches Hearth 
     assert.ok(!hosts.some(host=>host.hostId==='james'));
     const company=gigs(hosts.find(host=>host.hostId==='all-mic-long'));
     for(const venue of ['gingers','tonys-martini-bar','kaminskis-sports-lounge'])assert.ok(company.some(gig=>gig.venueId===venue));
-    assert.ok(!company.some(gig=>gig.venueId==='hennesseys-la-jolla'), 'twice-monthly event must not appear on a weekly share card');
+    assert.ok(company.some(gig=>gig.venueId==='hennesseys-la-jolla'), 'confirmed weekly Thursday event belongs on All Mic Long share card pending direct host recheck');
     const harvest=gigs(hosts.find(host=>host.hostId==='dj-harvest'));
     assert.ok(!harvest.some(gig=>gig.venueId==='joycees-cocktails'), 'alternating Wednesdays must not look weekly');
     const bryon=gigs(hosts.find(host=>host.hostId==='bryon-bea'));
