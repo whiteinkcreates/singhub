@@ -1,8 +1,8 @@
 {
   "barlando": {
     "enabled": true,
-    "tagline": "Great food, cold drinks, good vibes, and karaoke every Friday.",
-    "about": "BarLando is a Rolando neighborhood bar and barbecue spot building a bigger nightlife identity around food, drinks, games, community events, and Friday karaoke.",
+    "tagline": "Thursday trivia at 7 PM, karaoke at 9 PM, and Rolando bar bites.",
+    "about": "BarLando is a Rolando neighborhood bar with food, drinks, pool, and live events. Thursday trivia at 7 PM with Wes leads into 9 PM karaoke beginning December 3, 2026. Monday service-industry nights, Tuesday open mic, and Sunday Murder Mystery are planned; dates and times need direct confirmation.",
     "phone": "(619) 913-3287",
     "menuUrl": "https://order.toasttab.com/online/corbins-q-6548-el-cajon-blvd",
     "heroImageUrl": "",
@@ -103,6 +103,24 @@
       "Great food",
       "Game night",
       "Outdoor seating"
+    ],
+    "weeklyProgramming": [
+      {
+        "day": "Thursday",
+        "title": "Trivia with Wes",
+        "time": "7 PM",
+        "detail": "Followed by karaoke at 9 PM",
+        "category": "trivia"
+      }
+    ],
+    "venueEvents": [
+      {
+        "title": "Thursday trivia with Wes",
+        "date": "2026-12-03",
+        "time": "7 PM",
+        "detail": "Karaoke follows at 9 PM",
+        "category": "trivia"
+      }
     ]
   },
   "the-north-bar-escondido": {
