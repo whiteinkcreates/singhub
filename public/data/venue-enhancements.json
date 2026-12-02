@@ -1,8 +1,8 @@
 {
   "barlando": {
     "enabled": true,
-    "tagline": "Thursday trivia at 7 PM, karaoke at 9 PM, and Rolando bar bites.",
-    "about": "BarLando is a Rolando neighborhood bar with food, drinks, pool, and live events. Thursday trivia at 7 PM with Wes leads into 9 PM karaoke beginning December 3, 2026. Monday service-industry nights, Tuesday open mic, and Sunday Murder Mystery are planned; dates and times need direct confirmation.",
+    "tagline": "Thursday trivia at 7 PM, karaoke with Wes 9 PM to midnight, and Tuesday open mic.",
+    "about": "Barlando is a Rolando neighborhood bar with food, drinks, pool, and live events. Every Thursday Wes hosts karaoke from 9 PM to midnight following trivia at 7 PM. Tuesday open mic sign-ups begin at 7 PM for music, comedy, and everything in between. Monday is service-industry night. Barlando opens at 4 PM Monday and Tuesday.",
     "phone": "(619) 913-3287",
     "menuUrl": "https://order.toasttab.com/online/corbins-q-6548-el-cajon-blvd",
     "heroImageUrl": "",
@@ -106,20 +106,44 @@
     ],
     "weeklyProgramming": [
       {
+        "day": "Monday",
+        "title": "Service Industry Monday",
+        "time": "7 PM",
+        "detail": "Specials advertised on November 30; current pricing should be reconfirmed before promoting as recurring.",
+        "category": "community"
+      },
+      {
+        "day": "Tuesday",
+        "title": "Open Mic Night",
+        "time": "7 PM",
+        "detail": "Sign-ups at 7 PM. Music, comedy, and everything in between. Show up, go up!",
+        "category": "community"
+      },
+      {
         "day": "Thursday",
         "title": "Trivia with Wes",
         "time": "7 PM",
-        "detail": "Followed by karaoke at 9 PM",
+        "detail": "Followed by weekly karaoke hosted by Wes from 9 PM to midnight.",
         "category": "trivia"
       }
     ],
     "venueEvents": [
       {
-        "title": "Thursday trivia with Wes",
+        "title": "Trivia with Wes",
         "date": "2026-12-03",
         "time": "7 PM",
-        "detail": "Karaoke follows at 9 PM",
+        "detail": "First Thursday karaoke follows at 9 PM, hosted by Wes until midnight.",
         "category": "trivia"
+      }
+    ],
+    "businessHours": [
+      {
+        "day": "Monday",
+        "hours": "4 PM opening, closing time unconfirmed"
+      },
+      {
+        "day": "Tuesday",
+        "hours": "4 PM opening, closing time unconfirmed"
       }
     ]
   },
