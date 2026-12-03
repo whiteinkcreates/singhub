@@ -23,3 +23,5 @@ test('authorization runs before private report reads',async()=>{await assert.rej
 if(process.argv.includes('--preview')){mkdirSync('/tmp/singhub-perks-preview',{recursive:true});for(const [name,options] of [['complete',{}],['capped',{cap:1}],['error',{error:true}]])writeFileSync('/tmp/singhub-perks-preview/'+name+'.html',(await renderReport(options)).html);console.log('Wrote actual page renders with synthetic read-only fixtures.');}
 
 test('perk library includes named templates and custom option without changing report totals',async()=>{const r=await renderReport();assert.match(r.html,/SingHUB Perk Library/);assert.match(r.html,/The 2 for 2/);assert.match(r.html,/second turn in the rotation/);assert.match(r.html,/Other \/ custom perk/);assert.equal(new Set(templates.PERK_TEMPLATES.map(t=>t.name)).size,templates.PERK_TEMPLATES.length);assert.equal(templates.PERK_TEMPLATES.length,12);});
+
+test('perk library names are visible without opening a parent disclosure',async()=>{const r=await renderReport();assert.match(r.html,/<section aria-labelledby="perk-library-heading"/);assert.match(r.html,/<h2 id="perk-library-heading"[^>]*>SingHUB Perk Library<\/h2>/);});
