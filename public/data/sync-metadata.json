@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-25T14:29:19.763Z",
+  "generatedAt": "2026-12-04T17:03:29.214Z",
   "source": "google_sheets_api",
   "sourceWorkbook": "canonical",
   "venueTab": "Venues_Canonical",
   "eventTab": "Events_Canonical",
   "venues": 118,
-  "authoritativeEvents": 235,
+  "authoritativeEvents": 233,
   "generatedCandidates": 0
 }
