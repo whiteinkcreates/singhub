@@ -4,7 +4,7 @@ Generated from spreadsheet 1E5RhaidevYFCQ90GAQdeQFwT55HlE-mSacM4pdir2Nc.
 Venue tab: Venues_Canonical.
 Event tab: Events_Canonical.
 Exported venues: 118.
-Exported events: 235.
+Exported events: 233.
 
 ## Generated Venue Schedule Candidates (Review Only)
 - None
@@ -22,7 +22,6 @@ Exported events: 235.
 - venue-0109 N City Sports Lounge
 - venue-0127 Smitty's Downtown
 - venue-0128 La Estación
-- venue-0129 Barlando
 - venue-0132 Alpine VFW Post 9578
 - venue-0145 Watra Night Club
 - venue-0147 Sugar Monkey Brewing & Social Club
@@ -34,7 +33,6 @@ Exported events: 235.
 - venue-0109 N City Sports Lounge
 - venue-0127 Smitty's Downtown
 - venue-0128 La Estación
-- venue-0129 Barlando
 - venue-0132 Alpine VFW Post 9578
 - venue-0145 Watra Night Club
 - venue-0147 Sugar Monkey Brewing & Social Club
@@ -100,7 +98,10 @@ Exported events: 235.
 ## Event Slug Mismatches
 - None
 ## Events Skipped Because Inactive
-- event row 71: weekly-urban-mos-bar-grill-sunday Urban Mo’s Bar & Grill (archived)
+- event row 231: niko-urban-mos-bar-grill-2026-12-06 Urban Mo’s Bar & Grill (archived)
+- event row 232: niko-urban-mos-bar-grill-2026-12-13 Urban Mo’s Bar & Grill (archived)
+- event row 233: niko-urban-mos-bar-grill-2026-12-20 Urban Mo’s Bar & Grill (archived)
+- event row 234: niko-urban-mos-bar-grill-2026-12-27 Urban Mo’s Bar & Grill (archived)
 ## Events Skipped Because Missing Day Or Start Time
 - None
 ## Public Rows With TBD Address/Time/Host
@@ -116,6 +117,7 @@ Exported events: 235.
 - event row 51: weekly-star-bar-wednesday Star Bar
 - event row 64: weekly-clark-cabaret-friday Clark Cabaret
 - event row 70: event-winstons-friday Winstons Beach Club
+- event row 71: weekly-urban-mos-bar-grill-sunday Urban Mo’s Bar & Grill
 - event row 94: weekly-mine-oyster-wednesday Mine Oyster
 - event row 95: weekly-pier-1-pizza-thursday Pier 1 Pizza & Pub
 - event row 98: weekly-white-bull-tavern-tue-thu-tuesday The White Bull Tavern
@@ -164,7 +166,6 @@ Exported events: 235.
 - venue: venue-0109 N City Sports Lounge
 - venue: venue-0127 Smitty's Downtown
 - venue: venue-0128 La Estación
-- venue: venue-0129 Barlando
 - venue: venue-0132 Alpine VFW Post 9578
 - venue: venue-0145 Watra Night Club
 - venue: venue-0147 Sugar Monkey Brewing & Social Club
@@ -191,16 +192,16 @@ SingHUB public data guardrails
 
 Data directory: /home/runner/work/singhub/singhub/.data-sync-output
 Public venues: 118
-Authoritative events: 235
+Authoritative events: 233
 Legacy venue slug aliases: 0
 
 PASS Monday: 21 authoritative / 8 expected minimum
 PASS Tuesday: 37 authoritative / 8 expected minimum
 PASS Wednesday: 33 authoritative / 9 expected minimum
-PASS Thursday: 49 authoritative / 14 expected minimum
+PASS Thursday: 50 authoritative / 14 expected minimum
 PASS Friday: 34 authoritative / 10 expected minimum
 PASS Saturday: 26 authoritative / 10 expected minimum
-PASS Sunday: 35 authoritative / 7 expected minimum
+PASS Sunday: 32 authoritative / 7 expected minimum
 
 Public data guardrails passed. Continue to QA/build and review warnings.
 ```
