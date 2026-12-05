@@ -11,11 +11,12 @@ export async function GET(request: NextRequest) {
 
   if (!code) {
     const providerError = requestUrl.searchParams.has("error") || requestUrl.searchParams.has("error_code");
-    if (providerError) await recordAuthIncident(request, "callback", "provider_link_error");
+    const incidentId = providerError ? await recordAuthIncident(request, "callback", "provider_link_error") : undefined;
     const recovery = new URL("/account", requestUrl.origin);
     recovery.searchParams.set("signin", "1");
     recovery.searchParams.set("authError", providerError ? "provider_link_error" : "missing_code");
     recovery.searchParams.set("next", next);
+    if (incidentId) recovery.searchParams.set("authIncident", incidentId);
     return NextResponse.redirect(recovery);
   }
 
@@ -43,11 +44,12 @@ export async function GET(request: NextRequest) {
   const { error } = await supabase.auth.exchangeCodeForSession(code);
 
   if (error) {
-    await recordAuthIncident(request, "callback", "exchange_failed");
+    const incidentId = await recordAuthIncident(request, "callback", "exchange_failed");
     const recovery = new URL("/account", requestUrl.origin);
     recovery.searchParams.set("signin", "1");
     recovery.searchParams.set("authError", "session_exchange_failed");
     recovery.searchParams.set("next", next);
+    if (incidentId) recovery.searchParams.set("authIncident", incidentId);
     return NextResponse.redirect(recovery);
   }
 
