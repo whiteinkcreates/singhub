@@ -34,11 +34,12 @@ function returnPath(raw: string | null, origin: string) {
   return "/account#achievements";
 }
 
-function recoveryUrl(origin: string, next: string, errorCode: string) {
+function recoveryUrl(origin: string, next: string, errorCode: string, incidentId?: string) {
   const recovery = new URL("/account", origin);
   recovery.searchParams.set("signin", "1");
   recovery.searchParams.set("authError", errorCode);
   recovery.searchParams.set("next", next);
+  if (incidentId) recovery.searchParams.set("authIncident", incidentId);
   return recovery;
 }
 
@@ -115,8 +116,8 @@ export async function POST(request: NextRequest) {
 
   const { error } = await supabase.auth.verifyOtp({ token_hash: token, type: "email" });
   if (error) {
-    await recordAuthIncident(request, "callback", "otp_verify_failed");
-    return NextResponse.redirect(recoveryUrl(url.origin, next, "verification_failed"), { status: 303, headers: securityHeaders });
+    const incidentId = await recordAuthIncident(request, "callback", "otp_verify_failed");
+    return NextResponse.redirect(recoveryUrl(url.origin, next, "verification_failed", incidentId), { status: 303, headers: securityHeaders });
   }
   return response;
 }
