@@ -21,6 +21,17 @@ try{
   await form.getByLabel('What happened? *',{exact:true}).fill('The sign-in email link expired before I could use it.');
   await form.getByRole('button',{name:'Send problem report'}).click();
   await form.getByRole('status').waitFor();assert.equal(submission.submissionType,'support_request');assert.equal(submission.supportCategory,'sign_in');
+  const incident='12345678-1234-4321-8765-123456789abc';
+  await page.goto(base+'/support?topic=sign-in&source=%2Faccount&quick=1&authIssue=session_exchange_failed&incident='+incident,{waitUntil:'domcontentloaded'});
+  await page.getByRole('heading',{name:'Need a hand?'}).waitFor();
+  await page.getByLabel('Your email *',{exact:true}).fill('fixture@example.invalid');
+  await page.getByRole('button',{name:'Get me singing!'}).click();
+  await page.getByRole('status').waitFor();
+  assert.equal(submission.submitterContact,'fixture@example.invalid');
+  assert.equal(submission.supportCategory,'sign_in');
+  assert.ok(submission.notes.includes(incident));
+  assert.ok(submission.notes.includes('session_exchange_failed'));
+  assert.ok(submission.notes.includes('Singer requested personal help signing in.'));
   await page.goto(base+'/claim-listing',{waitUntil:'domcontentloaded'});
   await page.getByRole('button',{name:'Request free venue claim'}).waitFor();
   assert.match(await page.locator('main').innerText(),/does not automatically give editing rights or start a Partner subscription/);
