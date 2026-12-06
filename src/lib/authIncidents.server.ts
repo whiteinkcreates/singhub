@@ -1,5 +1,5 @@
 import "server-only";
-import {createHmac} from "node:crypto";
+import {createHmac,randomUUID} from "node:crypto";
 import {createAdminClient} from "@/lib/supabase/admin";
 import {notifySingHubOperator} from "@/lib/operationalAlerts.server";
 
@@ -16,6 +16,7 @@ export async function recordAuthIncident(request:Request, source:AuthIncidentSou
   const date=new Date().toISOString().slice(0,10);
   const visitorKey=createHmac("sha256",key).update(date+"|"+ip).digest("hex");
   const path=pagePath.startsWith("/")&&!pagePath.startsWith("//")?pagePath.split("?")[0].slice(0,240):"/account";
+  let incidentId:string|undefined;
   try{
     const db=createAdminClient();
     const last10=new Date(Date.now()-10*60*1000).toISOString();
@@ -23,8 +24,10 @@ export async function recordAuthIncident(request:Request, source:AuthIncidentSou
       .eq("visitor_key",visitorKey).gte("created_at",last10);
     if(limitError)throw limitError;
     if((visitorCount||0)>=5)return;
-    const {error}=await db.from("site_auth_incidents").insert({source,issue_code:code,page_path:path,visitor_key:visitorKey});
+    const id=randomUUID();
+    const {error}=await db.from("site_auth_incidents").insert({id,source,issue_code:code,page_path:path,visitor_key:visitorKey});
     if(error)throw error;
+    incidentId=id;
     const since=new Date(Date.now()-60*60*1000).toISOString();
     const {count,error:countError}=await db.from("site_auth_incidents").select("id",{count:"exact",head:true})
       .eq("issue_code",code).gte("created_at",since);
@@ -42,4 +45,5 @@ export async function recordAuthIncident(request:Request, source:AuthIncidentSou
   }catch(e){
     console.error("SingHUB auth incident recording failed",e instanceof Error?e.name:"unknown");
   }
+  return incidentId;
 }
