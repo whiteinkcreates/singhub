@@ -29,3 +29,13 @@ test('automated data PRs use built-in token and explicit SHA-bound validation',(
 test('automatic source publication is not started by workflow-code pushes',()=>{
   assert.match(sync,/if: \(github\.event_name == 'schedule' \|\| github\.event_name == 'workflow_dispatch'\) && needs\.preflight\.outputs\.changed == 'true'/);
 });
+
+test('canonical sync reuses a single pending candidate and avoids repeated failed validation',()=>{
+  assert.match(sync,/BRANCH="automation\/data-sync-pending"/);
+  assert.match(sync,/git diff --quiet FETCH_HEAD/);
+  assert.match(sync,/--force-with-lease=/);
+  assert.match(sync,/Existing candidate \$DATA_SHA is blocked/);
+  assert.match(sync,/steps\.validation\.outputs\.ready == 'true'/);
+  assert.match(sync,/main changed during validation/);
+  assert.match(sync,/steps\.merge\.outputs\.merged == 'true'/);
+});

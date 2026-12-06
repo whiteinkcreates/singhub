@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { validatePublicData, formatValidationResult, validBannerImageUrl } from "./check-public-data.mjs";
 import { fetchGoogleSheetRows } from "./google-sheets-api.mjs";
+import { venueSummaryHost } from "./venue-schedule-summary.mjs";
 import { staleVerifiedChanges, VENUE_FACT_FIELDS, EVENT_FACT_FIELDS } from "./canonical-recency.mjs";
 
 const ROOT = process.cwd();
@@ -737,7 +738,7 @@ function hydrateVenueSchedules(venues, events) {
     venue.karaoke_day = unique(venueEvents.map((event) => event.karaoke_day)).join(", ");
     venue.start_time = unique(venueEvents.map((event) => event.start_time)).join(" / ");
     venue.end_time = unique(venueEvents.map((event) => event.end_time)).join(" / ");
-    venue.host_name = unique(venueEvents.map((event) => event.host_name)).join(", ");
+    venue.host_name = venueSummaryHost(venueEvents);
     venue.vibe_tags = venue.vibe_tags || safeGeneratedTags(venue, venueEvents);
     if (!venue.description && venueEvents.length) {
       venue.description = clean(venueEvents[0].event_notes);
