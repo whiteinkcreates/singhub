@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { validatePublicData } from "./check-public-data.mjs";
+import { venueSummaryHost } from "./venue-schedule-summary.mjs";
 
 const venueHeaders = [
   "id",
@@ -137,4 +138,12 @@ test("accepts a properly mapped and located Fallbrook venue", () => {
   });
   const result = validatePublicData({dataDir, skipMinimums: true});
   assert.equal(result.passed, true);
+});
+
+test("date-specific guest hosts do not override standing schedule attribution", () => {
+  const pastGuest = {recurring:"date:2026-11-08",host_name:"DJ Niko"};
+  assert.equal(venueSummaryHost([{recurring:"TRUE",host_name:""},pastGuest]),"");
+  assert.equal(venueSummaryHost([{recurring:"TRUE",host_name:"Regular KJ"},{recurring:"2nd Thursday monthly",host_name:"Monthly KJ"},pastGuest]),"Regular KJ, Monthly KJ");
+  assert.equal(venueSummaryHost([pastGuest]),"DJ Niko");
+  assert.equal(venueSummaryHost([]),"");
 });

@@ -24,6 +24,7 @@ on:
       - "scripts/check-canonical-sync-needed.mjs"
       - "scripts/google-sheets-api.mjs"
       - "scripts/sync-public-data.mjs"
+      - "scripts/venue-schedule-summary.mjs"
       - "scripts/sync-public-data-with-taxonomy.mjs"
   pull_request:
     paths:
@@ -38,6 +39,7 @@ on:
       - "scripts/check-canonical-sync-needed.mjs"
       - "scripts/google-sheets-api.mjs"
       - "scripts/sync-public-data.mjs"
+      - "scripts/venue-schedule-summary.mjs"
       - "scripts/sync-public-data-with-taxonomy.mjs"
 
 permissions:
@@ -186,16 +188,41 @@ jobs:
 
           git status --short
 
-          BRANCH="automation/data-sync-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          # One automation-owned pending branch, not a new PR on every retry.
+          BRANCH="automation/data-sync-pending"
+          BASE_SHA=$(git rev-parse HEAD)
+          PR_URL=$(gh pr list --base main --head "$BRANCH" --state open --json url --jq '.[0].url // empty')
+          REMOTE_SHA=$(git ls-remote --heads origin "refs/heads/$BRANCH" | cut -f1)
+          if [ -n "$REMOTE_SHA" ]; then
+            git fetch origin "$BRANCH"
+            if [ -n "$PR_URL" ] && [ "$(git rev-parse FETCH_HEAD^)" = "$BASE_SHA" ] &&
+               git diff --quiet FETCH_HEAD -- \
+                 public/data/venues.tsv public/data/events_by_night.tsv \
+                 public/data/generated_events_review.tsv public/data/venue_slug_aliases.tsv; then
+              echo "Reusing unchanged pending candidate: $PR_URL"
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
+              echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+              echo "head_sha=$REMOTE_SHA" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
           git checkout -b "$BRANCH"
           git commit -m "data: intentional canonical sync"
-          git push -u origin "$BRANCH"
+          if [ -n "$REMOTE_SHA" ]; then
+            git push --force-with-lease="refs/heads/$BRANCH:$REMOTE_SHA" origin "HEAD:refs/heads/$BRANCH"
+          else
+            git push -u origin "$BRANCH"
+          fi
 
-          PR_URL=$(gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "data: intentional canonical sync" \
-            --body "Intentional SingHUB canonical-to-public data sync. Data guardrails and committed-data checks passed before this pull request was created.")
+          if [ -z "$PR_URL" ]; then
+            PR_URL=$(gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "data: intentional canonical sync" \
+              --body "Intentional SingHUB canonical-to-public data sync. Data guardrails and committed-data checks passed before this pull request was created.")
+          fi
 
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
@@ -203,6 +230,7 @@ jobs:
           echo "head_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Wait for automated PR validation
+        id: validation
         if: steps.data_pr.outputs.changed == 'true'
         timeout-minutes: 20
         env:
@@ -215,9 +243,26 @@ jobs:
           # GITHUB_TOKEN PR events do not automatically trigger other workflows.
           # Explicit workflow_dispatch is exempt from that limitation and executes
           # the validation workflow on the exact candidate branch.
-          gh workflow run validate.yml --ref "$DATA_BRANCH"
-          RUN_ID=""
+          RUN_ID=$(gh run list --workflow validate.yml \
+            --branch "$DATA_BRANCH" --event workflow_dispatch --commit "$DATA_SHA" \
+            --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$RUN_ID" ]; then
+            CONCLUSION=$(gh run view "$RUN_ID" --json conclusion --jq '.conclusion')
+            if [ -n "$CONCLUSION" ] && [ "$CONCLUSION" != "success" ]; then
+              if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+                echo "::warning title=Unresolved data validation::Existing candidate $DATA_SHA is blocked by validation run $RUN_ID. See the open data PR; no duplicate run or PR created."
+                echo "ready=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              # Manual dispatch can explicitly retry an unchanged failed candidate.
+              RUN_ID=""
+            fi
+          fi
+          if [ -z "$RUN_ID" ]; then
+            gh workflow run validate.yml --ref "$DATA_BRANCH"
+          fi
           for attempt in $(seq 1 24); do
+            if [ -n "$RUN_ID" ]; then break; fi
             RUN_ID=$(gh run list --workflow validate.yml \
               --branch "$DATA_BRANCH" --event workflow_dispatch --commit "$DATA_SHA" \
               --json databaseId --jq '.[0].databaseId // empty')
@@ -229,21 +274,30 @@ jobs:
             exit 1
           fi
           gh run watch "$RUN_ID" --exit-status --interval 10
+          echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Merge automated data pull request
-        if: steps.data_pr.outputs.changed == 'true'
+        id: merge
+        if: steps.validation.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           DATA_PR_URL: ${{ steps.data_pr.outputs.pr_url }}
           DATA_SHA: ${{ steps.data_pr.outputs.head_sha }}
         run: |
+          git fetch origin main
+          if [ "$(git rev-parse origin/main)" != "$(git rev-parse "$DATA_SHA^")" ]; then
+            echo "::warning::main changed during validation; leave the candidate open for regeneration against the latest main."
+            echo "merged=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           gh pr merge "$DATA_PR_URL" \
             --match-head-commit "$DATA_SHA" \
             --squash \
             --delete-branch
+          echo "merged=true" >> "$GITHUB_OUTPUT"
 
       - name: Run integrity audit against merged snapshot
-        if: steps.data_pr.outputs.changed == 'true'
+        if: steps.merge.outputs.merged == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run data-integrity-audit.yml --ref main
