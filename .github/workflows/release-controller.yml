@@ -1,0 +1,85 @@
+name: Release Controller
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Verify production or release an explicitly approved PR
+        type: choice
+        options: [verify, release]
+        default: verify
+      pr:
+        description: Pull request number (release mode only)
+        type: string
+        required: false
+      approved_head:
+        description: Exact approved 40-character PR head SHA (release mode only)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  statuses: read
+
+concurrency:
+  group: singhub-release-controller
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.mode == 'verify')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify exact production release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_MODE: verify
+        run: node scripts/release-controller.mjs
+      - name: Preserve evidence receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-receipt
+          path: release-receipt.json
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+      statuses: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate, merge approved SHA, and verify production
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_MODE: release
+          RELEASE_PR: ${{ inputs.pr }}
+          APPROVED_HEAD: ${{ inputs.approved_head }}
+        run: node scripts/release-controller.mjs
+      - name: Preserve evidence receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-receipt
+          path: release-receipt.json
+          if-no-files-found: error
