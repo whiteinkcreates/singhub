@@ -37,7 +37,7 @@ export function useV2Actions(root:RefObject<HTMLDivElement|null>,options:{venue?
    if(target.tagName==='A'&&target.getAttribute('href')==='#')event.preventDefault();
    if(/install/i.test(label)||target.id==='install-button'){window.dispatchEvent(new Event('singhub:request-install'));return;}
    if(/map view/i.test(label+' '+message)){setMapOpen(true);return;}
-   if(/directions/i.test(message+' '+label)&&options.venue){window.open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(options.venue.address||options.venue.venueName),'_blank','noopener,noreferrer');return;}
+   if(/directions/i.test(message+' '+label)&&options.venue){window.open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(options.venue.address||options.venue.venueName),'_blank','noopener,noreferrer');window.dispatchEvent(new CustomEvent('singhub:venue-directions',{detail:{venueSlug:options.venue.slug,venueName:options.venue.venueName}}));return;}
    if(/calendar/i.test(message+' '+label)&&options.venue){const response=await fetch('/api/v2/calendar?venue='+encodeURIComponent(options.venue.slug));if(!response.ok){toast('No confirmed calendar event is available.');return;}download(await response.blob(),options.venue.slug+'.ics');return;}
    if(/Open board/i.test(label)){window.location.assign('/singboard');return;}
    if(target.id==='copy-button'){try{const caption=node.querySelector<HTMLElement>('.caption');await navigator.clipboard.writeText((caption?.textContent||'Find your karaoke night on SingHUB.')+(caption?.dataset.shareUrl?'\n\n'+location.origin+caption.dataset.shareUrl:''));toast('Caption copied');}catch{toast('Select the caption to copy it');}return;}

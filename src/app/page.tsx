@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {redirect} from 'next/navigation';
 import {HomepageHeroImage} from '@/components/home/HomepageHeroImage';
 import {HeroScrollCue} from '@/components/layout/HeroScrollCue';
+import {PublicFeedbackQuotes} from '@/components/feedback/PublicFeedbackQuotes';
 import {getDiscoveryData} from '@/lib/v2/data';
 import {getHostMediaSettings} from '@/lib/hostMedia.server';
 import {SITE_SINGBOARD_HERO_KEY} from '@/lib/hostMedia';
@@ -139,6 +140,7 @@ export default async function Home({searchParams}:{searchParams:Promise<Record<s
       </div>
       <Link href="/plan-karaoke" className="inline-flex justify-center rounded-xl bg-cyan-300 px-6 py-4 text-sm font-black text-slate-950 hover:bg-cyan-200">Plan a karaoke event ↗</Link>
     </section>
+    <PublicFeedbackQuotes/>
     <div className="landing-outro"><p>Enough talking about karaoke. Go find some.</p><Link href="/discover">Find karaoke tonight <span aria-hidden="true">↗</span></Link></div>
    </div>
   </section>

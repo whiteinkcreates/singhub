@@ -53,8 +53,8 @@ jobs:
       - name: Verify release completion controller rules
         run: node --test tests/release-controller.test.mjs
 
-      - name: Verify support intake and auth diagnostics
-        run: node --test tests/backyard-integration.test.mjs tests/auth-incident-route.test.mjs
+      - name: Verify support intake, site feedback and auth diagnostics
+        run: node --test tests/backyard-integration.test.mjs tests/auth-incident-route.test.mjs tests/site-experience-feedback.test.mjs
 
       - name: Verify Backyard integration behavior
         if: startsWith(github.head_ref, 'review/backyard-v2-integration-') || startsWith(github.head_ref, 'feature/venue-claim-support-')
