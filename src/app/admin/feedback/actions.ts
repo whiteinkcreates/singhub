@@ -16,7 +16,7 @@ export async function setSiteQuoteApproval(formData:FormData){
  }else{
   const {data,error}=await db.from("site_experience_feedback").select("outcome,comment,quote_permission,public_name").eq("id",id).single();
   if(error)throw error;
-  if(!data.quote_permission||!["yes","partly"].includes(data.outcome)||String(data.comment||"").trim().length<15||!data.public_name)
+  if(!data.quote_permission||String(data.comment||"").trim().length<15||!data.public_name)
    throw new Error("This submission cannot be published without permission and a valid quote.");
   const {error:updateError}=await db.from("site_experience_feedback").update({approved_at:new Date().toISOString()})
    .eq("id",id).eq("quote_permission",true).is("approved_at",null);
