@@ -33,7 +33,7 @@ export default async function SiteFeedbackAdmin(){
      <time className="text-xs text-slate-400">{new Date(row.created_at).toLocaleString("en-US",{timeZone:"America/Los_Angeles",dateStyle:"medium",timeStyle:"short"})}</time>
     </header>
     <p className="mt-2 text-xs text-slate-400">From: {row.source_path}</p>
-    {row.standouts?.length?<p className="mt-2 text-xs text-cyan-200">{row.standouts.map(tag=>labels[tag]||tag).join(" · ")}</p>:null}
+    {row.standouts?.length?<p className="mt-2 text-xs text-cyan-200">{row.standouts.map((tag:string)=>labels[tag]||tag).join(" · ")}</p>:null}
     {row.comment?<p className="mt-3 whitespace-pre-wrap break-words text-sm leading-6 text-white">{row.comment}</p>:<p className="mt-3 text-sm text-slate-400">Button feedback only</p>}
     {row.quote_permission?<div className="mt-4 rounded-lg border border-cyan-400/25 p-3">
      <p className="text-sm text-cyan-200">Public quote consent given · Name: {row.public_name}</p>
