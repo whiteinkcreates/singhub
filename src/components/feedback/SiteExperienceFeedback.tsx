@@ -91,6 +91,12 @@ export function SiteExperienceFeedback(){
   window.addEventListener("singhub:venue-directions",onDirections);
   return()=>window.removeEventListener("singhub:venue-directions",onDirections);
  },[]);
+ async function copyDiscovery(){
+  if(!discovery)return;
+  const payload=venueShareMessage(discovery.venueName,discovery.venueSlug,"discovered");
+  try{await navigator.clipboard.writeText(payload.fullText);setDiscoveryStatus("Caption and link copied!");}
+  catch{setDiscoveryStatus("Select this caption to copy: "+payload.fullText);}
+ }
  async function shareDiscovery(){
   if(!discovery)return;
   const payload=venueShareMessage(discovery.venueName,discovery.venueSlug,"discovered");
@@ -157,7 +163,7 @@ export function SiteExperienceFeedback(){
   {!opened&&discovery&&<aside aria-label="Share venue discovery" className="fixed bottom-40 right-3 z-[90] w-[min(340px,calc(100vw-24px))] rounded-xl border border-cyan-300/40 bg-[#102431] p-4 text-white shadow-2xl md:bottom-20 md:right-6">
    <div className="flex items-start justify-between gap-3"><strong className="text-sm">Found {discovery.venueName} on SingHUB?</strong><button type="button" aria-label="Dismiss share suggestion" onClick={()=>setDiscovery(null)} className="min-h-8 min-w-8 rounded-full border border-white/20">×</button></div>
    <p className="mt-2 text-xs text-slate-300">Want to tell a friend? Nothing is posted automatically.</p>
-   <button type="button" onClick={()=>void shareDiscovery()} className="mt-3 rounded-lg bg-fuchsia-500 px-4 py-2 text-xs font-bold">Share this find</button>
+   <div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={()=>void shareDiscovery()} className="rounded-lg bg-fuchsia-500 px-4 py-2 text-xs font-bold">Share this find</button><button type="button" onClick={()=>void copyDiscovery()} className="rounded-lg border border-cyan-300/50 px-4 py-2 text-xs font-bold text-cyan-100">Copy caption</button></div>
    {discoveryStatus&&<p role="status" className="mt-2 break-words text-xs text-cyan-200">{discoveryStatus}</p>}
   </aside>}
   {!opened&&<button type="button" className="fixed bottom-24 right-3 z-[75] rounded-full border border-cyan-300/45 bg-[#0c1721] px-4 py-2 text-xs font-black text-cyan-100 shadow-xl shadow-black/40 transition hover:bg-[#19283a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-400 md:bottom-6 md:right-6" onClick={()=>{setOpened(true);setAuto(false);}}>
