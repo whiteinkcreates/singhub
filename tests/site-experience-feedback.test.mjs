@@ -72,7 +72,7 @@ test("rejects cross-origin submissions and caps repeat submissions",async()=>{
  const {send,rows}=harness();
  const wrong=await send(base,"https://another-site.example");
  assert.equal(wrong.status,403);
- for(let i=0;i<3;i++)assert.equal((await send(base)).status,200);
+ for(let i=0;i<12;i++)assert.equal((await send(base)).status,200);
  assert.equal((await send(base)).status,429);
  assert.equal(rows.length,3);
 });
