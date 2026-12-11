@@ -40,7 +40,7 @@ function harness(){
  }));
  return {send,rows};
 }
-const base={outcome:"yes",standout:"schedule",comment:"",sourcePath:"/venues/deanos-pub",quotePermission:false,website:""};
+const base={rating:5,outcome:"yes",standouts:["schedule"],comment:"",sourcePath:"/venues/deanos-pub",quotePermission:false,website:""};
 test("quick button feedback stays private and never turns into a quote",async()=>{
  const {send,rows}=harness();
  const result=await send(base);
@@ -62,11 +62,11 @@ test("rejects misleading or incomplete quote permissions",async()=>{
  const {send,rows}=harness();
  const attempt=await send({...base,quotePermission:true,publicName:"X",comment:"Nice"});
  assert.equal(attempt.status,400);
- const negative=await send({...base,outcome:"no",quotePermission:true,publicName:"Alex",comment:"Couldn't find what I needed at all."});
- assert.equal(negative.status,400);
+ const candid=await send({...base,rating:1,outcome:"no",quotePermission:true,publicName:"Alex",comment:"Couldn't find what I needed at all."});
+ assert.equal(candid.status,200);
  const covert=await send({...base,publicName:"Alex"});
  assert.equal(covert.status,400);
- assert.equal(rows.length,0);
+ assert.equal(rows.length,1);
 });
 test("rejects cross-origin submissions and caps repeat submissions",async()=>{
  const {send,rows}=harness();
@@ -75,6 +75,13 @@ test("rejects cross-origin submissions and caps repeat submissions",async()=>{
  for(let i=0;i<3;i++)assert.equal((await send(base)).status,200);
  assert.equal((await send(base)).status,429);
  assert.equal(rows.length,3);
+});
+test("rejects invalid star values and too many standout chips",async()=>{
+ const {send}=harness();
+ assert.equal((await send({...base,rating:0})).status,400);
+ assert.equal((await send({...base,rating:6})).status,400);
+ assert.equal((await send({...base,standouts:["schedule","schedule"]})).status,400);
+ assert.equal((await send({...base,standouts:["schedule","hosts","new_spot","other","easy_to_use"]})).status,400);
 });
 test("never accepts arbitrarily long comments",async()=>{
  const {send}=harness();
