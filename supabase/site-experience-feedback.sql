@@ -4,7 +4,7 @@ create table if not exists public.site_experience_feedback (
  rating smallint not null check (rating between 1 and 5),
  outcome text not null check (outcome in ('yes','partly','no')),
  standouts text[] not null default array[]::text[]
-  check (coalesce(array_length(standouts,1),0)<=4 and standouts <@ array['easy_to_use','schedule','venue_details','hosts','missing_venues','outdated_info','other']::text[]),
+  check (coalesce(array_length(standouts,1),0)<=4 and standouts <@ array['easy_to_use','schedule','venue_details','hosts','new_spot','hard_to_navigate','missing_venues','outdated_info','other']::text[]),
  comment text not null default '' check (char_length(comment) <= 600),
  source_path text not null check (char_length(source_path) between 1 and 160),
  quote_permission boolean not null default false,
