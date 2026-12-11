@@ -48,7 +48,7 @@ export async function POST(request:Request){
   const {count,error:countError}=await db.from("site_experience_feedback")
     .select("id",{count:"exact",head:true}).eq("ip_hash",hash).gte("created_at",since);
   if(countError)throw countError;
-  if((count||0)>=3)return NextResponse.json({error:"Thanks for helping! You've reached today's feedback limit."},{status:429,headers:noStore});
+  if((count||0)>=12)return NextResponse.json({error:"Thanks for helping! You've reached today's feedback limit."},{status:429,headers:noStore});
   const {error}=await db.from("site_experience_feedback").insert({
    rating,outcome,standouts,comment,source_path:sourcePath,
    quote_permission:permission,public_name:name,ip_hash:hash
