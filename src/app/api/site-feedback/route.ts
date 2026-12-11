@@ -4,7 +4,7 @@ import {createAdminClient} from "@/lib/supabase/admin";
 export const runtime="nodejs";
 const noStore={"Cache-Control":"private, no-store"};
 const outcomes=new Set(["yes","partly","no"]);
-const standouts=new Set(["easy_to_use","schedule","venue_details","hosts","missing_venues","outdated_info","other"]);
+const standoutsAllowed=new Set(["easy_to_use","schedule","venue_details","hosts","missing_venues","outdated_info","other"]);
 export async function POST(request:Request){
  const origin=request.headers.get("origin");
  if(origin&&origin!==new URL(request.url).origin)
@@ -21,17 +21,20 @@ export async function POST(request:Request){
  }catch{return NextResponse.json({error:"Invalid feedback request."},{status:400,headers:noStore});}
  if(body.website)return NextResponse.json({ok:true},{headers:noStore}); // Honeypot
  const outcome=body.outcome;
- const standout=body.standout===null||body.standout===undefined?null:body.standout;
+ const rating=body.rating;
+ const standouts=body.standouts;
  const comment=typeof body.comment==="string"?body.comment.trim():"";
  const sourcePath=typeof body.sourcePath==="string"?body.sourcePath.trim():"";
  const permission=body.quotePermission===true;
  const name=permission&&typeof body.publicName==="string"?body.publicName.trim():null;
  if(typeof outcome!=="string"||!outcomes.has(outcome)
-   || (standout!==null&&(typeof standout!=="string"||!standouts.has(standout)))
+   || typeof rating!=="number"||!Number.isInteger(rating)||rating<1||rating>5
+   || !Array.isArray(standouts)||standouts.length>4||new Set(standouts).size!==standouts.length
+   || standouts.some(item=>typeof item!=="string"||!standoutsAllowed.has(item))
    || typeof body.quotePermission!=="boolean"
    || comment.length>600
    || !/^\/(?:[a-z0-9-]+\/?){0,5}$/.test(sourcePath)||sourcePath.length>160
-   || (permission&&(outcome==="no"||comment.length<15||!name||name.length<2||name.length>50))
+   || (permission&&(comment.length<15||!name||name.length<2||name.length>50))
    || (!permission&&body.publicName!==undefined&&Boolean(body.publicName)))
   return NextResponse.json({error:"Please check your answers and sharing permission."},{status:400,headers:noStore});
  try{
@@ -47,7 +50,7 @@ export async function POST(request:Request){
   if(countError)throw countError;
   if((count||0)>=3)return NextResponse.json({error:"Thanks for helping! You've reached today's feedback limit."},{status:429,headers:noStore});
   const {error}=await db.from("site_experience_feedback").insert({
-   outcome,standout,comment,source_path:sourcePath,
+   rating,outcome,standouts,comment,source_path:sourcePath,
    quote_permission:permission,public_name:name,ip_hash:hash
   });
   if(error)throw error;
