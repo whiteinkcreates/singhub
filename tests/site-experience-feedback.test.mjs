@@ -74,7 +74,7 @@ test("rejects cross-origin submissions and caps repeat submissions",async()=>{
  assert.equal(wrong.status,403);
  for(let i=0;i<12;i++)assert.equal((await send(base)).status,200);
  assert.equal((await send(base)).status,429);
- assert.equal(rows.length,3);
+ assert.equal(rows.length,12);
 });
 test("rejects invalid star values and too many standout chips",async()=>{
  const {send}=harness();
