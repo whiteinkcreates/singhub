@@ -14,7 +14,7 @@ create table if not exists public.site_experience_feedback (
  created_at timestamptz not null default now(),
  constraint site_experience_quote_permission check (
   (not quote_permission and public_name is null and approved_at is null)
-  or (quote_permission and char_length(btrim(comment)) >= 15
+  or (quote_permission and public_name is not null and char_length(btrim(comment)) >= 15
       and char_length(btrim(public_name)) between 2 and 50)
  ),
  constraint site_experience_public_approval check (approved_at is null or quote_permission)
