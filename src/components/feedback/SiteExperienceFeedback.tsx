@@ -161,7 +161,7 @@ export function SiteExperienceFeedback(){
    {discoveryStatus&&<p role="status" className="mt-2 break-words text-xs text-cyan-200">{discoveryStatus}</p>}
   </aside>}
   {!opened&&<button type="button" className="fixed bottom-24 right-3 z-[75] rounded-full border border-cyan-300/45 bg-[#0c1721] px-4 py-2 text-xs font-black text-cyan-100 shadow-xl shadow-black/40 transition hover:bg-[#19283a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-400 md:bottom-6 md:right-6" onClick={()=>{setOpened(true);setAuto(false);}}>
-   Give feedback
+   {done?"Share SingHUB":"Give feedback"}
   </button>}
   {opened&&<div className="fixed inset-0 z-[220] flex items-end justify-center bg-black/75 p-3 backdrop-blur-sm sm:items-center" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)close();}}>
    <section id="singhub-site-feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="singhub-feedback-title" className="w-full max-w-[470px] max-h-[calc(100dvh-24px)] overflow-y-auto rounded-3xl border border-fuchsia-300/30 bg-[#101926] p-5 text-white shadow-[0_24px_100px_rgba(0,0,0,.7)] sm:p-7">
