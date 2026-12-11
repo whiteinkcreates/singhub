@@ -4,6 +4,7 @@ import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 import { OutboundLinks } from "@/components/layout/OutboundLinks";
 import { ProductionChrome } from "@/components/layout/ProductionChrome";
 import { BandNotes } from "@/components/layout/BandNotes";
+import { SiteExperienceFeedback } from "@/components/feedback/SiteExperienceFeedback";
 
 import { PwaInstallManager } from "@/components/pwa/PwaInstallManager";
 import { PwaRegister } from "@/components/pwa/PwaRegister";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ProductionChrome position="header" />
         {children}
         <BandNotes />
+        <SiteExperienceFeedback />
         <ProductionChrome position="footer" />
       </body>
     </html>
