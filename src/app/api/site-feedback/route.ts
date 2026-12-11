@@ -4,7 +4,7 @@ import {createAdminClient} from "@/lib/supabase/admin";
 export const runtime="nodejs";
 const noStore={"Cache-Control":"private, no-store"};
 const outcomes=new Set(["yes","partly","no"]);
-const standoutsAllowed=new Set(["easy_to_use","schedule","venue_details","hosts","missing_venues","outdated_info","other"]);
+const standoutsAllowed=new Set(["easy_to_use","schedule","venue_details","hosts","new_spot","hard_to_navigate","missing_venues","outdated_info","other"]);
 export async function POST(request:Request){
  const origin=request.headers.get("origin");
  if(origin&&origin!==new URL(request.url).origin)
