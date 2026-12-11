@@ -32,7 +32,7 @@ function harness(){
    throw Error("Unexpected dependency "+name);
   },
   process:{env:{SUPABASE_SERVICE_ROLE_KEY:"fixture-only-not-real"}},
-  console,Date,JSON,Number,String,Set,Error,RegExp
+  console,Date,JSON,Number,String,Set,Error,RegExp,URL
  });
  const send=(body,origin="https://singhub.app")=>exports.POST(new Request("https://singhub.app/api/site-feedback",{
   method:"POST",headers:{origin,"Content-Type":"application/json","user-agent":"test suite"},
