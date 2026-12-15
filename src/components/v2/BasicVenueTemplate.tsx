@@ -36,7 +36,8 @@ const partnerSpecials=isEnhanced?[...(enhancement?.weeklySpecials||[]),...(enhan
 const todayParts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
 const todayMap=Object.fromEntries(todayParts.map(part=>[part.type,part.value]));
 const localToday=`${todayMap.year}-${todayMap.month}-${todayMap.day}`;
-const venueEvents=(isEnhanced?(enhancement?.venueEvents||[]):[]).filter(event=>event.date>=localToday).sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title));
+const venueEvents=(enhancement?.venueEvents||[]).filter(event=>event.date>=localToday).sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title));
+const businessHours=(enhancement?.businessHours||[]).filter(item=>item.day&&item.hours?.trim()).sort((a,b)=>['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].indexOf(a.day)-['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].indexOf(b.day));
 
 return <div className="v2-basic" data-responsive-basic="" ref={root}>
 <article className="app-view active">
@@ -78,8 +79,9 @@ return <div className="v2-basic" data-responsive-basic="" ref={root}>
 </section>
 {venueAmenities(venue.slug).length>0?<section className="section"><div className="section-heading"><h2>More at this venue</h2></div><div className="chips partner-amenities">{venueAmenities(venue.slug).map(item=><span className="chip" key={item}>{item}</span>)}</div><p className="subline">These are venue amenities, not additional scheduled events.</p></section>:null}
 {isEnhanced&&partnerSpecials.length?<section className="section"><div className="section-heading"><h2>Specials</h2></div><div className="enhanced-grid">{partnerSpecials.map((special,index)=><div className="enhanced-card" key={index}><span>★</span><strong>{'title' in special?special.title:'Special'}</strong><p>{['day' in special&&special.day,'price' in special&&special.price,'detail' in special&&special.detail].filter(Boolean).join(' · ')}</p></div>)}</div></section>:null}
-{isEnhanced&&venueEvents.length?<VenueMonthlyCalendar events={venueEvents} venueName={venue.venueName} sourceUrl={enhancement?.eventCalendarUrl}/>:null}
+{venueEvents.length?<VenueMonthlyCalendar events={venueEvents} venueName={venue.venueName} sourceUrl={enhancement?.eventCalendarUrl} partial={enhancement?.venueEventsPartial!==false}/>:null}
 {isEnhanced&&posts.length?<section className="section"><div className="section-heading"><h2>From the venue</h2></div><div className="detail-list">{posts.map(post=><button type="button" className="partner-post" key={post.id} onClick={()=>location.assign('/events/'+post.id)}><strong>{post.title}</strong><p>{post.detail}</p></button>)}</div></section>:null}
+<section className="section" aria-label="Business hours"><div className="section-heading"><h2>Business hours</h2></div>{businessHours.length?<div className="detail-list">{businessHours.map(item=><div className="detail" key={item.day}><span>◷</span><div><strong>{item.day}</strong><p>{item.hours}</p></div></div>)}</div>:<p className="subline">Business hours not yet verified. Check with the venue before visiting.</p>}</section>
 <section className="section"><div className="section-heading"><h2>{"Good to know"}</h2></div>{isEnhanced&&enhancement?.amenities?.length?<div className="chips partner-amenities">{enhancement.amenities.map(item=><span className="chip" key={item}>{item}</span>)}</div>:null}<div className="detail-list">{details.map(([label,value])=><div className="detail" key={label}><span>⌖</span><div><strong>{label}</strong><p>{value}</p></div></div>)}</div></section>
 <section className="section"><div className="section-heading"><h2>Singers Say</h2></div><VenueFeedback venue={venue} events={events} summary={singersSay} /></section></div>
 </article>

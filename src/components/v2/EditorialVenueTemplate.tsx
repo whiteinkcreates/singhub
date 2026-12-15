@@ -198,7 +198,7 @@ export function EditorialVenueTemplate({venue,events,kjHosts=[],enhancement,week
 
    <section className="ve-bottom" aria-label="Venue information">
     <div><p className="ve-overline">GOOD TO KNOW</p><h2>Before you head out.</h2><div className="ve-details">
-      {barHours.length>0?<div className="ve-hours-row"><span>Bar hours</span><ul className="ve-hours-list">{barHours.map(item=><li key={item.day}><span>{item.day}</span><strong>{item.hours}</strong></li>)}</ul></div>:null}
+      {barHours.length>0?<div className="ve-hours-row"><span>Bar hours</span><ul className="ve-hours-list">{barHours.map(item=><li key={item.day}><span>{item.day}</span><strong>{item.hours}</strong></li>)}</ul></div>:<div className="ve-hours-row"><span>Bar hours</span><p>Business hours not yet verified. Check with the venue before visiting.</p></div>}
       {quickFacts.map(([key,value])=><div key={key}><span>{key}</span><strong>{value}</strong></div>)}
     </div></div>
     {Boolean(singersSay?.totalResponses||events.length)?<div className="ve-singer-voice"><p className="ve-overline">THE COMMUNITY</p><h2>Singers say.</h2><VenueFeedback venue={venue} events={events} summary={singersSay}/></div>:null}

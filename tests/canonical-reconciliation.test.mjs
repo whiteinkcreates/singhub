@@ -129,3 +129,17 @@ test("Hennessey's La Jolla Thursday 9 PM-1 AM is weekly, not the historical twic
  assert.match(venue.description,/every Thursday/);
  assert.doesNotMatch(venue.description,/twice.monthly/i);
 });
+
+test("Rocko's Modern Taphouse is a Basic venue with only dated official December karaoke",()=>{
+ const venue=venues.find(v=>v.slug==='rockos-modern-taphouse');
+ assert.ok(venue);
+ assert.equal(venue.id,'venue-0156');
+ assert.equal(venue.profile_tier,'basic');
+ assert.equal(venue.address,'3940 4th Ave, Suite 200, San Diego, CA 92103');
+ assert.equal(venue.latitude,'32.7491358');
+ assert.equal(venue.longitude,'-117.1619373');
+ const rockos=events.filter(e=>e.venue_slug===venue.slug);
+ assert.deepEqual(rockos.map(e=>e.recurring).sort(),['date:2026-12-15','date:2026-12-22','date:2026-12-29']);
+ assert.ok(rockos.every(e=>e.start_time==='7:00 PM'&&e.karaoke_day==='Tuesday'&&e.active_status==='active'));
+ assert.ok(!rockos.some(e=>e.recurring==='TRUE'||e.recurring==='Weekly'));
+});
