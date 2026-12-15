@@ -3,8 +3,8 @@
 Generated from spreadsheet 1E5RhaidevYFCQ90GAQdeQFwT55HlE-mSacM4pdir2Nc.
 Venue tab: Venues_Canonical.
 Event tab: Events_Canonical.
-Exported venues: 118.
-Exported events: 233.
+Exported venues: 119.
+Exported events: 234.
 
 ## Generated Venue Schedule Candidates (Review Only)
 - None
@@ -87,6 +87,8 @@ Exported events: 233.
 - event row 184: weekly-alpine-vfw-post-9578-thursday
 - event row 210: event-barley-sword-escondido-2026-10-08
 - event row 213: event-sugar-monkey-el-segundo-2026-10-14
+- event row 246: rockos-karaoke-2026-12-22
+- event row 247: rockos-karaoke-2026-12-29
 ## Events With Invalid App Visibility
 - None
 ## Canonical Schema Problems
@@ -157,6 +159,7 @@ Exported events: 233.
 - event row 238: monthly-the-brass-rail-last-tuesday The Brass Rail
 - event row 240: weekly-saddle-bar-wednesday Saddle Bar
 - event row 241: weekly-1st-street-bar-sunday 1st Street Bar
+- event row 245: weekly-rockos-modern-taphouse-tuesday Rocko’s Modern Taphouse
 - venue: venue-0073 Dock's Cocktail Lounge
 - venue: venue-0048 Hive Karaoke
 - venue: venue-0065 Jin Music Studios
@@ -191,12 +194,12 @@ Exported events: 233.
 SingHUB public data guardrails
 
 Data directory: /home/runner/work/singhub/singhub/.data-sync-output
-Public venues: 118
-Authoritative events: 233
+Public venues: 119
+Authoritative events: 234
 Legacy venue slug aliases: 0
 
 PASS Monday: 21 authoritative / 8 expected minimum
-PASS Tuesday: 37 authoritative / 8 expected minimum
+PASS Tuesday: 38 authoritative / 8 expected minimum
 PASS Wednesday: 33 authoritative / 9 expected minimum
 PASS Thursday: 50 authoritative / 14 expected minimum
 PASS Friday: 34 authoritative / 10 expected minimum
