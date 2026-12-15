@@ -44,7 +44,7 @@ function EventCard({post,featured=false}:{post:Listing;featured?:boolean}) {
   const verified=post.reviewStatus==="verified";
   const venueLink=post.venueSlug&&verified ? "/venues/"+post.venueSlug : undefined;
   const hostLink=post.hostSlug&&verified ? "/hosts/"+post.hostSlug : undefined;
-  const posterIsImage=post.postType==="image"&&Boolean(post.imageUrl);
+  const posterIsImage=Boolean(post.imageUrl);
   const photo=post.imageUrl||post.venuePhoto;
   const monthly=post.title.match(/monthly\s+mic\s*#(\d+)/i);
 
@@ -157,11 +157,11 @@ export function LivingSingBoard({initialFlyers,venues,hosts}:{initialFlyers:List
   },[posts,neighborhood,period,filter,query]);
   const neighborhoods=useMemo(()=>[...new Set(posts.map(post=>post.neighborhood.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b)),[posts]);
   const spotlight=filtered.find(post=>/monthly mic #001/i.test(post.title))||
-    filtered.find(post=>post.postType==="image"&&["special_event","theme_karaoke"].includes(post.category||"special_event"));
+    filtered.find(post=>Boolean(post.imageUrl)&&["special_event","theme_karaoke"].includes(post.category||"special_event"));
   const isFeatured=Boolean(spotlight&&/monthly mic #001/i.test(spotlight.title));
   const rest=filtered.filter(post=>post.id!==spotlight?.id);
-  const notes=rest.filter(post=>post.postType!=="image");
-  const flyers=rest.filter(post=>post.postType==="image");
+  const notes=rest.filter(post=>!post.imageUrl);
+  const flyers=rest.filter(post=>Boolean(post.imageUrl));
 
   function pickFile(nextFile:File|null) {
     setFile(nextFile);setPreview(nextFile?URL.createObjectURL(nextFile):"");
@@ -263,14 +263,14 @@ export function LivingSingBoard({initialFlyers,venues,hosts}:{initialFlyers:List
       <div><h3 className="text-xl font-black text-white">Post to SingBOARD</h3><p className="text-sm text-slate-400">Upload, auto-fill, review, publish. Your original artwork stays intact.</p></div>
       <div className="grid gap-3 sm:grid-cols-2">
         <label><span className={labelClass}>Posting code</span><input className={inputClass} type="password" autoComplete="off" required value={code} onChange={event=>setCode(event.target.value)} placeholder="Your contributor code"/></label>
-        <label><span className={labelClass}>Post type</span><select className={inputClass} value={type} onChange={event=>{const next=event.target.value as SingBoardPostType;setType(next);set("category",next==="wanted"?"hiring":next==="note"?"community":"special_event");}}><option value="image">Event flyer</option><option value="note">Community note</option><option value="wanted">Hiring / wanted</option></select></label>
+        <label><span className={labelClass}>Board display</span><select className={inputClass} value={type} onChange={event=>{const next=event.target.value as SingBoardPostType;setType(next);set("category",next==="wanted"?"hiring":next==="note"?"community":"special_event");}}><option value="image">Original flyer image</option><option value="note">Post-it / community note</option><option value="wanted">Hiring / wanted</option></select></label>
       </div>
       {type==="image"&&<div className="rounded-2xl border border-dashed border-cyan-400/35 bg-black/20 p-4">
         <label className={labelClass} htmlFor="singboard-new-flyer">Flyer image (JPG, PNG or WebP, max 10 MB)</label>
         <input id="singboard-new-flyer" type="file" accept="image/jpeg,image/png,image/webp" onChange={event=>pickFile(event.target.files?.[0]||null)} className="block w-full text-sm text-slate-200 file:mr-4 file:rounded-lg file:border-0 file:bg-cyan-300 file:px-3 file:py-2 file:font-bold file:text-slate-950"/>
         {preview&&<img src={preview} className="mt-3 max-h-64 rounded-lg object-contain" alt="Preview of selected flyer"/>}
         <button type="button" disabled={!file||reading} onClick={readFlyer} className="mt-3 rounded-lg border border-cyan-300/60 px-4 py-2 text-sm font-bold text-cyan-200 disabled:opacity-50">{reading?"Reading flyer…":"✦ Read flyer and auto-fill"}</button>
-        <p className="mt-2 text-xs text-slate-400">AI suggestions are never published without your review. If unavailable, use the manual fields below.</p>
+        <p className="mt-2 text-xs text-slate-400">Your original artwork will appear on the board and on the event page. Verified venue-linked flyers also appear on the venue profile.</p><p className="mt-2 text-xs text-slate-400">AI suggestions are never published without your review. If unavailable, use the manual fields below.</p>
       </div>}
       {foundDates.length>1&&<div className="rounded-xl border border-amber-300/30 bg-amber-300/10 p-3 text-sm text-amber-100">This flyer mentions {foundDates.length} dates: {foundDates.map(dayString).join(", ")}. Choose the date for this post. Each date currently needs its own event listing.</div>}
       <div className="grid gap-3 sm:grid-cols-2">
