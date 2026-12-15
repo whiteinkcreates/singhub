@@ -303,3 +303,11 @@
 .venue-editorial .ve-kj-spotlight p:not(.ve-overline){max-width:67ch;color:var(--ve-muted);font-size:.96rem;line-height:1.7;}
 .venue-editorial .ve-kj-profile-link{display:inline-flex;gap:9px;align-items:center;margin-top:16px;padding-bottom:4px;border-bottom:1px solid var(--ve-cyan);font-weight:800;font-size:.85rem;color:var(--ve-cyan);text-decoration:none;}
 .venue-editorial .ve-kj-profile-link:hover{color:#fff;}
+
+/* Active SingBOARD artwork shares the programming area, not the venue hero. */
+.venue-editorial .ve-calendar-and-flyers {display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px;margin-top:10px;}
+.venue-editorial .ve-calendar-main {flex:1 1 320px;min-width:0;}
+.venue-editorial .ve-calendar-and-flyers .venue-flyer-links {flex:0 1 144px;min-width:0;max-width:100%;}
+@media (max-width:600px) {
+ .venue-editorial .ve-calendar-and-flyers .venue-flyer-links {flex:1 1 100%;}
+}
