@@ -15,6 +15,7 @@ import {scheduledExtrasOnDay,venueAmenities} from "@/lib/karaokePlusOverlap";
 import {getTonightSpecials} from "@/lib/venueEnhancements";
 import {VenueMonthlyCalendar} from "@/components/venue/VenueMonthlyCalendar";
 import {VenueFeedback} from "./VenueModules";
+import {VenueFlyerLinks} from "./VenueFlyerLinks";
 import type {VenueTemplateProps} from "./VenueModules";
 import {useV2Actions,useViewerInitials} from "./actions";
 import {goBackToList} from "./listReturn";
@@ -36,6 +37,8 @@ export function EditorialVenueTemplate({venue,events,kjHosts=[],enhancement,week
  const root=useRef<HTMLDivElement>(null);
  const viewerInitials=useViewerInitials();
  const row=makeVenueRow(venue,events,weekday,enhancement);
+ const flyerPosts=posts.filter(post=>Boolean(post.imageUrl));
+ const notePosts=posts.filter(post=>!post.imageUrl);
  const heroUrl=enhancement?.heroImageUrl||venue.bannerImageUrl;
  const gallery=[...(heroUrl?[{url:heroUrl,alt:enhancement?.heroImageAlt||venue.bannerImageAlt||venue.venueName,placement:enhancement?.heroPlacement||venue.bannerImagePlacement}]:[]),...(enhancement?.gallery||[]).filter(item=>item.url!==heroUrl)];
  const [photoIndex,setPhotoIndex]=useState(0);
@@ -152,7 +155,7 @@ export function EditorialVenueTemplate({venue,events,kjHosts=[],enhancement,week
       </div>)}
      </section>:null}
 
-     {(dates.length>0||events.length>0||Boolean(enhancement?.weeklyProgramming?.length))?<div className="ve-calendar-wrap"><p className="ve-overline">03 / THIS WEEK & BEYOND</p><VenueMonthlyCalendar events={dates} weeklyProgramming={enhancement?.weeklyProgramming} karaokeEvents={events} venueName={venue.venueName} sourceUrl={enhancement?.eventCalendarUrl} partial={enhancement?.venueEventsPartial===true}/></div>:null}
+     {(dates.length>0||events.length>0||Boolean(enhancement?.weeklyProgramming?.length)||flyerPosts.length>0)?<div className="ve-calendar-wrap"><p className="ve-overline">03 / THIS WEEK & BEYOND</p><div className="ve-calendar-and-flyers">{(dates.length>0||events.length>0||Boolean(enhancement?.weeklyProgramming?.length))?<div className="ve-calendar-main"><VenueMonthlyCalendar events={dates} weeklyProgramming={enhancement?.weeklyProgramming} karaokeEvents={events} venueName={venue.venueName} sourceUrl={enhancement?.eventCalendarUrl} partial={enhancement?.venueEventsPartial===true}/></div>:null}<VenueFlyerLinks posts={flyerPosts}/></div></div>:null}
 
      {gallery.length>1?<section className="ve-gallery" aria-labelledby="ve-gallery-title">
       <p className="ve-overline">THE ROOM / IN PICTURES</p>
@@ -194,7 +197,7 @@ export function EditorialVenueTemplate({venue,events,kjHosts=[],enhancement,week
 
    {specials.length>0?<section className="ve-specials"><p className="ve-overline">MORE REASONS TO GO</p><h2>Specials on the board.</h2><div className="ve-specials-list">{specials.map((item,index)=><article key={index}><strong>{item.title}</strong>{item.price?<b>{item.price}</b>:null}{item.detail?<p>{item.detail}</p>:null}</article>)}</div></section>:null}
 
-   {posts.length>0?<section className="ve-board"><div><p className="ve-overline">FROM SINGBOARD</p><h2>From the venue.</h2></div><div className="ve-board-items">{posts.map(post=><a href={"/events/"+post.id} key={post.id}><span>EVENT / COMMUNITY</span><strong>{post.title}</strong><p>{post.detail}</p><b aria-hidden="true">↗</b></a>)}</div></section>:null}
+   {notePosts.length>0?<section className="ve-board"><div><p className="ve-overline">FROM SINGBOARD</p><h2>From the venue.</h2></div><div className="ve-board-items">{notePosts.map(post=><a href={"/events/"+post.id} key={post.id}><span>EVENT / COMMUNITY</span><strong>{post.title}</strong><p>{post.detail}</p><b aria-hidden="true">↗</b></a>)}</div></section>:null}
 
    <section className="ve-bottom" aria-label="Venue information">
     <div><p className="ve-overline">GOOD TO KNOW</p><h2>Before you head out.</h2><div className="ve-details">
