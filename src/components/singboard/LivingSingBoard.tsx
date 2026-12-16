@@ -156,8 +156,7 @@ export function LivingSingBoard({initialFlyers,venues,hosts}:{initialFlyers:List
     }).sort((a,b)=>a.eventDate.localeCompare(b.eventDate)||a.title.localeCompare(b.title));
   },[posts,neighborhood,period,filter,query]);
   const neighborhoods=useMemo(()=>[...new Set(posts.map(post=>post.neighborhood.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b)),[posts]);
-  const spotlight=filtered.find(post=>/monthly mic #001/i.test(post.title))||
-    filtered.find(post=>Boolean(post.imageUrl)&&["special_event","theme_karaoke"].includes(post.category||"special_event"));
+  const spotlight=filtered.find(post=>/monthly mic #001/i.test(post.title));
   const isFeatured=Boolean(spotlight&&/monthly mic #001/i.test(spotlight.title));
   const rest=filtered.filter(post=>post.id!==spotlight?.id);
   const notes=rest.filter(post=>!post.imageUrl);
