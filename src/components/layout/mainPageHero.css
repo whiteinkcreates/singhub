@@ -104,3 +104,71 @@
 /* SingBOARD now uses the same full-bleed sticky hero with a rising content surface. */
 [data-scroll-page="singboard"] [data-page-hero][data-page-hero]{padding:0;}
 [data-scroll-page="singboard"] [data-page-hero] > [data-board-hero-frame]{width:100%;height:100%;min-height:0;max-height:none;}
+
+/* Oregon uses the same rising content sheet, with full-viewport art direction. */
+[data-scroll-page="oregon"][data-scroll-page] {
+  --main-header-height:70px;
+  --main-hero-height:max(350px,calc(100svh - var(--main-header-height) - 24px));
+}
+[data-scroll-page="oregon"] .oregon-header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  height:var(--main-header-height);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:0 clamp(16px,4vw,50px);
+  background:#050609;
+  border-bottom:1px solid #ffffff24;
+}
+[data-scroll-page="oregon"] [data-page-hero][data-page-hero] {
+  padding:24px clamp(20px,5vw,72px) 62px;
+  border-radius:0;
+  isolation:isolate;
+  background:#060b1b;
+}
+[data-scroll-page="oregon"] .oregon-hero-art {
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+}
+[data-scroll-page="oregon"] .oregon-hero-art img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+[data-scroll-page="oregon"] .oregon-hero-shade {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,6,17,.84),rgba(3,6,17,.24) 57%,transparent 85%),linear-gradient(0deg,rgba(3,6,17,.86),transparent 65%);
+}
+[data-scroll-page="oregon"] .oregon-hero-copy {
+  position:relative;
+  width:min(620px,100%);
+  text-shadow:0 2px 14px #000a;
+}
+[data-scroll-page="oregon"] [data-page-surface][data-page-surface] {
+  border-radius:26px 26px 0 0;
+  padding:28px clamp(16px,4vw,42px) 96px;
+  background:#080b17;
+}
+[data-scroll-page="oregon"] [data-page-surface] [id] {
+  scroll-margin-top:calc(var(--main-header-height) + 16px);
+}
+@media(max-width:860px) {
+  [data-scroll-page="oregon"][data-scroll-page] {
+    --main-header-height:62px;
+    --main-hero-height:max(350px,calc(100svh - var(--main-header-height) - 32px));
+  }
+  [data-scroll-page="oregon"] [data-page-hero][data-page-hero] {padding:20px 18px 50px;}
+  [data-scroll-page="oregon"] .oregon-hero-shade {
+    background:linear-gradient(0deg,#030611f5 0%,#030611c4 15%,#03061112 43%,transparent 60%);
+  }
+  [data-scroll-page="oregon"] [data-page-surface][data-page-surface] {padding:20px 16px 96px;}
+}
