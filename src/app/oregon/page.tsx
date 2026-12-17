@@ -4,23 +4,32 @@ import Link from "next/link";
 import data from "./schedule.json";
 import { OregonSingBoard } from "./OregonSingBoard";
 import { OregonVenueExplorer } from "./OregonVenueExplorer";
+import { OregonDayShare } from "./OregonDayShare";
 import { PositionedImage } from "@/components/media/PositionedImage";
 import { SITE_OREGON_HERO_KEY } from "@/lib/hostMedia";
 import { getHostMediaSettings } from "@/lib/hostMedia.server";
 
 export const revalidate = 3600;
-const title = "Karaoke in Bend & Central Oregon | Christmas 2026 & Weekly Schedule | SingHUB";
-const description = "Find karaoke in Bend, Redmond, Sisters and La Pine, Oregon. Check Christmas week December 20–26, 2026 announcements, weekly karaoke nights, private rooms and source updates.";
-export const metadata: Metadata = {
-  title, description, alternates: { canonical: "/oregon" },
-  robots: { index: true, follow: true },
-  twitter: { card: "summary_large_image", title, description, images: ["/images/og/singhub-og.png"] },
-  openGraph: { title, description, url: "/oregon", type: "website", siteName: "SingHUB", images: [{ url: "/images/og/singhub-og.png", width: 1200, height: 630, alt: "SingHUB" }] },
-};
+const seasonalTitle = "Karaoke in Bend & Central Oregon | Christmas 2026 & Weekly Schedule | SingHUB";
+const seasonalDescription = "Find karaoke in Bend, Redmond, Sisters and La Pine, Oregon. Check Christmas week December 20–26, 2026 announcements, weekly karaoke nights, private rooms and source updates.";
+const regularTitle = "Karaoke in Bend & Central Oregon | Weekly Schedule & Map | SingHUB";
+const regularDescription = "Find karaoke in Bend, Redmond, Sisters and La Pine, Oregon. Explore regular karaoke nights, venue maps, private karaoke rooms and source-backed updates.";
+export function generateMetadata(): Metadata {
+  const archived = localDate() > data.holidayEnd;
+  const title = archived ? regularTitle : seasonalTitle;
+  const description = archived ? regularDescription : seasonalDescription;
+  // Use the canonical OG asset; the seasonal art is a separate editable hero.
+  return {
+    title, description, alternates: { canonical: "/oregon" },
+    robots: { index: true, follow: true },
+    twitter: { card: "summary_large_image", title, description, images: ["/images/og/singhub-og.png"] },
+    openGraph: { title, description, url: "/oregon", type: "website", siteName: "SingHUB", images: [{ url: "/images/og/singhub-og.png", width: 1200, height: 630, alt: "SingHUB" }] },
+  };
+}
 type Venue = (typeof data.venues)[number];
-type HolidayEntry = (typeof data.holiday)[number];
+type HolidayEntry = (typeof data.holiday)[number] & {confirmedOn?:string;confirmation?:string};
 const statusLabels: Record<string, {label: string; style: string}> = {
-  confirmed: { label: "Holiday confirmed", style: "border-emerald-400/40 bg-emerald-400/10 text-emerald-200" },
+  confirmed: { label: "Direct holiday confirmation", style: "border-emerald-400/40 bg-emerald-400/10 text-emerald-200" },
   advertised: { label: "Dated announcement", style: "border-cyan-400/40 bg-cyan-400/10 text-cyan-200" },
   conflict: { label: "Conflicting information", style: "border-amber-400/40 bg-amber-400/10 text-amber-200" },
   cancelled: { label: "Cancelled / closed", style: "border-rose-400/40 bg-rose-400/10 text-rose-200" },
@@ -43,17 +52,12 @@ function Status({status}:{status:string}) {
 }
 const button = "inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-700 px-3 py-2.5 text-sm font-semibold text-slate-100 hover:border-cyan-300 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300";
 const primary = "inline-flex min-h-11 items-center justify-center rounded-xl bg-cyan-300 px-4 py-2.5 font-bold text-slate-950 hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300";
-function correction(venue?: Venue, date?: string) {
-  const subject = `Central Oregon karaoke update${venue ? ": " + venue.name : ""}`;
-  const body = `Venue: ${venue?.name ?? ""}\nCity: ${venue?.city ?? ""}\nDate or recurring day: ${date ?? ""}\nKaraoke start / end: \nHoliday cancellation or changes: \nKJ / host: \nVenue or flyer link: \n\nThanks!`;
-  return "mailto:hello@singhub.app?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-}
-function VenueLinks({venue,source,date}:{venue:Venue;source?:string;date?:string}) {
+function VenueLinks({venue,source}:{venue:Venue;source?:string}) {
   return <div className="mt-4 flex flex-wrap gap-2">
     <a className={button} href={source || venue.source} target="_blank" rel="noreferrer">Source ↗</a>
-    <a className={button} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue.name + " " + venue.address)}`} target="_blank" rel="noreferrer">Directions ↗</a>
-    <a className={button} href={venue.contact} target="_blank" rel="noreferrer">Venue ↗</a>
-    <a className={button} href={correction(venue,date)}>Send update</a>
+    <a className={button} data-analytics-event="oregon_directions_click" data-venue-slug={venue.id} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue.name + " " + venue.address)}`} target="_blank" rel="noreferrer">Directions ↗</a>
+    <a className={button} data-analytics-event="oregon_venue_website_click" data-venue-slug={venue.id} href={venue.contact} target="_blank" rel="noreferrer">Venue ↗</a>
+    <a className={button} href={`/oregon/venues/${venue.id}#pin-form`} data-analytics-event="oregon_update_open" data-venue-slug={venue.id}>Send update</a>
   </div>;
 }
 function HolidayCard({entry}:{entry:HolidayEntry}) {
@@ -65,8 +69,9 @@ function HolidayCard({entry}:{entry:HolidayEntry}) {
     <p className="mt-1 text-base font-semibold text-cyan-200">{entry.time}</p>
     {venue.host && <p className="mt-1 text-sm text-slate-300">{venue.host}</p>}
     <p className="mt-2 text-sm leading-relaxed text-slate-300">{entry.note}</p>
+    {entry.confirmedOn && ["confirmed","cancelled"].includes(entry.status) && <p className="mt-2 text-xs font-semibold text-emerald-200">Direct evidence reviewed {formatDate(entry.confirmedOn,{month:"short",day:"numeric",year:"numeric"})}</p>}
     <p className="mt-2 text-sm text-slate-400">{venue.address}</p>
-    <VenueLinks venue={venue} source={entry.source} date={entry.date}/>
+    <VenueLinks venue={venue} source={entry.source}/>
   </article>;
 }
 function Holiday({archived}:{archived:boolean}) {
@@ -95,6 +100,7 @@ function Holiday({archived}:{archived:boolean}) {
         return <section id={`day-${date}`} key={date} className="scroll-mt-6" aria-labelledby={`heading-${date}`}>
           <h3 id={`heading-${date}`} className="mb-2 text-lg font-bold text-white">{formatDate(date,{weekday:"long",month:"short",day:"numeric"})}{date.endsWith("-24") ? " · Christmas Eve" : date.endsWith("-25") ? " · Christmas Day" : ""}</h3>
           {events.length ? <div className="grid gap-3 sm:grid-cols-2">{events.map(entry => <HolidayCard key={entry.id} entry={entry}/>)}</div> : <p className="rounded-xl border border-dashed border-slate-700 px-4 py-3 text-sm text-slate-400">No holiday-specific karaoke announcement verified for this date yet. This does not mean venues are closed.</p>}
+          {events.length>0 && <OregonDayShare date={date} rows={events.flatMap(e=>{const v=venueMap.get(e.venueId);return v?[{venue:v.name,city:v.city,time:e.time,status:e.status,note:e.note}]:[];})}/>}
         </section>;
       })}
     </div>
@@ -130,6 +136,7 @@ export default async function OregonPage() {
   const hero = await getHostMediaSettings(SITE_OREGON_HERO_KEY).catch(() => null);
   const archived = localDate() > data.holidayEnd;
   const seasonalHero = !archived && !hero?.heroUrl;
+  const description = archived ? regularDescription : seasonalDescription;
   const structured = {"@context":"https://schema.org","@type":"CollectionPage",name:"Karaoke in Bend and Central Oregon",url:"https://singhub.app/oregon",description,dateModified:data.updated,inLanguage:"en-US",publisher:{"@type":"Organization",name:"SingHUB",url:"https://singhub.app"},about:{"@type":"Place",name:"Central Oregon, United States"},mainEntity:{"@type":"ItemList",itemListElement:data.venues.map((v,i)=>({"@type":"ListItem",position:i+1,name:v.name,url:"https://singhub.app/oregon#"+v.id}))}};
   return <main data-scroll-page="oregon" className="w-full bg-slate-950 text-slate-100">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structured).replace(/</g,"\\u003c")}}/>
@@ -156,8 +163,8 @@ export default async function OregonPage() {
     <div className="mt-8 space-y-12">{archived?<><OregonSingBoard/><Regular/><Holiday archived/></>:<><OregonSingBoard/><Holiday archived={false}/><Regular/></>}</div>
     <section className="mt-10 rounded-2xl border border-fuchsia-400/25 bg-slate-950 p-5 sm:p-7" aria-labelledby="help-heading">
       <h2 id="help-heading" className="text-2xl font-black text-white">Venue or karaoke host in Central Oregon?</h2>
-      <p className="mt-2 max-w-2xl text-slate-300">Help us keep the calendar accurate. Send your days, times, host, holiday changes and a link to your current flyer or venue calendar. We review updates before adding them.</p>
-      <a className={primary+" mt-4"} href="#singboard">Pin an update to SingBOARD</a>
+      <p className="mt-2 max-w-2xl text-slate-300">Missing a spot, hosting a night or spotted a schedule change? Send a quick update. We review submissions before adding them.</p>
+      <a className={primary+" mt-4"} href="#pin-form">Send a quick update</a>
     </section>
     <footer className="mt-8 border-t border-slate-700 pt-5 text-sm text-slate-400">SingHUB · Central Oregon beta <span className="px-2">·</span><Link href="/" className="text-cyan-200 underline">San Diego edition</Link></footer>
       </div>

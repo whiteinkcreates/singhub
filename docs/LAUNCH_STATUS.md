@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 17 Central Oregon trip rollout
+
+Map PR #643 previously merged and production verified (14 address-reviewed pins; holiday dates separated from regular schedule). Today's proposed rollout adds compact private feedback intake, shareable dated notices/Story PNG, Oregon-only analytics events and campaign attribution, direct confirmation date labels, and evergreen metadata after Dec 26. No schedule or San Diego canonical edits. Exact-head CI, production verification and GA4 real-event visibility remain separate evidence gates. SCOUT run 4ef0aa16-49cf-4e20-bde6-74267bbc5ced logged new source-backed Dogwood Dec 25 closure pending review, not public.
+
 ## December 16 Central Oregon beta
 
 #644 merged and visually verified on production desktop. Follow-up proposes full-viewport sticky hero, portrait mobile art direction and rising content sheet; changes remain route-scoped and require exact-head CI and production checks.
