@@ -5,6 +5,7 @@ import {accountClient,sendAccountLink} from '@/lib/v2/singerAccount';
 import {trackEvent} from '@/lib/analytics';
 import type {SingHubOffer} from '@/lib/venueEnhancements';
 import {VenueOfferPresentation,type OfferUnlock} from './VenueOfferPresentation';
+import {ShareCheckIn} from '@/components/feedback/ShareCheckIn';
 
 type VisitStatus='none'|'pending'|'confirmed';
 type Eligibility={phase:'early'|'open'|'closed';open:boolean;reason:string;startTime:string|null};
@@ -222,6 +223,7 @@ export function TourStopCheckIn({venueSlug,venueName,offer}:{venueSlug:string;ve
     </div>
    </>}
    {justCheckedIn&&<section className="gig-reward-reveal" aria-label="Check-in result" role="status" aria-live="polite"><strong className="gig-reward-title">✓ You&apos;re checked in!</strong><p>{venueName} is saved to your SingHUB visit history.</p>{justEarnedTourStop&&<div className="gig-reward-item"><span aria-hidden="true">★</span><div><strong>TourStop collected!</strong><p>Another karaoke venue added to My Tour.</p><Link href="/account#tour-stops">See My Tour</Link></div></div>}{justUnlockedOffer&&<div className="gig-reward-item"><span aria-hidden="true">✦</span><div><strong>SingHUB offer unlocked</strong><p>Your offer is ready below. Open it when the person honoring your perk is ready.</p></div></div>}</section>}
+   {justCheckedIn&&<ShareCheckIn venueName={venueName} venueSlug={venueSlug}/>}
    <p role="status">{message}</p>
    {errorMessage&&<p role="alert">{errorMessage}</p>}
    {offerUnlock&&<VenueOfferPresentation offer={offerUnlock} venueSlug={venueSlug} venueName={venueName} onChange={setOfferUnlock} onLiveChange={setPresentingOffer}/>}
