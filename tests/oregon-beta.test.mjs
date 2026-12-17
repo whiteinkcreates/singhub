@@ -58,3 +58,23 @@ test("Oregon hero is independently editable and retains SEO copy",()=>{
  assert.ok(read("src/components/admin/MainHeroEditor.tsx").includes('path:"/oregon"'));
  assert.ok(read("src/app/api/admin/host-profiles/route.ts").includes("revalidatePath('/oregon')"));
 });
+
+test("Oregon map coordinates are separate, sourced and address-bound",()=>{
+ const coordinates=JSON.parse(read("src/app/oregon/coordinates.json"));
+ const explorer=read("src/app/oregon/OregonVenueExplorer.tsx");
+ const map=read("src/app/oregon/OregonMapClient.tsx");
+ assert.equal(Object.keys(coordinates).length,data.venues.length);
+ for(const v of data.venues){
+   const point=coordinates[v.id];
+   assert.equal(point.address,v.address);
+   assert.ok(point.latitude>43&&point.latitude<45);
+   assert.ok(point.longitude>-122&&point.longitude<-120);
+   assert.equal(new URL(point.source).protocol,"https:");
+   assert.ok(point.method&&point.reviewedOn);
+ }
+ assert.ok(explorer.includes('useState<"list"|"map">("list")'));
+ assert.ok(explorer.includes("loc.address===entry.venue.address"));
+ assert.ok(explorer.includes("h.date===date"));
+ assert.ok(explorer.includes("This does not mean venues are closed."));
+ assert.ok(map.includes("SingHubBasemap")&&map.includes("createVenueMapPin"));
+});

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import data from "./schedule.json";
 import { OregonSingBoard } from "./OregonSingBoard";
+import { OregonVenueExplorer } from "./OregonVenueExplorer";
 import { PositionedImage } from "@/components/media/PositionedImage";
 import { SITE_OREGON_HERO_KEY } from "@/lib/hostMedia";
 import { getHostMediaSettings } from "@/lib/hostMedia.server";
@@ -107,6 +108,7 @@ function Regular() {
       <p className="mt-2 max-w-2xl text-slate-300">Karaoke bars, breweries, private karaoke rooms and monthly events across Central Oregon. Published and reported schedules are labeled separately while we verify each one.</p>
       </div><a href="#christmas" className={button}>Christmas week ↑</a></div>
     <p className="mt-4 rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm leading-relaxed text-slate-300">Regular schedules are not holiday dates. Confirm with the venue before heading out, particularly on Christmas Eve and Christmas Day.</p>
+    <OregonVenueExplorer venues={data.venues} holiday={data.holiday}>
     <nav aria-label="Central Oregon towns" className="mt-4 flex flex-wrap gap-2">{cities.map(city => <a key={city} href={`#city-${city.toLowerCase().replaceAll(" ","-")}`} className={button}>{city}</a>)}</nav>
     <div className="mt-6 space-y-7">{cities.map(city => <section key={city} id={`city-${city.toLowerCase().replaceAll(" ","-")}`} className="scroll-mt-6">
       <h3 className="mb-3 text-xl font-bold text-white">Karaoke in {city}, Oregon</h3>
@@ -120,6 +122,7 @@ function Regular() {
           <VenueLinks venue={venue}/>
         </article>)}</div>
     </section>)}</div>
+    </OregonVenueExplorer>
   </section>;
 }
 
@@ -141,7 +144,7 @@ export default async function OregonPage() {
         <p className="text-xs font-black uppercase tracking-widest text-cyan-300">Central Oregon · {archived ? "Early access" : "Christmas week 2026"}</p>
         <h1 id="oregon-hero-title" className="mt-3 max-w-3xl text-4xl font-black leading-tight tracking-tight text-white sm:text-6xl">Find karaoke in Bend, Oregon.</h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">SingHUB is mapping public karaoke and private singing rooms in Bend and surrounding towns. Browse Christmas week announcements or check the regular weekly lineup.</p>
-        <div className="mt-6 flex flex-wrap gap-3"><a className={primary} href={archived?"#regular":"#christmas"}>{archived?"Regular schedules":"Christmas week · Dec 20–26"}</a><a className={button} href={archived?"#christmas":"#regular"}>{archived?"Christmas 2026 archive":"Regular schedules ↓"}</a></div>
+        <div className="mt-6 flex flex-wrap gap-3"><a className={primary} href={archived?"#regular":"#christmas"}>{archived?"Regular schedules":"Christmas week · Dec 20–26"}</a><a className={button} href={archived?"#christmas":"#regular"}>{archived?"Christmas 2026 archive":"Regular schedules & map ↓"}</a></div>
         <p className="mt-4 text-sm text-slate-300">Research updated <time dateTime={data.updated}>{formatDate(data.updated,{month:"long",day:"numeric",year:"numeric"})}</time>. This beta is not a complete regional directory.</p>
       </div>
     </section>
