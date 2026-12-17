@@ -1,0 +1,114 @@
+{
+  "capitol": {
+    "address": "190 NW Oregon Ave, Bend, OR",
+    "latitude": 44.059621535363,
+    "longitude": -121.313171299938,
+    "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=190%20NW%20Oregon%20Ave%2C%20Bend%2C%20OR&benchmark=Public_AR_Current&format=json",
+    "method": "Census address-range match",
+    "reviewedOn": "2026-12-16"
+  },
+  "bunk-brew": {
+    "address": "42 NW Hawthorne Ave, Bend, OR",
+    "latitude": 44.058004686995,
+    "longitude": -121.307870673981,
+    "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=42%20NW%20Hawthorne%20Ave%2C%20Bend%2C%20OR&benchmark=Public_AR_Current&format=json",
+    "method": "Census address-range match",
+    "reviewedOn": "2026-12-16"
+  },
+  "dogwood": {
+    "address": "821 NE 2nd St, Bend, OR",
+    "latitude": 44.058183344724,
+    "longitude": -121.30398673938,
+    "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=821%20NE%202nd%20St%2C%20Bend%2C%20OR&benchmark=Public_AR_Current&format=json",
+    "method": "Census address-range match",
+    "reviewedOn": "2026-12-16"
+  },
+  "jcs": {
+    "address": "642 NW Franklin Ave, Bend, OR",
+    "latitude": 44.057744307028,
+    "longitude": -121.314455376364,
+    "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=642%20NW%20Franklin%20Ave%2C%20Bend%2C%20OR&benchmark=Public_AR_Current&format=json",
+    "method": "Census address-range match",
+    "reviewedOn": "2026-12-16"
+  },
+  "mj": {
+    "address": "102 NW Greenwood Ave, Bend, OR",
+    "latitude": 44.060000946806,
+    "longitude": -121.308898962478,
+    "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=102%20NW%20Greenwood%20Ave%2C%20Bend%2C%20OR&benchmark=Public_AR_Current&format=json",
+    "method": "Census address-range match",
+    "reviewedOn": "2026-12-16"
+  },
+  "bridge99": {
+    "address": "63063 Layton Ave, Bend, OR",
+    "latitude": 44.090318707231,
+    "longitude": -121.291217227781,
+    "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=63063%20Layton%20Ave%2C%20Bend%2C%20OR&benchmark=Public_AR_Current&format=json",
+    "method": "Census address-range match",
+    "reviewedOn": "2026-12-16"
+  },
+  "lava-lanes": {
+    "address": "1555 NE Forbes Rd, Bend, OR",
+    "latitude": 44.056070479019,
+    "longitude": -121.282999803167,
+    "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1555%20NE%20Forbes%20Rd%2C%20Bend%2C%20OR&benchmark=Public_AR_Current&format=json",
+    "method": "Census address-range match",
+    "reviewedOn": "2026-12-16"
+  },
+  "coreys": {
+    "address": "928 NW Bond St, Bend, OR",
+    "latitude": 44.058395,
+    "longitude": -121.312393,
+    "source": "https://maps.roadtrippers.com/us/bend-or/food-drink/coreys-bar-grill-bend",
+    "method": "venue-specific map listing",
+    "reviewedOn": "2026-12-16"
+  },
+  "astro": {
+    "address": "939 NW Bond St, Bend, OR",
+    "latitude": 44.05887,
+    "longitude": -121.31293,
+    "source": "https://maps.roadtrippers.com/us/bend-or/entertainment/the-astro-lounge-bend-or",
+    "method": "venue-specific map listing",
+    "reviewedOn": "2026-12-16"
+  },
+  "bend-the-mic": {
+    "address": "50 SW Bond St, Suite 3, Bend, OR",
+    "latitude": 44.050992774473,
+    "longitude": -121.316393542298,
+    "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=50%20SW%20Bond%20St%2C%20Bend%2C%20OR&benchmark=Public_AR_Current&format=json",
+    "method": "Census address-range match",
+    "reviewedOn": "2026-12-16"
+  },
+  "mcmenamins": {
+    "address": "700 NW Bond St, Bend, OR",
+    "latitude": 44.05666,
+    "longitude": -121.314522,
+    "source": "https://api2.roadtrippers.com/us/bend-or/accommodation/mcmenamins-old-st-francis-school",
+    "method": "venue-specific map listing",
+    "reviewedOn": "2026-12-16"
+  },
+  "blacksmith": {
+    "address": "308 SW Evergreen Ave, Redmond, OR",
+    "latitude": 44.272511251333,
+    "longitude": -121.171220499333,
+    "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=308%20SW%20Evergreen%20Ave%2C%20Redmond%2C%20OR&benchmark=Public_AR_Current&format=json",
+    "method": "Census address-range match",
+    "reviewedOn": "2026-12-16"
+  },
+  "hardtails": {
+    "address": "175 N Larch St, Sisters, OR",
+    "latitude": 44.291934340658,
+    "longitude": -121.546359026948,
+    "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=175%20N%20Larch%20St%2C%20Sisters%2C%20OR&benchmark=Public_AR_Current&format=json",
+    "method": "Census address-range match",
+    "reviewedOn": "2026-12-16"
+  },
+  "wetlands": {
+    "address": "51375 Hwy 97, La Pine, OR",
+    "latitude": 43.666766478515,
+    "longitude": -121.506752943403,
+    "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=51375%20Hwy%2097%2C%20La%20Pine%2C%20OR&benchmark=Public_AR_Current&format=json",
+    "method": "Census address-range match",
+    "reviewedOn": "2026-12-16"
+  }
+}
