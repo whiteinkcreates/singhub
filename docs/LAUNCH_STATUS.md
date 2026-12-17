@@ -2,6 +2,8 @@
 
 ## December 16 Central Oregon beta
 
+Seasonal artwork selected: Santa karaoke flyover for `/oregon`. Proposed code uses the supplied WebP during the holiday period, keeps the canonical header wordmark, gives the image its full aspect ratio above mobile copy, and restores the normal fallback after December 26. Existing admin overrides retain priority. Pending exact-head CI and production visual verification; no venue data changed.
+
 #638 and #640 merged and verified on production: landing, sitemap, SingBOARD intake and all 14 venue detail routes returned HTTP 200. Oregon-specific hero slot proposed in the existing Main Page Heroes editor, using the existing SingHUB artwork as a temporary fallback until Corey selects seasonal art. Map mode is a separate next step requiring address-reviewed Central Oregon coordinates.
 
 Proposed standalone, indexable /oregon route for the Christmas 2026 trip and ongoing regional discovery. Separate dated holiday evidence from regular venue schedules. Public beta uses a reviewed allowlist; private SCOUT and San Diego canonical sync are unchanged. See [Oregon beta operations](oregon-beta.md). Release requires exact-head validation and production verification.
