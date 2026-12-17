@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import data from "./schedule.json";
 import { OregonSingBoard } from "./OregonSingBoard";
+import { PositionedImage } from "@/components/media/PositionedImage";
+import { SITE_OREGON_HERO_KEY } from "@/lib/hostMedia";
+import { getHostMediaSettings } from "@/lib/hostMedia.server";
 
 export const revalidate = 3600;
 const title = "Karaoke in Bend & Central Oregon | Christmas 2026 & Weekly Schedule | SingHUB";
@@ -120,7 +123,8 @@ function Regular() {
   </section>;
 }
 
-export default function OregonPage() {
+export default async function OregonPage() {
+  const hero = await getHostMediaSettings(SITE_OREGON_HERO_KEY).catch(() => null);
   const archived = localDate() > data.holidayEnd;
   const structured = {"@context":"https://schema.org","@type":"CollectionPage",name:"Karaoke in Bend and Central Oregon",url:"https://singhub.app/oregon",description,dateModified:data.updated,inLanguage:"en-US",publisher:{"@type":"Organization",name:"SingHUB",url:"https://singhub.app"},about:{"@type":"Place",name:"Central Oregon, United States"},mainEntity:{"@type":"ItemList",itemListElement:data.venues.map((v,i)=>({"@type":"ListItem",position:i+1,name:v.name,url:"https://singhub.app/oregon#"+v.id}))}};
   return <main className="mx-auto max-w-5xl bg-slate-950 px-4 pb-14 pt-5 text-slate-100 sm:px-6 sm:pt-8">
@@ -129,14 +133,16 @@ export default function OregonPage() {
       <Link href="/" aria-label="SingHUB San Diego edition"><Image src="/images/singhub-v2/singhub-wordmark.png" alt="SingHUB" width={128} height={52} className="h-auto w-32"/></Link>
       <a href="#singboard" className={button}>Pin an update</a>
     </header>
-    <section className="relative mt-5 overflow-hidden rounded-3xl border border-cyan-400/25 bg-slate-950 p-5 sm:p-9">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-cyan-400/10 via-transparent to-fuchsia-500/10"/>
-      <div className="relative">
-        <p className="text-xs font-black uppercase tracking-widest text-cyan-300">Central Oregon · Early access</p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-black leading-tight tracking-tight text-white sm:text-6xl">Find karaoke in Bend, Oregon.</h1>
+    <section id="oregon-hero" aria-labelledby="oregon-hero-title" className="relative isolate mt-5 flex min-h-[360px] items-end overflow-hidden rounded-3xl border border-white/15 bg-slate-950 px-5 py-7 sm:min-h-[430px] sm:p-9">
+      <PositionedImage src={hero?.heroUrl || "/images/singhub-v2/singhub-venues-alley.webp"} alt={hero?.heroAlt || ""} aria-hidden={!hero?.heroAlt || undefined} placement={hero?.heroPlacement} position={hero?.heroPosition || "center"} className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-slate-950 via-slate-950/85 to-slate-950/15 sm:bg-gradient-to-r sm:from-slate-950 sm:via-slate-950/80 sm:to-slate-950/15"/>
+      {!archived && <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(239,68,68,0.16),transparent_50%)]"/>}
+      <div className="relative w-full">
+        <p className="text-xs font-black uppercase tracking-widest text-cyan-300">Central Oregon · {archived ? "Early access" : "Christmas week 2026"}</p>
+        <h1 id="oregon-hero-title" className="mt-3 max-w-3xl text-4xl font-black leading-tight tracking-tight text-white sm:text-6xl">Find karaoke in Bend, Oregon.</h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">SingHUB is mapping public karaoke and private singing rooms in Bend and surrounding towns. Browse Christmas week announcements or check the regular weekly lineup.</p>
         <div className="mt-6 flex flex-wrap gap-3"><a className={primary} href={archived?"#regular":"#christmas"}>{archived?"Regular schedules":"Christmas week · Dec 20–26"}</a><a className={button} href={archived?"#christmas":"#regular"}>{archived?"Christmas 2026 archive":"Regular schedules ↓"}</a></div>
-        <p className="mt-4 text-sm text-slate-400">Research updated <time dateTime={data.updated}>{formatDate(data.updated,{month:"long",day:"numeric",year:"numeric"})}</time>. This beta is not a complete regional directory.</p>
+        <p className="mt-4 text-sm text-slate-300">Research updated <time dateTime={data.updated}>{formatDate(data.updated,{month:"long",day:"numeric",year:"numeric"})}</time>. This beta is not a complete regional directory.</p>
       </div>
     </section>
     <div className="mt-8 space-y-12">{archived?<><OregonSingBoard/><Regular/><Holiday archived/></>:<><OregonSingBoard/><Holiday archived={false}/><Regular/></>}</div>

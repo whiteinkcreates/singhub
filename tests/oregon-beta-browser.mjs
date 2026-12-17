@@ -11,6 +11,9 @@ try{
     assert.equal(response.status(),200);
     await page.getByRole("heading",{name:/Find karaoke in Bend/}).waitFor();
     assert.match(await page.title(),/Karaoke in Bend/);
+    assert.equal(await page.locator("#oregon-hero img").count(),1);
+    assert.ok((await page.locator("#oregon-hero").boundingBox()).height>=350);
+    await page.locator("#oregon-hero img").evaluate(img=>img.decode());
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),"https://singhub.app/oregon");
     assert.match(await page.locator('meta[name="robots"]').getAttribute("content"),/index, follow/);
     assert.equal(await page.locator("#christmas").count(),1);
