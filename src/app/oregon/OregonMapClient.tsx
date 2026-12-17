@@ -31,7 +31,7 @@ export default function OregonMapClient({points,holidayOnly}:{points:OregonPoint
             {!holidayOnly && <><p><strong>{evidenceStatus[venue.evidence] ?? "Unverified"}</strong><br/>{venue.schedule}</p><p className="text-xs">Regular schedule, not holiday confirmation.</p></>}
             {notices.map(h=><p key={h.id}><strong>Dec {h.date.slice(-2)} · {holidayStatus[h.status] ?? "Unverified"}</strong><br/>{h.time}<br/>{h.note}</p>)}
             <a href={`/oregon/venues/${venue.id}`}>Venue profile</a>{" · "}
-            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue.name+" "+venue.address)}`} target="_blank" rel="noreferrer">Directions</a>
+            <a data-analytics-event="oregon_directions_click" data-venue-slug={venue.id} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue.name+" "+venue.address)}`} target="_blank" rel="noreferrer">Directions</a>
           </div>
         </Popup>
       </Marker>)}

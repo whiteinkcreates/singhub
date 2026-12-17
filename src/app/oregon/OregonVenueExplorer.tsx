@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import {trackEvent} from "@/lib/analytics";
 import coordinates from "./coordinates.json";
 import type schedule from "./schedule.json";
 
@@ -38,13 +39,13 @@ export function OregonVenueExplorer({venues,holiday,children}:{venues:OregonVenu
   }),[matches]);
   return <>
     <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Directory view">
-      {(["list","map"] as const).map(value=><button key={value} type="button" aria-pressed={mode===value} onClick={()=>setMode(value)} className={control+" "+(mode===value?"border-cyan-300 bg-cyan-300/15 text-cyan-200":"")}>{value==="list"?"List view":"Map view"}</button>)}
+      {(["list","map"] as const).map(value=><button key={value} type="button" aria-pressed={mode===value} onClick={()=>{setMode(value);trackEvent("oregon_directory_view",{view_mode:value});}} className={control+" "+(mode===value?"border-cyan-300 bg-cyan-300/15 text-cyan-200":"")}>{value==="list"?"List view":"Map view"}</button>)}
     </div>
     <div hidden={mode!=="list"}>{children}</div>
     {mode==="map" && <div className="mt-4 space-y-4">
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="grid gap-1 text-sm font-semibold text-slate-300">Town<select className={control} value={town} onChange={e=>setTown(e.target.value)}><option value="all">All towns</option>{towns.map(t=><option key={t}>{t}</option>)}</select></label>
-        <label className="grid gap-1 text-sm font-semibold text-slate-300">Holiday date<select className={control} value={date} onChange={e=>setDate(e.target.value)}><option value="all">All venues · regular directory</option><option value="holiday">Dec 20–26 · holiday notices</option>{dates.map(d=><option key={d} value={d}>Dec {d.slice(-2)}{d.endsWith("24")?" · Christmas Eve":d.endsWith("25")?" · Christmas Day":""}</option>)}</select></label>
+        <label className="grid gap-1 text-sm font-semibold text-slate-300">Town<select className={control} value={town} onChange={e=>{setTown(e.target.value);trackEvent("oregon_map_filter",{filter_type:"town",filter_value:e.target.value});}}><option value="all">All towns</option>{towns.map(t=><option key={t}>{t}</option>)}</select></label>
+        <label className="grid gap-1 text-sm font-semibold text-slate-300">Holiday date<select className={control} value={date} onChange={e=>{setDate(e.target.value);trackEvent("oregon_map_filter",{filter_type:"holiday_date",filter_value:e.target.value});}}><option value="all">All venues · regular directory</option><option value="holiday">Dec 20–26 · holiday notices</option>{dates.map(d=><option key={d} value={d}>Dec {d.slice(-2)}{d.endsWith("24")?" · Christmas Eve":d.endsWith("25")?" · Christmas Day":""}</option>)}</select></label>
       </div>
       <p role="status" className="text-sm text-slate-300">{points.length} of {matches.length} matching venues mapped. {date==="all"?"Regular schedules are not holiday confirmations.":"Includes dated announcements, conflicts and cancellations, not just confirmed shows."}</p>
       {points.length ? <Map points={points} holidayOnly={date!=="all"}/> : <p className="rounded-xl border border-dashed border-slate-700 p-5 text-slate-300">{matches.length?"Locations are not yet mapped. See the venue links below.":"No holiday-specific notice found for this selection. This does not mean venues are closed."}</p>}

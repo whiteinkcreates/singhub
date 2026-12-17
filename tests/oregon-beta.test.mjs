@@ -87,3 +87,19 @@ test("Oregon map coordinates are separate, sourced and address-bound",()=>{
  assert.ok(explorer.includes("This does not mean venues are closed."));
  assert.ok(map.includes("SingHubBasemap")&&map.includes("createVenueMapPin"));
 });
+
+test("Oregon rollout keeps moderation, sharing, attribution and season transition scoped",()=>{
+ const form=read("src/app/oregon/OregonPinForm.tsx");
+ const share=read("src/app/oregon/OregonDayShare.tsx");
+ const analytics=read("src/lib/analytics.ts");
+ const provider=read("src/components/analytics/AnalyticsProvider.tsx");
+ assert.ok(form.includes("<details")&&form.includes("Missing venue / feedback"));
+ assert.ok(!form.includes('name="name" required'));
+ assert.ok(form.includes('trackEvent("oregon_pin_submit",{venue_slug:v?.id,update_type:val("type")})'));
+ assert.ok(share.includes("canvas.width=1080;canvas.height=1920")&&share.includes("utm_campaign=oregon_christmas_2026"));
+ assert.ok(share.includes("Conflicting information")&&share.includes("Cancelled / closed")&&share.includes("Regular schedules are not holiday confirmations."));
+ assert.ok(page.includes("OregonDayShare date={date}")&&page.includes("generateMetadata()"));
+ assert.ok(page.includes("archived ? regularTitle : seasonalTitle")&&page.includes("Direct evidence reviewed"));
+ assert.ok(provider.includes("oregon_guide_view")&&provider.includes("oregon_venue_view")&&provider.includes("oregon_venue_open"));
+ assert.ok(analytics.includes('market:"central-oregon"'));
+});

@@ -38,7 +38,17 @@ try{
     assert.ok(await page.locator("#regular").innerText().then(s=>s.includes("Corey's Bar & Grill")&&s.includes("The Astro Lounge")));
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow");
     await page.screenshot({path:"/tmp/oregon-beta-qa/"+label+".png",fullPage:true});
-    await page.locator('a[href="#regular"]').first().click();
+    const day=page.locator("#day-2026-12-24");
+    await day.getByRole("button",{name:"Save Story image"}).waitFor();
+    const downloadPromise=page.waitForEvent("download");
+    await day.getByRole("button",{name:"Save Story image"}).click();
+    const download=await downloadPromise;
+    assert.equal(download.suggestedFilename(),"SingHUB-Oregon-2026-12-24.png");
+    // The sticky hero is deliberately covered by the sheet after scrolling.
+    // Return to the top before testing its visible navigation CTA.
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+    await page.waitForFunction(()=>window.scrollY===0);
+    await page.locator('#oregon-hero a[href="#regular"]').click();
     assert.equal(new URL(page.url()).hash,"#regular");
     await page.getByRole("button",{name:"Map view"}).click();
     await page.locator(".leaflet-marker-icon").first().waitFor({timeout:30000});
@@ -61,6 +71,25 @@ try{
     assert.equal(await page.locator("#pin-form select").first().inputValue(),"coreys");
     assert.ok(await page.locator("#singboard").innerText().then(s=>s.includes("No reviewed pins yet")));
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    const form=page.locator("#pin-form");
+    assert.equal(await form.locator("details").getAttribute("open"),null);
+    assert.equal(await form.locator('[name="name"]').getAttribute("required"),null);
+    let submitted;
+    await page.route("**/api/submit-listing",async route=>{
+      submitted=route.request().postDataJSON();
+      await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true})});
+    });
+    await form.getByLabel("Update type").selectOption("Cancellation / closure");
+    await form.getByLabel("Event date (if applicable)").fill("2026-12-25");
+    await form.getByLabel("What should singers know?").fill("ISOLATED BROWSER TEST ONLY: hypothetical cancellation");
+    await form.getByRole("button",{name:"Submit pin"}).click();
+    await form.getByText("Pin submitted for review.",{exact:false}).waitFor();
+    assert.equal(submitted.submissionType,"support_request");
+    assert.equal(submitted.supportCategory,"listing");
+    assert.equal(submitted.venueName,"Corey's Bar & Grill");
+    assert.equal(submitted.submitterContact,"");
+    assert.match(submitted.notes,/2026-12-25/);
+    assert.equal(await page.locator("#singboard article").count(),0,"No mock submission published");
     await page.screenshot({path:"/tmp/oregon-beta-qa/"+label+"-venue.png",fullPage:true});
     await page.close();
   }
