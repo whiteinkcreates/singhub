@@ -198,7 +198,7 @@ export default async function PremiumVenuePage({ searchParams }: { searchParams:
             <Link href="/claim-listing?premium=true" className="venue-offers-button venue-offers-solid">Tell us about your venue ↗</Link>
             <Link href={requestedVenue ? `/claim-listing?venue=${encodeURIComponent(requestedVenue)}` : "/claim-listing"} className="venue-offers-button venue-offers-outline">Update a free listing ↗</Link>
           </div>
-          <p className="mt-5 text-sm text-slate-300">We review Partner terms with you before enrollment or billing. Read our <Link className="underline" href="/privacy">Privacy Policy</Link>. Payment is never required to request a listing correction.</p>
+          <p className="mt-5 text-sm text-slate-300">We review Partner terms with you before enrollment or billing. Read our <Link className="underline" href="/venue-partner-terms">Venue Partnership Terms &amp; FAQ</Link> and <Link className="underline" href="/privacy">Privacy Policy</Link>. Payment is never required to request a listing correction.</p>
         </section>
       </div>
     </main>
