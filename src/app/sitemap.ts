@@ -43,6 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/group-venues",
     "/monthlymic",
     "/guides",
+    "/oregon",
     "/neighborhoods",
   ];
   const localRoutes = localSeoPages.map((page) => page.path);

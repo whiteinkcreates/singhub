@@ -1,4 +1,8 @@
 # SingHUB launch status
+
+## December 16 Central Oregon beta
+
+Proposed standalone, indexable /oregon route for the Christmas 2026 trip and ongoing regional discovery. Separate dated holiday evidence from regular venue schedules. Public beta uses a reviewed allowlist; private SCOUT and San Diego canonical sync are unchanged. See [Oregon beta operations](oregon-beta.md). Release requires exact-head validation and production verification.
 ## November 18 site and automation reconciliation
 
 Audit traced repeated sync failures to the exporter dropping a verified monthly event with unknown hours, not GitHub token access. The scoped repair preserves source-backed ordinal monthly schedules and reconciles venue summaries against the current canonical workbook (118 venues / 235 events). Production browser audit also reproduced a map Retry crash after WebGL initialization failure; safe partial-layer cleanup and regression coverage are included. See [audit evidence and remaining operational findings](SITE_AUDIT_2026-11-18.md). Local release regressions, data/assets, lint and TypeScript pass; production build, CI, deployment and renewed source-parity verification must be recorded separately. Intermittent Supabase future-issued JWT media failures remain an operational finding; protected secret values were unavailable and no credential change is claimed. A live privilege audit also found two member-write RPCs exposed contrary to repository intent; explicit server-only grants and three trigger search paths were repaired through a managed migration and verified by privilege queries and refreshed advisors. All 233 sitemap URLs returned HTTP 200.
