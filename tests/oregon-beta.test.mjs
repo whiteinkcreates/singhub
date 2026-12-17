@@ -48,3 +48,13 @@ test("Oregon SingBOARD only displays reviewed public allowlist and submits priva
  assert.ok(page.includes("OregonSingBoard"));
  assert.ok(read("src/app/oregon/venues/[slug]/page.tsx").includes("venueId={v.id}"));
 });
+
+test("Oregon hero is independently editable and retains SEO copy",()=>{
+ assert.ok(page.includes('id="oregon-hero"'));
+ assert.ok(page.includes('getHostMediaSettings(SITE_OREGON_HERO_KEY)'));
+ assert.ok(page.includes('hero?.heroPlacement'));
+ assert.ok(page.includes('singhub-venues-alley.webp'));
+ assert.ok(read("src/lib/hostMedia.ts").includes("SITE_OREGON_HERO_KEY] as const"));
+ assert.ok(read("src/components/admin/MainHeroEditor.tsx").includes('path:"/oregon"'));
+ assert.ok(read("src/app/api/admin/host-profiles/route.ts").includes("revalidatePath('/oregon')"));
+});
