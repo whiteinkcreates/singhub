@@ -14,6 +14,21 @@ try{
     assert.equal(await page.locator("#oregon-hero img").count(),1);
     assert.ok((await page.locator("#oregon-hero").boundingBox()).height>=350);
     await page.locator("#oregon-hero img").evaluate(img=>img.decode());
+    const hero = page.locator("#oregon-hero");
+    if(await hero.getAttribute("data-seasonal-hero")!==null){
+      const source=await hero.locator("img").evaluate(img=>img.currentSrc);
+      assert.ok(source.endsWith(label==="mobile"?"christmas-santa-flyover-portrait.webp":"christmas-santa-flyover.webp"),source);
+    }
+    const before=await hero.boundingBox();
+    const sheetBefore=await page.locator("#oregon-sheet").boundingBox();
+    await page.evaluate(()=>window.scrollTo(0,220));
+    await page.waitForFunction(()=>window.scrollY>=200);
+    const after=await hero.boundingBox();
+    const sheetAfter=await page.locator("#oregon-sheet").boundingBox();
+    assert.ok(Math.abs(after.y-before.y)<=2,"sticky hero must remain still while scrolling");
+    assert.ok(sheetAfter.y<sheetBefore.y-150,"content sheet must rise over hero");
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await page.waitForFunction(()=>window.scrollY===0);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),"https://singhub.app/oregon");
     assert.match(await page.locator('meta[name="robots"]').getAttribute("content"),/index, follow/);
     assert.equal(await page.locator("#christmas").count(),1);

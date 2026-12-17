@@ -2,6 +2,8 @@
 
 ## December 16 Central Oregon beta
 
+#644 merged and visually verified on production desktop. Follow-up proposes full-viewport sticky hero, portrait mobile art direction and rising content sheet; changes remain route-scoped and require exact-head CI and production checks.
+
 Seasonal artwork selected: Santa karaoke flyover for `/oregon`. Proposed code uses the supplied WebP during the holiday period, keeps the canonical header wordmark, gives the image its full aspect ratio above mobile copy, and restores the normal fallback after December 26. Existing admin overrides retain priority. Pending exact-head CI and production visual verification; no venue data changed.
 
 #638 and #640 merged and verified on production: landing, sitemap, SingBOARD intake and all 14 venue detail routes returned HTTP 200. Oregon-specific hero slot proposed in the existing Main Page Heroes editor, using the existing SingHUB artwork as a temporary fallback until Corey selects seasonal art. Map mode is a separate next step requiring address-reviewed Central Oregon coordinates.

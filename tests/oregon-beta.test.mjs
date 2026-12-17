@@ -56,6 +56,11 @@ test("Oregon hero is independently editable and retains SEO copy",()=>{
  assert.ok(page.includes('singhub-venues-alley.webp'));
  assert.ok(page.includes('christmas-santa-flyover.webp'));
  assert.ok(page.includes('const seasonalHero = !archived && !hero?.heroUrl;'));
+ assert.ok(page.includes('data-scroll-page="oregon"')&&page.includes("data-page-hero")&&page.includes("data-page-surface"));
+ assert.ok(page.includes('christmas-santa-flyover-portrait.webp'));
+ assert.equal(readFileSync(new URL("../public/images/oregon/christmas-santa-flyover-portrait.webp",import.meta.url)).subarray(8,12).toString(),"WEBP");
+ const style=read("src/components/layout/mainPageHero.css");
+ assert.ok(style.includes('[data-scroll-page="oregon"]')&&style.includes("100svh")&&style.includes("position:sticky"));
  assert.equal(readFileSync(new URL("../public/images/oregon/christmas-santa-flyover.webp",import.meta.url)).subarray(8,12).toString(),"WEBP");
  assert.ok(read("src/components/admin/MainHeroEditor.tsx").includes("christmas-santa-flyover.webp"));
  assert.ok(read("src/lib/hostMedia.ts").includes("SITE_OREGON_HERO_KEY] as const"));
