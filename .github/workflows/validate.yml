@@ -120,6 +120,26 @@ jobs:
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ (startsWith(github.head_ref, 'feat/gig-stubs-') || startsWith(github.head_ref, 'feat/tour-stops') || startsWith(github.head_ref, 'fix/gps-checkin-') || startsWith(github.head_ref, 'fix/hotel-hero-') || startsWith(github.head_ref, 'fix/mysinghub-') || startsWith(github.head_ref, 'fix/account-email-button-only-') || (startsWith(github.head_ref, 'reconcile/account-') || startsWith(github.head_ref, 'reconcile/venue-sales-'))) && 'qa-public-key' || '' }}
         run: npm run build
 
+      - name: Verify Central Oregon holiday beta on phone and desktop
+        if: startsWith(github.head_ref, 'feat/oregon-')
+        run: |
+          npx playwright install --with-deps chromium
+          npm run start -- --port 3100 > /tmp/oregon-beta-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          for attempt in $(seq 1 45); do
+            if curl --silent --fail http://127.0.0.1:3100/oregon > /dev/null; then break; fi
+            sleep 1
+          done
+          node tests/oregon-beta-browser.mjs
+
+      - name: Save Oregon beta browser evidence
+        if: always() && startsWith(github.head_ref, 'feat/oregon-')
+        uses: actions/upload-artifact@v4
+        with:
+          name: oregon-beta-qa
+          path: /tmp/oregon-beta-qa
+
       - name: Install browser for My SingHUB acceptance
         if: startsWith(github.head_ref, 'fix/mysinghub-')
         run: npx playwright install --with-deps chromium

@@ -1,0 +1,213 @@
+{
+  "updated": "2026-12-16",
+  "holidayStart": "2026-12-20",
+  "holidayEnd": "2026-12-26",
+  "venues": [
+    {
+      "id": "capitol",
+      "name": "The Capitol",
+      "city": "Bend",
+      "address": "190 NW Oregon Ave, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Tuesdays & Wednesdays · 8 PM–midnight (calendar listing)",
+      "host": "Lorin @zen",
+      "evidence": "organizer",
+      "source": "https://visitbend.com/event/karaoke-night-at-the-capitol-with-lorin-zen/2026-12-22/",
+      "contact": "https://thecapitolbend.com/"
+    },
+    {
+      "id": "bunk-brew",
+      "name": "Bunk+Brew",
+      "city": "Bend",
+      "address": "42 NW Hawthorne Ave, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Thursdays · 7–10 PM (calendar listing)",
+      "host": "",
+      "evidence": "organizer",
+      "source": "https://visitbend.com/event/karaoke-bunkbrew/2026-12-24/",
+      "contact": "https://www.bunkandbrew.com/"
+    },
+    {
+      "id": "dogwood",
+      "name": "Dogwood at the Pine Shed",
+      "city": "Bend",
+      "address": "821 NE 2nd St, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Sundays · 7–10 PM",
+      "host": "Tammy Larsen",
+      "evidence": "venue",
+      "source": "https://www.dogwoodatthepineshed.com/events",
+      "contact": "https://www.dogwoodatthepineshed.com/contact"
+    },
+    {
+      "id": "jcs",
+      "name": "JC's Bar + Grill",
+      "city": "Bend",
+      "address": "642 NW Franklin Ave, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Mondays · 8 PM",
+      "host": "",
+      "evidence": "venue",
+      "source": "https://www.jcsbend.com/menu",
+      "contact": "https://www.jcsbend.com/"
+    },
+    {
+      "id": "mj",
+      "name": "M&J Tavern",
+      "city": "Bend",
+      "address": "102 NW Greenwood Ave, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Tuesdays · time to confirm",
+      "host": "",
+      "evidence": "venue",
+      "source": "https://mj-tavern.com/",
+      "contact": "https://mj-tavern.com/"
+    },
+    {
+      "id": "bridge99",
+      "name": "Bridge 99 Brewery",
+      "city": "Bend",
+      "address": "63063 Layton Ave, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Saturdays · 6–9 PM",
+      "host": "DJ Jackie J / A Fine Note Karaoke Too!",
+      "evidence": "venue",
+      "source": "https://www.afinenotekaraoketoo.com/",
+      "contact": "https://bridge99brewery.com/events/"
+    },
+    {
+      "id": "lava-lanes",
+      "name": "Lava Lanes / 300 Club",
+      "city": "Bend",
+      "address": "1555 NE Forbes Rd, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Fridays & Saturdays · time to confirm",
+      "host": "",
+      "evidence": "venue",
+      "source": "https://lavalanesbend.com/",
+      "contact": "https://lavalanesbend.com/contact-us/"
+    },
+    {
+      "id": "coreys",
+      "name": "Corey's Bar & Grill",
+      "city": "Bend",
+      "address": "928 NW Bond St, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Reported Wednesdays & Thursdays · 9 PM–1 AM",
+      "host": "Cotton Fun Karaoke (reported)",
+      "evidence": "reported",
+      "source": "https://www.karalocal.com/karaoke/oregon/bend/at/coreys-bar-and-grill",
+      "contact": "https://www.facebook.com/coreysbendoregon"
+    },
+    {
+      "id": "astro",
+      "name": "The Astro Lounge",
+      "city": "Bend",
+      "address": "939 NW Bond St, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Reported Tuesday trivia/karaoke · 7:30–9 PM; Wed/Thu · 9 PM–1 AM",
+      "host": "Christina (reported Wed/Thu)",
+      "evidence": "reported",
+      "source": "https://community.bendsource.com/bend/LocationEvents?oid=2176792&type=upcoming",
+      "contact": "https://www.astroloungebend.com/"
+    },
+    {
+      "id": "bend-the-mic",
+      "name": "Bend The Mic",
+      "city": "Bend",
+      "address": "50 SW Bond St, Suite 3, Bend, OR",
+      "kind": "Private rooms",
+      "schedule": "Wed–Thu · 3–11 PM; Fri · 3 PM–midnight; Sat · 11 AM–midnight; Sun · 1–10 PM",
+      "host": "",
+      "evidence": "venue",
+      "source": "https://www.bendthemic.com/",
+      "contact": "https://www.bendthemic.com/"
+    },
+    {
+      "id": "mcmenamins",
+      "name": "McMenamins Old St. Francis School",
+      "city": "Bend",
+      "address": "700 NW Bond St, Bend, OR",
+      "kind": "Monthly karaoke",
+      "schedule": "Monthly dates vary · next advertised Jan 1, 2027, 7–10 PM",
+      "host": "DJ Jackie J / A Fine Note Karaoke Too!",
+      "evidence": "venue",
+      "source": "https://www.mcmenamins.com/events/279796-karaoke-night",
+      "contact": "https://www.mcmenamins.com/events/279796-karaoke-night"
+    },
+    {
+      "id": "blacksmith",
+      "name": "Blacksmith Public House",
+      "city": "Redmond",
+      "address": "308 SW Evergreen Ave, Redmond, OR",
+      "kind": "Public karaoke",
+      "schedule": "Thursdays · 6:30–9 PM",
+      "host": "DJ Chris",
+      "evidence": "venue",
+      "source": "https://www.blacksmithpublichouse.com/events",
+      "contact": "https://www.blacksmithpublichouse.com/"
+    },
+    {
+      "id": "hardtails",
+      "name": "Hardtails Bar & Grill",
+      "city": "Sisters",
+      "address": "175 N Larch St, Sisters, OR",
+      "kind": "Public karaoke",
+      "schedule": "Fridays & Saturdays · venue lists 9–11 PM; other listings differ",
+      "host": "",
+      "evidence": "conflict",
+      "source": "https://hardtailsdivebarandgrill.com/",
+      "contact": "https://hardtailsdivebarandgrill.com/"
+    },
+    {
+      "id": "wetlands",
+      "name": "Wetlands Taphouse",
+      "city": "La Pine",
+      "address": "51375 Hwy 97, La Pine, OR",
+      "kind": "Public karaoke",
+      "schedule": "Thursdays · 6–9 PM",
+      "host": "Dave",
+      "evidence": "venue",
+      "source": "https://wetlandslapine.com/events/",
+      "contact": "https://wetlandslapine.com/"
+    }
+  ],
+  "holiday": [
+    {
+      "id": "capitol-2026-12-22",
+      "venueId": "capitol",
+      "date": "2026-12-22",
+      "time": "8 PM–midnight",
+      "status": "advertised",
+      "source": "https://visitbend.com/event/karaoke-night-at-the-capitol-with-lorin-zen/2026-12-22/",
+      "note": "Dated organizer listing. Holiday operation not directly confirmed."
+    },
+    {
+      "id": "capitol-2026-12-23",
+      "venueId": "capitol",
+      "date": "2026-12-23",
+      "time": "8 PM–midnight",
+      "status": "advertised",
+      "source": "https://visitbend.com/event/karaoke-night-at-the-capitol-with-lorin-zen/2026-12-23/",
+      "note": "Dated organizer listing. Holiday operation not directly confirmed."
+    },
+    {
+      "id": "bunk-brew-2026-12-24",
+      "venueId": "bunk-brew",
+      "date": "2026-12-24",
+      "time": "7–10 PM",
+      "status": "advertised",
+      "source": "https://visitbend.com/event/karaoke-bunkbrew/2026-12-24/",
+      "note": "Christmas Eve calendar listing; check directly before visiting."
+    },
+    {
+      "id": "blacksmith-2026-12-24",
+      "venueId": "blacksmith",
+      "date": "2026-12-24",
+      "time": "Time not confirmed",
+      "status": "conflict",
+      "source": "https://www.blacksmithpublichouse.com/events",
+      "note": "Tourism calendar lists karaoke, but the venue's dated holiday calendar omits this night. Do not rely on it without direct confirmation."
+    }
+  ]
+}
