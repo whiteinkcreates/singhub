@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import data from "./schedule.json";
+import { OregonSingBoard } from "./OregonSingBoard";
 
 export const revalidate = 3600;
 const title = "Karaoke in Bend & Central Oregon | Christmas 2026 & Weekly Schedule | SingHUB";
@@ -109,7 +110,7 @@ function Regular() {
       <div className="grid gap-3 sm:grid-cols-2">{data.venues.filter(venue => venue.city === city).map(venue =>
         <article key={venue.id} id={venue.id} className="scroll-mt-6 rounded-2xl border border-slate-700/80 bg-slate-900 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2"><Status status={venue.evidence}/><span className="text-sm text-slate-400">{venue.kind}</span></div>
-          <h4 className="mt-3 text-xl font-bold text-white">{venue.name}</h4>
+          <h4 className="mt-3 text-xl font-bold text-white"><Link href={`/oregon/venues/${venue.id}`} className="hover:text-cyan-200 underline decoration-slate-600 underline-offset-4">{venue.name}</Link></h4>
           <p className="mt-1 font-semibold text-cyan-200">{venue.schedule}</p>
           {venue.host && <p className="mt-1 text-sm text-slate-300">{venue.host}</p>}
           <p className="mt-2 text-sm text-slate-400">{venue.address}</p>
@@ -126,7 +127,7 @@ export default function OregonPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structured).replace(/</g,"\\u003c")}}/>
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-4">
       <Link href="/" aria-label="SingHUB San Diego edition"><Image src="/images/singhub-v2/singhub-wordmark.png" alt="SingHUB" width={128} height={52} className="h-auto w-32"/></Link>
-      <a href={correction()} className={button}>Submit a schedule update</a>
+      <a href="#singboard" className={button}>Pin an update</a>
     </header>
     <section className="relative mt-5 overflow-hidden rounded-3xl border border-cyan-400/25 bg-slate-950 p-5 sm:p-9">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-cyan-400/10 via-transparent to-fuchsia-500/10"/>
@@ -138,11 +139,11 @@ export default function OregonPage() {
         <p className="mt-4 text-sm text-slate-400">Research updated <time dateTime={data.updated}>{formatDate(data.updated,{month:"long",day:"numeric",year:"numeric"})}</time>. This beta is not a complete regional directory.</p>
       </div>
     </section>
-    <div className="mt-8 space-y-12">{archived?<><Regular/><Holiday archived/></>:<><Holiday archived={false}/><Regular/></>}</div>
+    <div className="mt-8 space-y-12">{archived?<><OregonSingBoard/><Regular/><Holiday archived/></>:<><OregonSingBoard/><Holiday archived={false}/><Regular/></>}</div>
     <section className="mt-10 rounded-2xl border border-fuchsia-400/25 bg-slate-950 p-5 sm:p-7" aria-labelledby="help-heading">
       <h2 id="help-heading" className="text-2xl font-black text-white">Venue or karaoke host in Central Oregon?</h2>
       <p className="mt-2 max-w-2xl text-slate-300">Help us keep the calendar accurate. Send your days, times, host, holiday changes and a link to your current flyer or venue calendar. We review updates before adding them.</p>
-      <a className={primary+" mt-4"} href={correction()}>Send SingHUB an update</a>
+      <a className={primary+" mt-4"} href="#singboard">Pin an update to SingBOARD</a>
     </section>
     <footer className="mt-8 border-t border-slate-700 pt-5 text-sm text-slate-400">SingHUB · Central Oregon beta <span className="px-2">·</span><Link href="/" className="text-cyan-200 underline">San Diego edition</Link></footer>
   </main>;
