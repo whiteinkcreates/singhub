@@ -34,3 +34,17 @@ test("Oregon is crawlable with a canonical standalone route",()=>{
   assert.ok(read("src/app/sitemap.ts").includes('"/oregon"'));
   assert.ok(read("src/components/layout/ProductionChrome.tsx").includes("path==='/oregon'"));
 });
+
+test("Oregon SingBOARD only displays reviewed public allowlist and submits privately",()=>{
+ const board=read("src/app/oregon/OregonSingBoard.tsx");
+ const pins=JSON.parse(read("src/app/oregon/pins.json"));
+ const form=read("src/app/oregon/OregonPinForm.tsx");
+ for(const p of pins){assert.ok(p.reviewedOn&&p.source&&p.venueId);assert.ok(!p.contact&&!p.email);}
+ assert.ok(board.includes("pins.filter"));
+ assert.ok(form.includes('submissionType:"support_request"'));
+ assert.ok(form.includes('supportCategory:"listing"'));
+ assert.ok(form.includes("Pin submitted for review"));
+ assert.ok(!form.includes("/api/singboard/publish"));
+ assert.ok(page.includes("OregonSingBoard"));
+ assert.ok(read("src/app/oregon/venues/[slug]/page.tsx").includes("venueId={v.id}"));
+});

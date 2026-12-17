@@ -22,6 +22,12 @@ try{
     await page.screenshot({path:"/tmp/oregon-beta-qa/"+label+".png",fullPage:true});
     await page.locator('a[href="#regular"]').first().click();
     assert.equal(new URL(page.url()).hash,"#regular");
+    await page.goto(base+"/oregon/venues/coreys");
+    await page.getByRole("heading",{name:"Corey\u0027s Bar & Grill"}).waitFor();
+    assert.equal(await page.locator("#pin-form select").first().inputValue(),"coreys");
+    assert.ok(await page.locator("#singboard").innerText().then(s=>s.includes("No reviewed pins yet")));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.screenshot({path:"/tmp/oregon-beta-qa/"+label+"-venue.png",fullPage:true});
     await page.close();
   }
   const context=await browser.newContext();
