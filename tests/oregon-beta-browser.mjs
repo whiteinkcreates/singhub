@@ -44,7 +44,11 @@ try{
     await day.getByRole("button",{name:"Save Story image"}).click();
     const download=await downloadPromise;
     assert.equal(download.suggestedFilename(),"SingHUB-Oregon-2026-12-24.png");
-    await page.locator('a[href="#regular"]').first().click();
+    // The sticky hero is deliberately covered by the sheet after scrolling.
+    // Return to the top before testing its visible navigation CTA.
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+    await page.waitForFunction(()=>window.scrollY===0);
+    await page.locator('#oregon-hero a[href="#regular"]').click();
     assert.equal(new URL(page.url()).hash,"#regular");
     await page.getByRole("button",{name:"Map view"}).click();
     await page.locator(".leaflet-marker-icon").first().waitFor({timeout:30000});
