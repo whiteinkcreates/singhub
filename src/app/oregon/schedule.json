@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "holidayStart": "2026-12-20",
   "holidayEnd": "2026-12-26",
   "venues": [
@@ -146,6 +146,18 @@
       "evidence": "venue",
       "source": "https://www.blacksmithpublichouse.com/events",
       "contact": "https://www.blacksmithpublichouse.com/"
+    },
+    {
+      "id": "annex-sports-bar",
+      "name": "The Annex Sports Bar",
+      "city": "Redmond",
+      "address": "413 SW Glacier Ave, Redmond, OR",
+      "kind": "Public karaoke",
+      "schedule": "Friday karaoke · start and end time to confirm",
+      "host": "DJ Chuck Boogie (organizer listing)",
+      "evidence": "organizer",
+      "source": "https://www.eventbrite.com/e/friday-night-karaoke-with-dj-chuck-boogie-tickets-2004569426115",
+      "contact": "https://generalduffys.com/theannexbar"
     },
     {
       "id": "hardtails",
