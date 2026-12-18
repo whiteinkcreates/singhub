@@ -4,7 +4,7 @@ Generated from spreadsheet 1E5RhaidevYFCQ90GAQdeQFwT55HlE-mSacM4pdir2Nc.
 Venue tab: Venues_Canonical.
 Event tab: Events_Canonical.
 Exported venues: 119.
-Exported events: 234.
+Exported events: 235.
 
 ## Generated Venue Schedule Candidates (Review Only)
 - None
@@ -87,8 +87,8 @@ Exported events: 234.
 - event row 184: weekly-alpine-vfw-post-9578-thursday
 - event row 210: event-barley-sword-escondido-2026-10-08
 - event row 213: event-sugar-monkey-el-segundo-2026-10-14
-- event row 246: rockos-karaoke-2026-12-22
-- event row 247: rockos-karaoke-2026-12-29
+- event row 247: rockos-karaoke-2026-12-22
+- event row 248: rockos-karaoke-2026-12-29
 ## Events With Invalid App Visibility
 - None
 ## Canonical Schema Problems
@@ -147,8 +147,6 @@ Exported events: 234.
 - event row 211: weekly-dirks-niteclub-friday Dirk's Niteclub
 - event row 212: weekly-el-sinaloense-cardiff-tuesday El Sinaloense - Cardiff
 - event row 214: weekly-winstons-thursday Winstons Beach Club
-- event row 215: weekly-junkyard-oceanside-wednesday Junkyard Sports Bar & Grill
-- event row 216: weekly-junkyard-oceanside-saturday Junkyard Sports Bar & Grill
 - event row 217: weekly-peter-ds-monday Peter D's
 - event row 219: weekly-rookies-oceanside-sunday Rookies Sports Bar
 - event row 224: weekly-salty-frog-thursday The Salty Frog Bar
@@ -157,9 +155,9 @@ Exported events: 234.
 - event row 236: weekly-jimmy-os-del-mar-thursday Jimmy O's
 - event row 237: weekly-the-brass-rail-saturday The Brass Rail
 - event row 238: monthly-the-brass-rail-last-tuesday The Brass Rail
-- event row 240: weekly-saddle-bar-wednesday Saddle Bar
-- event row 241: weekly-1st-street-bar-sunday 1st Street Bar
-- event row 245: weekly-rockos-modern-taphouse-tuesday Rocko’s Modern Taphouse
+- event row 241: weekly-saddle-bar-wednesday Saddle Bar
+- event row 242: weekly-1st-street-bar-sunday 1st Street Bar
+- event row 246: weekly-rockos-modern-taphouse-tuesday Rocko’s Modern Taphouse
 - venue: venue-0073 Dock's Cocktail Lounge
 - venue: venue-0048 Hive Karaoke
 - venue: venue-0065 Jin Music Studios
@@ -195,10 +193,10 @@ SingHUB public data guardrails
 
 Data directory: /home/runner/work/singhub/singhub/.data-sync-output
 Public venues: 119
-Authoritative events: 234
+Authoritative events: 235
 Legacy venue slug aliases: 0
 
-PASS Monday: 21 authoritative / 8 expected minimum
+PASS Monday: 22 authoritative / 8 expected minimum
 PASS Tuesday: 38 authoritative / 8 expected minimum
 PASS Wednesday: 33 authoritative / 9 expected minimum
 PASS Thursday: 50 authoritative / 14 expected minimum
