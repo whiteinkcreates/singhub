@@ -110,5 +110,13 @@
     "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=51375%20Hwy%2097%2C%20La%20Pine%2C%20OR&benchmark=Public_AR_Current&format=json",
     "method": "Census address-range match",
     "reviewedOn": "2026-12-16"
+  },
+  "annex-sports-bar": {
+    "address": "413 SW Glacier Ave, Redmond, OR",
+    "latitude": 44.2709428,
+    "longitude": -121.172541,
+    "source": "https://thebarmap.com/bars/oregon/redmond/annex-sports-bar-redmond",
+    "method": "Venue-specific Overture Maps listing directions coordinate, cross-checked against organizer event address",
+    "reviewedOn": "2026-12-17"
   }
 }
