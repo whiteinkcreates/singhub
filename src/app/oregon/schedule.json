@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-19",
   "holidayStart": "2026-12-20",
   "holidayEnd": "2026-12-26",
   "venues": [
@@ -21,11 +21,16 @@
       "city": "Bend",
       "address": "42 NW Hawthorne Ave, Bend, OR",
       "kind": "Public karaoke",
-      "schedule": "Thursdays · 7–10 PM (calendar listing)",
-      "host": "",
-      "evidence": "organizer",
-      "source": "https://visitbend.com/event/karaoke-bunkbrew/2026-12-24/",
-      "contact": "https://www.bunkandbrew.com/"
+      "schedule": "Fridays · 7 PM–9 PM, sometimes until 10:30 PM depending on the crowd (staff confirmed Dec 19)",
+      "host": "Morgyn",
+      "evidence": "venue",
+      "source": "https://www.bunkandbrew.com/",
+      "contact": "https://www.bunkandbrew.com/",
+      "description": "A downtown Bend hostel in the historic Lucas House, with a beer garden, food carts and community events. Stop by for karaoke or make it a gathering spot during your Central Oregon visit.",
+      "otherEvents": [
+        "Wednesday, Dec. 23: holiday craft night from 7 PM",
+        "New Year's Eve party from 7 PM"
+      ]
     },
     {
       "id": "dogwood",
@@ -81,8 +86,8 @@
       "city": "Bend",
       "address": "1555 NE Forbes Rd, Bend, OR",
       "kind": "Public karaoke",
-      "schedule": "Fridays & Saturdays · time to confirm",
-      "host": "",
+      "schedule": "Fridays & Saturdays · 7–11 PM (staff confirmed Dec 19)",
+      "host": "Mark Spencer",
       "evidence": "venue",
       "source": "https://lavalanesbend.com/",
       "contact": "https://lavalanesbend.com/contact-us/"
@@ -93,10 +98,10 @@
       "city": "Bend",
       "address": "928 NW Bond St, Bend, OR",
       "kind": "Public karaoke",
-      "schedule": "Reported Wednesdays & Thursdays · 9 PM–1 AM",
-      "host": "Cotton Fun Karaoke (reported)",
-      "evidence": "reported",
-      "source": "https://www.karalocal.com/karaoke/oregon/bend/at/coreys-bar-and-grill",
+      "schedule": "Coreyoke · Mondays, Wednesdays, Thursdays & Sundays · 9 PM start (staff confirmed Dec 19)",
+      "host": "Rotating hosts",
+      "evidence": "venue",
+      "source": "https://www.facebook.com/coreysbendoregon",
       "contact": "https://www.facebook.com/coreysbendoregon"
     },
     {
@@ -170,9 +175,37 @@
       "evidence": "venue",
       "source": "https://wetlandslapine.com/events/",
       "contact": "https://wetlandslapine.com/"
+    },
+    {
+      "id": "cassitys",
+      "name": "Cassity's Bar & Grill",
+      "city": "Bend",
+      "address": "25 SW Century Dr, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Sundays · 10 PM start (staff confirmed Dec 19)",
+      "host": "DJ Ghost Girl (spelling to confirm)",
+      "evidence": "venue",
+      "source": "https://www.cassitysbar.com/",
+      "contact": "https://www.cassitysbar.com/",
+      "description": "A westside Bend neighborhood bar with pub food, cocktails, beer, sports screens, pool and a fire-pit patio.",
+      "otherEvents": [
+        "Tuesday: trivia and poker",
+        "Wednesday: Mario Kart",
+        "Thursday: DJ"
+      ]
     }
   ],
   "holiday": [
+    {
+      "id": "cassitys-2026-12-20",
+      "venueId": "cassitys",
+      "date": "2026-12-20",
+      "time": "10 PM start",
+      "status": "confirmed",
+      "source": "https://www.cassitysbar.com/",
+      "note": "Staff confirmed Sunday karaoke during Christmas week; end time not confirmed.",
+      "confirmedOn": "2026-12-19"
+    },
     {
       "id": "capitol-2026-12-22",
       "venueId": "capitol",
@@ -195,10 +228,10 @@
       "id": "bunk-brew-2026-12-24",
       "venueId": "bunk-brew",
       "date": "2026-12-24",
-      "time": "7–10 PM",
-      "status": "advertised",
+      "time": "Not confirmed",
+      "status": "conflict",
       "source": "https://visitbend.com/event/karaoke-bunkbrew/2026-12-24/",
-      "note": "Christmas Eve calendar listing; check directly before visiting."
+      "note": "An older calendar lists Christmas Eve karaoke, but staff reported karaoke moved to Fridays on Dec 19. Christmas Eve is not confirmed; check with the venue."
     },
     {
       "id": "blacksmith-2026-12-24",
@@ -208,6 +241,35 @@
       "status": "conflict",
       "source": "https://www.blacksmithpublichouse.com/events",
       "note": "Tourism calendar lists karaoke, but the venue's dated holiday calendar omits this night. Do not rely on it without direct confirmation."
+    },
+    {
+      "id": "bunk-brew-2026-12-25",
+      "venueId": "bunk-brew",
+      "date": "2026-12-25",
+      "time": "Regular Friday start 7 PM; holiday show unconfirmed",
+      "status": "conflict",
+      "source": "https://www.bunkandbrew.com/",
+      "note": "Staff confirmed the regular Friday schedule; Christmas Day karaoke is awaiting host confirmation."
+    },
+    {
+      "id": "lava-lanes-2026-12-25",
+      "venueId": "lava-lanes",
+      "date": "2026-12-25",
+      "time": "Closed",
+      "status": "cancelled",
+      "source": "https://lavalanesbend.com/",
+      "note": "Staff confirmed the venue is closed Christmas Day; no karaoke.",
+      "confirmedOn": "2026-12-19"
+    },
+    {
+      "id": "lava-lanes-2026-12-26",
+      "venueId": "lava-lanes",
+      "date": "2026-12-26",
+      "time": "7–11 PM",
+      "status": "confirmed",
+      "source": "https://lavalanesbend.com/",
+      "note": "Staff confirmed karaoke resumes Saturday, December 26.",
+      "confirmedOn": "2026-12-19"
     }
   ]
 }
