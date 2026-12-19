@@ -15,10 +15,14 @@ try{
     assert.ok((await page.locator("#oregon-hero").boundingBox()).height>=350);
     await page.locator("#oregon-hero img").evaluate(img=>img.decode());
     const hero = page.locator("#oregon-hero");
-    if(await hero.getAttribute("data-seasonal-hero")!==null){
+    if(await hero.getAttribute("data-oregon-default-art")!==null){
       const source=await hero.locator("img").evaluate(img=>img.currentSrc);
-      assert.ok(source.endsWith(label==="mobile"?"christmas-santa-flyover-portrait.webp":"christmas-santa-flyover.webp"),source);
+      assert.ok(source.endsWith("karaoke-alley-mic.webp"),source);
     }
+    const santa = page.locator('#christmas img[alt*="Santa"]');
+    assert.equal(await santa.count(),1);
+    await santa.evaluate(img=>img.decode());
+    assert.ok((await santa.getAttribute("src")).includes("christmas-santa-flyover.webp"));
     const before=await hero.boundingBox();
     const sheetBefore=await page.locator("#oregon-sheet").boundingBox();
     await page.evaluate(()=>window.scrollTo(0,220));

@@ -172,3 +172,16 @@
   }
   [data-scroll-page="oregon"] [data-page-surface][data-page-surface] {padding:20px 16px 96px;}
 }
+
+/* The approved portrait artwork needs to retain the neon sign and microphone on wide screens. */
+@media(min-width:861px) {
+  [data-scroll-page="oregon"] [data-oregon-default-art] .oregon-hero-art img {
+    width:min(65%,calc(var(--main-hero-height) * .8));
+    height:100%;
+    margin-left:auto;
+    object-fit:cover;
+  }
+  [data-scroll-page="oregon"] [data-oregon-default-art] .oregon-hero-shade {
+    background:linear-gradient(90deg,#060b1b 0%,#060b1b 35%,rgba(6,11,27,.88) 47%,rgba(6,11,27,.14) 65%,transparent 80%),linear-gradient(0deg,rgba(3,6,17,.86),transparent 45%);
+  }
+}
