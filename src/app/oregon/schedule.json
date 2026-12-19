@@ -74,11 +74,12 @@
       "city": "Bend",
       "address": "63063 Layton Ave, Bend, OR",
       "kind": "Public karaoke",
-      "schedule": "Saturdays · 6–9 PM",
-      "host": "DJ Jackie J / A Fine Note Karaoke Too!",
+      "schedule": "Saturdays · 6–9 PM (venue's Dec 19 post)",
+      "host": "DJ Jackie J / A Fine Note Karaoke Too LLC",
       "evidence": "venue",
-      "source": "https://www.afinenotekaraoketoo.com/",
-      "contact": "https://bridge99brewery.com/events/"
+      "source": "https://www.instagram.com/bridge99brewery/",
+      "contact": "https://bridge99brewery.com/events/",
+      "description": "A Bend brewery with Saturday karaoke, food and drinks; the venue welcomes families and well-behaved dogs to the show. Saturday opening hours are 11:30 AM–9 PM, per the Dec. 19 venue post."
     },
     {
       "id": "lava-lanes",
@@ -193,6 +194,19 @@
         "Wednesday: Mario Kart",
         "Thursday: DJ"
       ]
+    },
+    {
+      "id": "crooked-cowboy",
+      "name": "Crooked Cowboy Public House",
+      "city": "Terrebonne",
+      "address": "5165 SW Club House Rd, Crooked River Ranch, OR",
+      "kind": "Public karaoke",
+      "schedule": "Usually Fridays · 7:30–8 PM start (staff confirmed Dec 19; end time not confirmed)",
+      "host": "Skinner",
+      "evidence": "venue",
+      "source": "https://www.thecrookedcowboy.com/",
+      "contact": "https://www.thecrookedcowboy.com/find-us",
+      "description": "Formerly the Sandbagger, this casual public house at Crooked River Ranch Golf Course serves breakfast, lunch, dinner and drinks. Golfers, locals and visitors are welcome."
     }
   ],
   "holiday": [
@@ -259,6 +273,16 @@
       "status": "cancelled",
       "source": "https://lavalanesbend.com/",
       "note": "Staff confirmed the venue is closed Christmas Day; no karaoke.",
+      "confirmedOn": "2026-12-19"
+    },
+    {
+      "id": "crooked-cowboy-2026-12-25",
+      "venueId": "crooked-cowboy",
+      "date": "2026-12-25",
+      "time": "Closed",
+      "status": "cancelled",
+      "source": "https://www.thecrookedcowboy.com/find-us",
+      "note": "Staff reported the venue will be closed Friday during Christmas week.",
       "confirmedOn": "2026-12-19"
     },
     {
