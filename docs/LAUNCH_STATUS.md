@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 18 Oregon hero artwork
+
+Corey approved the logo-free snowy alley karaoke microphone handoff as the main `/oregon` hero. The original Santa flyover moves to the Christmas-week section (`/oregon#christmas`), including its archive; the existing scroll-over behavior, header wordmark, admin hero overrides and all venue data remain unchanged. The approved portrait asset is delivered as WebP, with a top-focused desktop composition. Source change prepared: exact-head CI, merge and deployed mobile/desktop visual verification are separate pending gates.
+
 ## December 17 Central Oregon trip rollout
 
 Map PR #643 previously merged and production verified (14 address-reviewed pins; holiday dates separated from regular schedule). Today's proposed rollout adds compact private feedback intake, shareable dated notices/Story PNG, Oregon-only analytics events and campaign attribution, direct confirmation date labels, and evergreen metadata after Dec 26. No schedule or San Diego canonical edits. Exact-head CI, production verification and GA4 real-event visibility remain separate evidence gates. SCOUT run 4ef0aa16-49cf-4e20-bde6-74267bbc5ced logged new source-backed Dogwood Dec 25 closure pending review, not public.

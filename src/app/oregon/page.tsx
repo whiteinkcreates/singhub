@@ -84,6 +84,7 @@ function Holiday({archived}:{archived:boolean}) {
         <p className="mt-2 text-slate-300">Sunday, December 20 through Saturday, December 26, 2026 · Pacific time</p></div>
       <a href="#regular" className={button}>Regular schedules ↓</a>
     </div>
+    <Image src="/images/oregon/christmas-santa-flyover.webp" alt="Santa flying over snowy Central Oregon with glowing karaoke location pins" width={1536} height={864} sizes="(max-width: 768px) 100vw, 1024px" className="mt-5 h-auto w-full rounded-2xl border border-slate-700" />
     <div className="mt-5 grid grid-cols-2 gap-3">
       <div className="rounded-xl border border-cyan-400/25 bg-cyan-400/5 p-4"><strong className="block text-3xl text-cyan-200">{advertised}</strong><span className="text-sm text-slate-300">Dated announcements</span></div>
       <div className="rounded-xl border border-emerald-400/25 bg-emerald-400/5 p-4"><strong className="block text-3xl text-emerald-200">{confirmed}</strong><span className="text-sm text-slate-300">Direct holiday confirmations</span></div>
@@ -135,7 +136,6 @@ function Regular() {
 export default async function OregonPage() {
   const hero = await getHostMediaSettings(SITE_OREGON_HERO_KEY).catch(() => null);
   const archived = localDate() > data.holidayEnd;
-  const seasonalHero = !archived && !hero?.heroUrl;
   const description = archived ? regularDescription : seasonalDescription;
   const structured = {"@context":"https://schema.org","@type":"CollectionPage",name:"Karaoke in Bend and Central Oregon",url:"https://singhub.app/oregon",description,dateModified:data.updated,inLanguage:"en-US",publisher:{"@type":"Organization",name:"SingHUB",url:"https://singhub.app"},about:{"@type":"Place",name:"Central Oregon, United States"},mainEntity:{"@type":"ItemList",itemListElement:data.venues.map((v,i)=>({"@type":"ListItem",position:i+1,name:v.name,url:"https://singhub.app/oregon#"+v.id}))}};
   return <main data-scroll-page="oregon" className="w-full bg-slate-950 text-slate-100">
@@ -144,10 +144,9 @@ export default async function OregonPage() {
       <Link href="/" aria-label="SingHUB San Diego edition"><Image src="/images/singhub-v2/singhub-wordmark.png" alt="SingHUB" width={128} height={52} className="h-auto w-32"/></Link>
       <a href="#singboard" className={button}>Pin an update</a>
     </header>
-    <section id="oregon-hero" data-page-hero data-seasonal-hero={seasonalHero ? "" : undefined} aria-labelledby="oregon-hero-title">
+    <section id="oregon-hero" data-page-hero data-oregon-default-art={!hero?.heroUrl ? "" : undefined} aria-labelledby="oregon-hero-title">
       <picture className="oregon-hero-art">
-        {seasonalHero && <source media="(max-width: 860px) and (orientation: portrait)" srcSet="/images/oregon/christmas-santa-flyover-portrait.webp" />}
-        <PositionedImage src={hero?.heroUrl || (archived ? "/images/singhub-v2/singhub-venues-alley.webp" : "/images/oregon/christmas-santa-flyover.webp")} alt={hero?.heroAlt || ""} aria-hidden={!hero?.heroAlt || undefined} placement={hero?.heroPlacement} position={hero?.heroPosition || (seasonalHero ? "center top" : "center")} fetchPriority="high" className="h-full w-full object-cover" />
+        <PositionedImage src={hero?.heroUrl || "/images/oregon/karaoke-alley-mic.webp"} alt={hero?.heroAlt || ""} aria-hidden={!hero?.heroAlt || undefined} placement={hero?.heroPlacement} position={hero?.heroPosition || (hero?.heroUrl ? "center" : "center top")} fetchPriority="high" className="h-full w-full object-cover" />
       </picture>
       <div aria-hidden="true" className="oregon-hero-shade"/>
       <div className="oregon-hero-copy">

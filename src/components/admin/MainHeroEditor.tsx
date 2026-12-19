@@ -4,7 +4,7 @@ import {useEffect,useState} from "react";
 import {VenueMediaLibrary} from "@/components/admin/VenueMediaLibrary";
 import {SITE_DISCOVERY_HERO_KEY,SITE_VENUES_HERO_KEY,SITE_ACCOUNT_HERO_KEY,SITE_SINGBOARD_HERO_KEY,SITE_BACKYARD_HERO_KEY,SITE_HOTELS_INDEX_HERO_KEY,SITE_RADAR_HERO_KEY,SITE_NEIGHBORHOODS_HERO_KEY,SITE_SAN_DIEGO_KARAOKE_HERO_KEY,SITE_PARTNER_OFFERS_HERO_KEY,SITE_OREGON_HERO_KEY,type HostMediaSettings} from "@/lib/hostMedia";
 const targets=[
- {key:SITE_OREGON_HERO_KEY,label:"Central Oregon / Holiday guide",path:"/oregon",fallback:Date.now()<Date.parse("2026-12-27T08:00:00Z")?"/images/oregon/christmas-santa-flyover.webp":"/images/singhub-v2/singhub-venues-alley.webp"},
+ {key:SITE_OREGON_HERO_KEY,label:"Central Oregon / Holiday guide",path:"/oregon",fallback:"/images/oregon/karaoke-alley-mic.webp"},
  {key:SITE_DISCOVERY_HERO_KEY,label:"Discover",path:"/",fallback:"/images/singhub-v2/singhub-city-discovery.webp"},
  {key:SITE_VENUES_HERO_KEY,label:"Venues",path:"/find-karaoke",fallback:"/images/singhub-v2/singhub-venues-alley.webp"},
  {key:SITE_ACCOUNT_HERO_KEY,label:"My SingHUB",path:"/account",fallback:"/images/singhub-v2/my-singhub-backstage-crowd-v2.png"},
