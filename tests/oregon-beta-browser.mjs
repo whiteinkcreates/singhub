@@ -21,7 +21,10 @@ try{
     }
     const santa = page.locator('#christmas img[alt*="Santa"]');
     assert.equal(await santa.count(),1);
+    await santa.scrollIntoViewIfNeeded();
     await santa.evaluate(img=>img.decode());
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+    await page.waitForFunction(()=>window.scrollY===0);
     assert.ok((await santa.getAttribute("src")).includes("christmas-santa-flyover.webp"));
     const before=await hero.boundingBox();
     const sheetBefore=await page.locator("#oregon-sheet").boundingBox();
