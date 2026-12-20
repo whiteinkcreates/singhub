@@ -5,7 +5,7 @@ import data from "../../schedule.json";
 import {OregonSingBoard} from "../../OregonSingBoard";
 
 type Props={params:Promise<{slug:string}>};
-type VenueDetails={description?:string;otherEvents?:string[]};
+type VenueDetails={description?:string;otherEvents?:string[];instagram?:string};
 export function generateStaticParams(){return data.venues.map(v=>({slug:v.id}));}
 export const dynamicParams=false;
 export const revalidate=3600;
@@ -21,7 +21,7 @@ export default async function OregonVenue({params}:Props){
  const labels:Record<string,string>={venue:"Venue / host published",organizer:"Organizer calendar",reported:"Reported · not verified",conflict:"Conflicting information"};
  return <main className="mx-auto max-w-3xl bg-slate-950 px-4 py-8 text-slate-100 sm:px-6">
   <Link href="/oregon" className="text-sm font-bold text-cyan-200 underline">← Central Oregon karaoke guide</Link>
-  <header className="mt-5 rounded-2xl border border-slate-700 bg-slate-900 p-5"><p className="text-sm text-cyan-200">SingHUB · {v.city}, OR · Beta listing</p><h1 className="mt-2 text-4xl font-black text-white">{v.name}</h1><p className="mt-2 text-slate-300">{v.address}</p><p className="mt-2 text-sm text-slate-400">{v.kind}</p><div className="mt-4 flex flex-wrap gap-3"><a href="#pin-form" className="rounded-xl bg-cyan-300 px-4 py-3 font-bold text-slate-950">Confirm or update this listing</a><a data-analytics-event="oregon_venue_website_click" data-venue-slug={v.id} href={v.contact} target="_blank" rel="noreferrer" className="rounded-xl border border-slate-600 px-4 py-3">Venue website</a></div></header>
+  <header className="mt-5 rounded-2xl border border-slate-700 bg-slate-900 p-5"><p className="text-sm text-cyan-200">SingHUB · {v.city}, OR · Beta listing</p><h1 className="mt-2 text-4xl font-black text-white">{v.name}</h1><p className="mt-2 text-slate-300">{v.address}</p><p className="mt-2 text-sm text-slate-400">{v.kind}</p><div className="mt-4 flex flex-wrap gap-3"><a href="#pin-form" className="rounded-xl bg-cyan-300 px-4 py-3 font-bold text-slate-950">Confirm or update this listing</a><a data-analytics-event="oregon_venue_website_click" data-venue-slug={v.id} href={v.contact} target="_blank" rel="noreferrer" className="rounded-xl border border-slate-600 px-4 py-3">Venue website</a>{details.instagram && <a href={details.instagram} target="_blank" rel="noreferrer" className="rounded-xl border border-slate-600 px-4 py-3">Instagram</a>}</div></header>
   <section className="mt-5 rounded-2xl border border-slate-700 p-5"><h2 className="text-xl font-bold text-white">Regular karaoke</h2><p className="mt-2 font-bold text-cyan-200">{v.schedule}</p><p className="mt-2 text-slate-300">{v.host||"KJ: awaiting confirmation"}</p><p className="mt-2 text-sm text-slate-400">{labels[v.evidence]} · <a href={v.source} target="_blank" rel="noreferrer" className="text-cyan-200 underline">Source</a></p></section>
   {details.description && <section className="mt-5 rounded-2xl border border-slate-700 p-5"><h2 className="text-xl font-bold text-white">About the venue</h2><p className="mt-2 text-slate-300">{details.description}</p></section>}
   {details.otherEvents?.length ? <section className="mt-5 rounded-2xl border border-slate-700 p-5"><h2 className="text-xl font-bold text-white">Other events</h2><ul className="mt-2 list-disc space-y-1 pl-5 text-slate-300">{details.otherEvents.map(event=><li key={event}>{event}</li>)}</ul></section> : null}

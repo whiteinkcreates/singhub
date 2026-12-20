@@ -23,5 +23,16 @@
     "imageUrl": "/images/oregon/portello-sleigh-what-dec26-2026.webp",
     "imageWidth": 1186,
     "imageHeight": 1536
+  },
+  {
+    "id": "bunk-brew-christmas-karaoke-2026",
+    "venueId": "bunk-brew",
+    "title": "Christmas Day karaoke",
+    "date": "2026-12-25",
+    "type": "Holiday karaoke",
+    "time": "7 PM regular Friday start; holiday hours not separately specified",
+    "detail": "Morgyn confirmed Christmas Day karaoke. Normal Friday hours are 7 PM to 9 PM, sometimes until 10:30 PM depending on the crowd. Check with venue for exact holiday hours.",
+    "source": "https://www.bunkandbrew.com/",
+    "reviewedOn": "2026-12-19"
   }
 ]
