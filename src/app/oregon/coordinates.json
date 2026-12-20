@@ -110,5 +110,29 @@
     "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=51375%20Hwy%2097%2C%20La%20Pine%2C%20OR&benchmark=Public_AR_Current&format=json",
     "method": "Census address-range match",
     "reviewedOn": "2026-12-16"
+  },
+  "cassitys": {
+    "address": "25 SW Century Dr, Bend, OR",
+    "latitude": 44.050954,
+    "longitude": -121.332327,
+    "source": "https://maps.roadtrippers.com/us/bend-or/food-drink/cassitys-bar-and-grill",
+    "method": "Venue-specific map listing",
+    "reviewedOn": "2026-12-19"
+  },
+  "crooked-cowboy": {
+    "address": "5165 SW Club House Rd, Crooked River Ranch, OR",
+    "latitude": 44.423958,
+    "longitude": -121.238772,
+    "source": "https://nextdoor.com/pages/crooked-cowboy-public-house/",
+    "method": "Address-matched venue listing",
+    "reviewedOn": "2026-12-19"
+  },
+  "portello": {
+    "address": "2754 NW Crossing Drive, Bend, OR",
+    "latitude": 44.058964,
+    "longitude": -121.3558,
+    "source": "https://maps.me/maps/country-united-states-of-america/city-bend-150949235/",
+    "method": "Venue-specific map listing, former name at same street address",
+    "reviewedOn": "2026-12-19"
   }
 }

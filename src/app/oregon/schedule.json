@@ -159,11 +159,14 @@
       "city": "Sisters",
       "address": "175 N Larch St, Sisters, OR",
       "kind": "Public karaoke",
-      "schedule": "Fridays & Saturdays · venue lists 9–11 PM; other listings differ",
-      "host": "",
-      "evidence": "conflict",
+      "schedule": "Fridays & Saturdays · 9 PM start (staff confirmed Dec 19; end time not confirmed)",
+      "host": "DJ Gaby",
+      "evidence": "venue",
       "source": "https://hardtailsdivebarandgrill.com/",
-      "contact": "https://hardtailsdivebarandgrill.com/"
+      "contact": "https://hardtailsdivebarandgrill.com/",
+      "otherEvents": [
+        "New Year's Eve, Dec. 31: open with karaoke (hours and host to confirm)"
+      ]
     },
     {
       "id": "wetlands",
@@ -207,6 +210,23 @@
       "source": "https://www.thecrookedcowboy.com/",
       "contact": "https://www.thecrookedcowboy.com/find-us",
       "description": "Formerly the Sandbagger, this casual public house at Crooked River Ranch Golf Course serves breakfast, lunch, dinner and drinks. Golfers, locals and visitors are welcome."
+    },
+    {
+      "id": "portello",
+      "name": "Portello Lounge",
+      "city": "Bend",
+      "address": "2754 NW Crossing Drive, Bend, OR",
+      "kind": "Special event karaoke",
+      "schedule": "Special events only · no recurring karaoke schedule confirmed",
+      "host": "Rachel (owner, Dec. 26 event)",
+      "evidence": "venue",
+      "source": "https://community.bendsource.com/bend/portello-lounge/Location?oid=21808524",
+      "contact": "https://portellobend.com/",
+      "description": "A locally owned NorthWest Crossing lounge serving wine, cocktails, beer and food, with music and community events.",
+      "otherEvents": [
+        "Wednesday: music bingo",
+        "Friday & Saturday: DJ / music entertainment (check individual dates)"
+      ]
     }
   ],
   "holiday": [
@@ -218,7 +238,8 @@
       "status": "confirmed",
       "source": "https://www.cassitysbar.com/",
       "note": "Staff confirmed Sunday karaoke during Christmas week; end time not confirmed.",
-      "confirmedOn": "2026-12-19"
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff confirmed Sunday karaoke during Christmas week; end time not confirmed."
     },
     {
       "id": "capitol-2026-12-22",
@@ -273,7 +294,8 @@
       "status": "cancelled",
       "source": "https://lavalanesbend.com/",
       "note": "Staff confirmed the venue is closed Christmas Day; no karaoke.",
-      "confirmedOn": "2026-12-19"
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff confirmed the venue is closed Christmas Day; no karaoke."
     },
     {
       "id": "crooked-cowboy-2026-12-25",
@@ -283,7 +305,19 @@
       "status": "cancelled",
       "source": "https://www.thecrookedcowboy.com/find-us",
       "note": "Staff reported the venue will be closed Friday during Christmas week.",
-      "confirmedOn": "2026-12-19"
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff reported the venue will be closed Friday during Christmas week."
+    },
+    {
+      "id": "hardtails-2026-12-25",
+      "venueId": "hardtails",
+      "date": "2026-12-25",
+      "time": "Closed Christmas night",
+      "status": "cancelled",
+      "source": "https://hardtailsdivebarandgrill.com/",
+      "note": "Staff confirmed no Christmas night karaoke. Saturday Dec. 26 is not separately confirmed.",
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff confirmed no Christmas night karaoke. Saturday Dec. 26 is not separately confirmed."
     },
     {
       "id": "lava-lanes-2026-12-26",
@@ -293,7 +327,17 @@
       "status": "confirmed",
       "source": "https://lavalanesbend.com/",
       "note": "Staff confirmed karaoke resumes Saturday, December 26.",
-      "confirmedOn": "2026-12-19"
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff confirmed karaoke resumes Saturday, December 26."
+    },
+    {
+      "id": "portello-2026-12-26",
+      "venueId": "portello",
+      "date": "2026-12-26",
+      "time": "7:30–9:30 PM",
+      "status": "advertised",
+      "source": "https://community.bendsource.com/bend/portello-lounge/Location?oid=21808524",
+      "note": "Sleigh What!? First karaoke party as advertised on the venue's dated flyer. Hosted by Rachel, Portello's owner. Check with venue before visiting."
     }
   ]
 }

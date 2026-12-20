@@ -10,7 +10,7 @@ Corey approved the standalone, indexable /oregon beta on December 16, 2026. This
 
 ## Oregon SingBOARD beta
 
-Venue detail pages are linked from directory cards; temporary sparse profiles are noindex/follow while /oregon remains indexable. The Oregon board form uses the existing private listing-support intake and operator alert, not the San Diego publishing API. No account is required. The public reviewed pins allowlist is src/app/oregon/pins.json; after confirming the identity, date, source, venue, time and rights, publish a reviewed pin using a scoped PR. Keep contact fields private. This is a manual-review MVP, not a live self-publish or automatic canonical sync. No uploaded image assets until a reviewed market-specific media and moderation workflow is available (#639).
+Venue detail pages are linked from directory cards; temporary sparse profiles are noindex/follow while /oregon remains indexable. The Oregon board form uses the existing private listing-support intake and operator alert, not the San Diego publishing API. No account is required. The public reviewed pins allowlist is src/app/oregon/pins.json; after confirming the identity, date, source, venue, time and rights, publish a reviewed pin using a scoped PR. Keep contact fields private. This is a manual-review MVP, not a live self-publish or automatic canonical sync. No self-service uploaded image assets until a reviewed market-specific media and moderation workflow is available (#639). A specific venue flyer supplied and approved for publication by Corey may be committed as a reviewed static asset, with the original artwork, explicit dated event details and existing pin review process; this does not enable public uploads.
 
 ## December 17 trip rollout
 

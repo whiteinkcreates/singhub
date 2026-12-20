@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "id": "hardtails-nye-2026",
+    "venueId": "hardtails",
+    "title": "New Year's Eve karaoke",
+    "date": "2026-12-31",
+    "type": "Special karaoke",
+    "detail": "Staff confirmed Hardtails will be open with karaoke on New Year's Eve. Start time and host to confirm.",
+    "source": "https://hardtailsdivebarandgrill.com/",
+    "reviewedOn": "2026-12-19"
+  },
+  {
+    "id": "portello-sleigh-what-2026",
+    "venueId": "portello",
+    "title": "Sleigh What!? Karaoke Party",
+    "date": "2026-12-26",
+    "type": "Special karaoke",
+    "time": "7:30–9:30 PM",
+    "host": "Rachel (owner)",
+    "detail": "Portello's advertised first karaoke night. Food, cocktails, wine and beer; happy hour 4–6 PM. No recurring karaoke schedule confirmed.",
+    "source": "https://community.bendsource.com/bend/portello-lounge/Location?oid=21808524",
+    "reviewedOn": "2026-12-19",
+    "imageUrl": "/images/oregon/portello-sleigh-what-dec26-2026.webp",
+    "imageWidth": 1186,
+    "imageHeight": 1536
+  }
+]
