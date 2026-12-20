@@ -28,9 +28,11 @@
       "contact": "https://www.bunkandbrew.com/",
       "description": "A downtown Bend hostel in the historic Lucas House, with a beer garden, food carts and community events. Stop by for karaoke or make it a gathering spot during your Central Oregon visit.",
       "otherEvents": [
-        "Wednesday, Dec. 23: holiday craft night from 7 PM",
+        "Wednesday, Dec. 23: DJ from 7–10 PM (newly confirmed; more details to come)",
+        "Wednesday, Dec. 23: holiday craft night previously announced; check with venue for latest details",
         "New Year's Eve party from 7 PM"
-      ]
+      ],
+      "instagram": "https://www.instagram.com/bunkandbrew/"
     },
     {
       "id": "dogwood",
@@ -266,7 +268,7 @@
       "time": "Not confirmed",
       "status": "conflict",
       "source": "https://visitbend.com/event/karaoke-bunkbrew/2026-12-24/",
-      "note": "An older calendar lists Christmas Eve karaoke, but staff reported karaoke moved to Fridays on Dec 19. Christmas Eve is not confirmed; check with the venue."
+      "note": "An older calendar lists Christmas Eve karaoke. Staff reported karaoke moved to Fridays on Dec. 19, and Morgyn subsequently confirmed Christmas Day only; Christmas Eve was not explicitly addressed and remains unconfirmed."
     },
     {
       "id": "blacksmith-2026-12-24",
@@ -281,10 +283,12 @@
       "id": "bunk-brew-2026-12-25",
       "venueId": "bunk-brew",
       "date": "2026-12-25",
-      "time": "Regular Friday start 7 PM; holiday show unconfirmed",
-      "status": "conflict",
+      "time": "7 PM regular Friday start; holiday hours not separately specified",
+      "status": "confirmed",
       "source": "https://www.bunkandbrew.com/",
-      "note": "Staff confirmed the regular Friday schedule; Christmas Day karaoke is awaiting host confirmation."
+      "note": "Morgyn confirmed Christmas Day karaoke by email on Dec. 19. Regular Friday karaoke starts at 7 PM and ends around 9–10:30 PM depending on the crowd; exact Christmas Day hours were not restated.",
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Direct email from Morgyn to SingHUB, December 19, 2026 Pacific time: confirmed Christmas Day karaoke. Exact holiday hours not stated."
     },
     {
       "id": "lava-lanes-2026-12-25",
