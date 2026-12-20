@@ -221,7 +221,7 @@
       "host": "Rachel (owner, Dec. 26 event)",
       "evidence": "venue",
       "source": "https://community.bendsource.com/bend/portello-lounge/Location?oid=21808524",
-      "contact": "https://www.portellowinecafe.com/",
+      "contact": "https://portellobend.com/",
       "description": "A locally owned NorthWest Crossing lounge serving wine, cocktails, beer and food, with music and community events.",
       "otherEvents": [
         "Wednesday: music bingo",
@@ -238,7 +238,8 @@
       "status": "confirmed",
       "source": "https://www.cassitysbar.com/",
       "note": "Staff confirmed Sunday karaoke during Christmas week; end time not confirmed.",
-      "confirmedOn": "2026-12-19"
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff confirmed Sunday karaoke during Christmas week; end time not confirmed."
     },
     {
       "id": "capitol-2026-12-22",
@@ -293,7 +294,8 @@
       "status": "cancelled",
       "source": "https://lavalanesbend.com/",
       "note": "Staff confirmed the venue is closed Christmas Day; no karaoke.",
-      "confirmedOn": "2026-12-19"
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff confirmed the venue is closed Christmas Day; no karaoke."
     },
     {
       "id": "crooked-cowboy-2026-12-25",
@@ -303,7 +305,8 @@
       "status": "cancelled",
       "source": "https://www.thecrookedcowboy.com/find-us",
       "note": "Staff reported the venue will be closed Friday during Christmas week.",
-      "confirmedOn": "2026-12-19"
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff reported the venue will be closed Friday during Christmas week."
     },
     {
       "id": "hardtails-2026-12-25",
@@ -313,7 +316,8 @@
       "status": "cancelled",
       "source": "https://hardtailsdivebarandgrill.com/",
       "note": "Staff confirmed no Christmas night karaoke. Saturday Dec. 26 is not separately confirmed.",
-      "confirmedOn": "2026-12-19"
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff confirmed no Christmas night karaoke. Saturday Dec. 26 is not separately confirmed."
     },
     {
       "id": "lava-lanes-2026-12-26",
@@ -323,7 +327,8 @@
       "status": "confirmed",
       "source": "https://lavalanesbend.com/",
       "note": "Staff confirmed karaoke resumes Saturday, December 26.",
-      "confirmedOn": "2026-12-19"
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff confirmed karaoke resumes Saturday, December 26."
     },
     {
       "id": "portello-2026-12-26",
