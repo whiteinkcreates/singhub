@@ -150,5 +150,13 @@
     "source": "https://poiexplorer.com/north-america/united-states/oregon/deschutes-county/bend/education/volcanic-theatre-pub-n5031236219",
     "method": "Address-matched OpenStreetMap venue listing",
     "reviewedOn": "2026-12-21"
+  },
+  "annex": {
+    "address": "404 SW Forest Ave, Redmond, OR",
+    "latitude": 44.271479,
+    "longitude": -121.17235,
+    "source": "https://api2.roadtrippers.com/us/redmond-or/food-drink/general-duffy-s-waterhole",
+    "method": "Address-matched General Duffy’s campus pin; Annex event entrance at 413 SW Glacier Ave",
+    "reviewedOn": "2026-12-21"
   }
 }
