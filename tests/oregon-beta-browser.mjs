@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {mkdirSync,readFileSync} from "node:fs";
 const schedule=JSON.parse(readFileSync(new URL("../src/app/oregon/schedule.json",import.meta.url),"utf8"));
 const coordinates=JSON.parse(readFileSync(new URL("../src/app/oregon/coordinates.json",import.meta.url),"utf8"));
+assert.ok(schedule.venues.every(v=>typeof v.description==="string"&&v.description.trim().length>30),"Every public Oregon venue needs a meaningful description");
 const mapped=(date)=>schedule.venues.filter(v=>coordinates[v.id]?.address===v.address&&(!date||schedule.holiday.some(h=>h.venueId===v.id&&h.date===date))).length;
 const browser=await chromium.launch({headless:true});
 const base="http://127.0.0.1:3100";
@@ -52,6 +53,12 @@ try{
       const jc=page.locator("#day-"+date+" article").filter({hasText:"JC\u0027s Bar + Grill"});
       assert.match(await jc.innerText(),/Cancelled \/ closed[\s\S]*Closed/);
     }
+    const commonFri=page.locator("#day-2026-12-25 article").filter({hasText:"The Commonwealth Pub"});
+    assert.match(await commonFri.innerText(),/Cancelled \/ closed[\s\S]*No karaoke/);
+    const commonSat=page.locator("#day-2026-12-26 article").filter({hasText:"The Commonwealth Pub"});
+    assert.match(await commonSat.innerText(),/10 PM–12:30 AM[\s\S]*Will Walsh/);
+    const annex=page.locator("#day-2026-12-25 article").filter({hasText:"The Annex Sports Bar"});
+    assert.match(await annex.innerText(),/9 PM start[\s\S]*DJ Chuck Boogie/);
     assert.ok(await page.locator("#christmas").innerText().then(s=>s.includes("Holiday beta.")));
     assert.ok(await page.locator("#regular").innerText().then(s=>s.includes("Corey's Bar & Grill")&&s.includes("The Astro Lounge")));
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow");
@@ -87,6 +94,9 @@ try{
     assert.equal(await page.locator(".leaflet-marker-icon").count(),0);
     await page.getByRole("button",{name:"List view"}).click();
     await page.locator("#regular article").first().waitFor();
+    await page.goto(base+"/oregon/venues/commonwealth");
+    await page.getByRole("heading",{name:"The Commonwealth Pub"}).waitFor();
+    await page.getByText(schedule.venues.find(v=>v.id==="commonwealth").description,{exact:true}).waitFor();
     await page.goto(base+"/oregon/venues/coreys");
     await page.getByRole("heading",{name:"Corey\u0027s Bar & Grill"}).waitFor();
     assert.equal(await page.locator("#pin-form select").first().inputValue(),"coreys");
