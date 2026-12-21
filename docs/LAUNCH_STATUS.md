@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 21 Central Oregon holiday verification
+
+Scoped public Oregon allowlist update: JC's venue-branded Instagram flyer supplied by Corey confirms Dec 21 karaoke at 8 PM and explicit Dec 24/25 closures; karaoke is a dated announcement, host/end time unknown. Lorin Atzen directly confirmed Capitol Dec 22–23 by email; organizer calendar supplies 8 PM–midnight, end time not separately restated. Occasional Thursdays are not Christmas Eve confirmation. SCOUT evidence recorded; no private email or contact details published. Commonwealth remains unverified. Browser assertions updated for current venue/holiday inventory and new notices. Exact-head CI, merge and deployed phone/desktop checks remain separate gates.
+
 ## December 18 Oregon hero artwork
 
 Corey approved the logo-free snowy alley karaoke microphone handoff as the main `/oregon` hero. The original Santa flyover moves to the Christmas-week section (`/oregon#christmas`), including its archive; the existing scroll-over behavior, header wordmark, admin hero overrides and all venue data remain unchanged. The approved portrait asset is delivered as WebP, with a top-focused desktop composition. Source change prepared: exact-head CI, merge and deployed mobile/desktop visual verification are separate pending gates.
