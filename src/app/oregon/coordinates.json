@@ -134,5 +134,13 @@
     "source": "https://maps.me/maps/country-united-states-of-america/city-bend-150949235/",
     "method": "Venue-specific map listing, former name at same street address",
     "reviewedOn": "2026-12-19"
+  },
+  "commonwealth": {
+    "address": "30 SW Century Dr #100, Bend, OR",
+    "latitude": 44.051177,
+    "longitude": -121.331345,
+    "source": "https://maps.roadtrippers.com/us/bend-or/food-drink/the-commonwealth-pub",
+    "method": "Address-matched venue listing; suite verified on venue website",
+    "reviewedOn": "2026-12-21"
   }
 }
