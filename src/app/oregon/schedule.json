@@ -210,7 +210,11 @@
       "evidence": "venue",
       "source": "https://wetlandslapine.com/events/",
       "contact": "https://wetlandslapine.com/",
-      "description": "A La Pine taphouse overlooking wetlands and the Cascade Mountains, with rotating beers, a full bar, food trucks and outdoor seating around fire pits."
+      "description": "A La Pine taphouse overlooking wetlands and the Cascade Mountains, with rotating beers, a full bar, food trucks and outdoor seating around fire pits.",
+      "otherEvents": [
+        "Tuesday: team trivia at 6 PM",
+        "Friday & Saturday: live music (check calendar)"
+      ]
     },
     {
       "id": "cassitys",
@@ -277,6 +281,38 @@
         "Wednesday: music bingo",
         "Friday & Saturday: DJ / music entertainment (check individual dates)"
       ]
+    },
+    {
+      "id": "annex",
+      "name": "The Annex Sports Bar",
+      "city": "Redmond",
+      "address": "413 SW Glacier Ave, Redmond, OR",
+      "kind": "Public karaoke",
+      "schedule": "Fridays · 9 PM start (organizer’s event series; end time not stated)",
+      "host": "DJ Chuck Boogie",
+      "evidence": "organizer",
+      "source": "https://www.eventbrite.com/e/friday-night-karaoke-with-dj-chuck-boogie-tickets-2004569426115",
+      "contact": "https://generalduffys.com/theannexbar",
+      "description": "Part of the General Duffy’s entertainment complex in downtown Redmond, this indoor sports bar serves wings, burgers and drinks, with a stage and sound system for live events.",
+      "otherEvents": [
+        "Monday: wing night",
+        "Tuesday: free pool",
+        "Wednesday: ladies night with DJ McLovin’",
+        "Saturday: hip-hop dance night"
+      ]
+    },
+    {
+      "id": "volcanic",
+      "name": "Volcanic Theatre Pub",
+      "city": "Bend",
+      "address": "70 SW Century Dr, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Tuesdays · 7 PM to late advertised; dates and start times can vary with the concert calendar (Dec 22 not confirmed)",
+      "host": "Avalon Disko (Dec 8 special event; regular host not confirmed)",
+      "evidence": "organizer",
+      "source": "https://www.tixr.com/groups/volcanictheatre/events/karaoke-205400",
+      "contact": "https://volcanictheatre.com/contact",
+      "description": "A Century Center performance venue with a full bar and a stage for concerts, theatre, comedy and film. Karaoke events are 21+; the venue opens on scheduled event days."
     }
   ],
   "holiday": [
@@ -427,6 +463,15 @@
       "note": "The venue calendar lists Dogwood closed on Christmas Day.",
       "confirmedOn": "2026-12-21",
       "confirmation": "Venue December event calendar explicitly lists Dogwood closed December 25."
+    },
+    {
+      "id": "annex-2026-12-25",
+      "venueId": "annex",
+      "date": "2026-12-25",
+      "time": "9 PM start",
+      "status": "advertised",
+      "source": "https://www.eventbrite.com/o/duffys-entertainment-30484375276",
+      "note": "The organizer lists Friday karaoke with DJ Chuck Boogie on December 25 at 9 PM. Not separately confirmed by venue staff; check before traveling."
     },
     {
       "id": "lava-lanes-2026-12-26",
