@@ -89,6 +89,7 @@ try{
     await page.getByLabel("Holiday date").selectOption("2026-12-25");
     await page.waitForFunction(n=>document.querySelectorAll(".leaflet-marker-icon").length===n,mapped("2026-12-25"));
     assert.match(await page.getByRole("list",{name:"Matching venue links"}).innerText(),/Cancelled \/ closed/);
+    await page.getByLabel("Holiday date").selectOption("2026-12-24");
     await page.getByRole("combobox",{name:/Town/}).selectOption("La Pine");
     await page.getByText("No holiday-specific notice found for this selection.").waitFor();
     assert.equal(await page.locator(".leaflet-marker-icon").count(),0);
