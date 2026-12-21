@@ -79,7 +79,7 @@
       "city": "Bend",
       "address": "102 NW Greenwood Ave, Bend, OR",
       "kind": "Public karaoke",
-      "schedule": "Tuesdays · time to confirm",
+      "schedule": "Tuesdays · 8 PM start reported by local calendar (time not directly confirmed)",
       "host": "",
       "evidence": "venue",
       "source": "https://mj-tavern.com/",
@@ -472,6 +472,17 @@
       "status": "advertised",
       "source": "https://www.eventbrite.com/o/duffys-entertainment-30484375276",
       "note": "The organizer lists Friday karaoke with DJ Chuck Boogie on December 25 at 9 PM. Not separately confirmed by venue staff; check before traveling."
+    },
+    {
+      "id": "wetlands-2026-12-25",
+      "venueId": "wetlands",
+      "date": "2026-12-25",
+      "time": "Closed",
+      "status": "cancelled",
+      "source": "https://wetlandslapine.com/events/",
+      "note": "The venue’s events page stated it is closed on Christmas Day. Christmas Eve karaoke remains unconfirmed.",
+      "confirmedOn": "2026-12-17",
+      "confirmation": "SCOUT records first-party events page explicitly confirming Christmas Day closure, reviewed during December holiday verification; Christmas Eve was not confirmed."
     },
     {
       "id": "lava-lanes-2026-12-26",
