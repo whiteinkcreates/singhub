@@ -134,5 +134,29 @@
     "source": "https://maps.me/maps/country-united-states-of-america/city-bend-150949235/",
     "method": "Venue-specific map listing, former name at same street address",
     "reviewedOn": "2026-12-19"
+  },
+  "commonwealth": {
+    "address": "30 SW Century Dr #100, Bend, OR",
+    "latitude": 44.051177,
+    "longitude": -121.331345,
+    "source": "https://maps.roadtrippers.com/us/bend-or/food-drink/the-commonwealth-pub",
+    "method": "Address-matched venue listing; suite verified on venue website",
+    "reviewedOn": "2026-12-21"
+  },
+  "volcanic": {
+    "address": "70 SW Century Dr, Bend, OR",
+    "latitude": 44.05091,
+    "longitude": -121.33067,
+    "source": "https://poiexplorer.com/north-america/united-states/oregon/deschutes-county/bend/education/volcanic-theatre-pub-n5031236219",
+    "method": "Address-matched OpenStreetMap venue listing",
+    "reviewedOn": "2026-12-21"
+  },
+  "annex": {
+    "address": "404 SW Forest Ave, Redmond, OR",
+    "latitude": 44.271479,
+    "longitude": -121.17235,
+    "source": "https://api2.roadtrippers.com/us/redmond-or/food-drink/general-duffy-s-waterhole",
+    "method": "Address-matched General Duffy’s campus pin; Annex event entrance at 413 SW Glacier Ave",
+    "reviewedOn": "2026-12-21"
   }
 }
