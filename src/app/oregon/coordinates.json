@@ -142,5 +142,13 @@
     "source": "https://maps.roadtrippers.com/us/bend-or/food-drink/the-commonwealth-pub",
     "method": "Address-matched venue listing; suite verified on venue website",
     "reviewedOn": "2026-12-21"
+  },
+  "volcanic": {
+    "address": "70 SW Century Dr, Bend, OR",
+    "latitude": 44.05091,
+    "longitude": -121.33067,
+    "source": "https://poiexplorer.com/north-america/united-states/oregon/deschutes-county/bend/education/volcanic-theatre-pub-n5031236219",
+    "method": "Address-matched OpenStreetMap venue listing",
+    "reviewedOn": "2026-12-21"
   }
 }
