@@ -334,3 +334,8 @@ Compared all 30 Central Oregon SCOUT leads with the 17 public beta profiles. The
 ## Oregon discovery-first guide, December 21, 2026
 
 Corey flagged the public guide's excessive closure cards and verification-centric hierarchy. Existing hero artwork retained. Holiday schedule leads with today and upcoming confirmed/advertised shows, past days and schedule changes collapsed; no cancellation cards in show lists, day sharing or Story exports. Holiday date map filters show karaoke opportunities by default; explicitly opt in to see cancellations and unresolved notices. The complete regular directory and 20 venue profiles/map pins remain intact. All original evidence, sources and verified dates remain unchanged; no SCOUT, canonical San Diego, or database changes. After the holiday window, the directory takes precedence. Validation: guardrails and desktop/mobile behavior tracked in the release PR; production alias verification remains required.
+
+
+## Christmas Week Santa hero, December 21, 2026
+
+At Corey's request, moved the existing Santa flyover artwork to the top of the Christmas Week section on /oregon, at full content width and its original aspect ratio. The separately editable main Oregon alley hero and the discovery-first show schedule, collapsed cancellations, directory, profiles and data remain unchanged. Mobile and desktop browser checks verify Santa precedes the schedule and fills the section width. Production verification tracked through the release PR.

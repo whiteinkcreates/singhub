@@ -83,6 +83,9 @@ function Holiday({archived,today}:{archived:boolean;today:string}) {
   const past = archived ? [] : dates.filter(date=>date<today);
   const changes = data.holiday.filter(event=>!isShow(event));
   return <section id="christmas" className="scroll-mt-6" aria-labelledby="christmas-heading">
+    <div id="christmas-hero" className="mb-5 overflow-hidden rounded-2xl border border-slate-800">
+      <Image src="/images/oregon/christmas-santa-flyover.webp" alt="Santa flying over snowy Central Oregon with glowing karaoke location pins" width={1536} height={864} sizes="(max-width: 1024px) 100vw, 1024px" className="block h-auto w-full" />
+    </div>
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div><h2 id="christmas-heading" className="text-3xl font-black text-white sm:text-4xl">{archived ? "Christmas 2026 archive" : "Christmas week karaoke"}</h2>
       <p className="mt-1 text-sm text-slate-400">Dec 20–26, 2026 · Pacific time</p></div>
@@ -95,7 +98,6 @@ function Holiday({archived,today}:{archived:boolean;today:string}) {
     <div className="mt-4 space-y-3">{upcoming.map(date=><HolidayDay key={date} date={date} today={today}/>)}</div>
     {past.length>0 && <details className="mt-3 rounded-xl border border-slate-800 p-3"><summary className="cursor-pointer text-sm font-semibold text-slate-300">Earlier this week</summary><div className="mt-3 space-y-3">{past.map(date=><HolidayDay key={date} date={date} today={today}/>)}</div></details>}
     {changes.length>0 && <details id="holiday-changes" className="mt-3 rounded-xl border border-slate-800 p-3"><summary className="cursor-pointer text-sm font-semibold text-slate-300">Holiday changes &amp; cancellations</summary><div className="mt-3 divide-y divide-slate-800">{changes.map(entry=>{const venue=venueMap.get(entry.venueId);return venue?<div key={entry.id} className="py-3 text-sm"><p className="font-semibold text-white">{formatDate(entry.date,{weekday:"short",month:"short",day:"numeric"})} · <Link href={`/oregon/venues/${venue.id}`} className="text-cyan-200 hover:underline">{venue.name}</Link></p><p className="mt-1 text-slate-300">{statusLabels[entry.status]?.label} · {entry.time}</p><p className="mt-1 text-slate-400">{entry.note} <a href={entry.source} target="_blank" rel="noreferrer" className="text-cyan-200 underline">Source</a></p></div>:null;})}</div></details>}
-    <Image src="/images/oregon/christmas-santa-flyover.webp" alt="Santa flying over snowy Central Oregon with glowing karaoke location pins" width={1536} height={864} sizes="(max-width: 640px) 100vw, 384px" className="mt-4 h-auto w-full max-w-sm rounded-xl border border-slate-800" />
   </section>;
 }
 function Regular() {

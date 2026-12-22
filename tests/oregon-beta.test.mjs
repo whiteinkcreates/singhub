@@ -59,6 +59,8 @@ test("Oregon hero is independently editable and retains SEO copy",()=>{
  assert.ok(heroSection.includes("karaoke-alley-mic.webp"));
  assert.ok(!heroSection.includes("christmas-santa-flyover"));
  assert.ok(holidaySection.includes("christmas-santa-flyover.webp"));
+ assert.ok(holidaySection.indexOf('id="christmas-hero"') < holidaySection.indexOf('id="christmas-heading"'));
+ assert.ok(holidaySection.indexOf('christmas-santa-flyover.webp') < holidaySection.indexOf('aria-label="Christmas week dates"'));
  assert.ok(page.includes('event.status==="confirmed" || event.status==="advertised"'));
  assert.ok(page.includes('id="holiday-changes"'));
  assert.ok(existsHolidaySplit());
