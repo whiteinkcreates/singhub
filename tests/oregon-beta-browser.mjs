@@ -25,8 +25,11 @@ try{
     }
     const santa = page.locator('#christmas img[alt*="Santa"]');
     assert.equal(await santa.count(),1);
+    assert.equal(await page.locator("#christmas > #christmas-hero img").count(),1);
+    assert.ok(await page.locator("#christmas").evaluate(section=>section.firstElementChild?.id==="christmas-hero"),"Santa is the first element of Christmas Week");
     await santa.scrollIntoViewIfNeeded();
     await santa.evaluate(img=>img.decode());
+    assert.ok((await santa.boundingBox()).width >= (await page.locator("#christmas").boundingBox()).width*0.95,"Santa hero spans the guide width");
     await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
     await page.waitForFunction(()=>window.scrollY===0);
     assert.ok((await santa.getAttribute("src")).includes("christmas-santa-flyover.webp"));
