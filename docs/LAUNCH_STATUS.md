@@ -339,3 +339,7 @@ Corey flagged the public guide's excessive closure cards and verification-centri
 ## Christmas Week Santa hero, December 21, 2026
 
 At Corey's request, moved the existing Santa flyover artwork to the top of the Christmas Week section on /oregon, at full content width and its original aspect ratio. The separately editable main Oregon alley hero and the discovery-first show schedule, collapsed cancellations, directory, profiles and data remain unchanged. Mobile and desktop browser checks verify Santa precedes the schedule and fills the section width. Production verification tracked through the release PR.
+
+## Oregon Capitol confirmation, December 22, 2026
+
+Direct host email from Lorin Atzen on December 21 supersedes previously published calendar end times: December 22 and 23 karaoke runs 8 PM until close, no karaoke December 24; no exact closing hour or venue closure inferred. Recurring Tuesday and Wednesday schedule retains occasional Thursday availability. Added host bio and public Instagram/SoundCloud links to the existing venue profile. SCOUT evidence reconciled; no other newly confirmed Oregon corrections identified. Commonwealth and JC's were already published. No unrelated market or hero changes.

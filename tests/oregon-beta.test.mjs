@@ -111,3 +111,19 @@ test("Oregon rollout keeps moderation, sharing, attribution and season transitio
  assert.ok(provider.includes("oregon_guide_view")&&provider.includes("oregon_venue_view")&&provider.includes("oregon_venue_open"));
  assert.ok(analytics.includes('market:"central-oregon"'));
 });
+
+
+test("Capitol holiday hours and host links reflect direct December 21 confirmation",()=>{
+ const venue=data.venues.find(v=>v.id==="capitol");
+ assert.ok(venue.schedule.includes("8 PM to close"));
+ assert.equal(venue.hostInstagram,"https://www.instagram.com/lorinatzen/");
+ assert.equal(venue.hostSoundCloud,"https://soundcloud.com/lorinatzen/");
+ for(const date of ["2026-12-22","2026-12-23"]){
+  const event=data.holiday.find(e=>e.venueId==="capitol"&&e.date===date);
+  assert.equal(event.status,"confirmed");assert.equal(event.time,"8 PM to close");
+ }
+ const eve=data.holiday.find(e=>e.venueId==="capitol"&&e.date==="2026-12-24");
+ assert.equal(eve.status,"cancelled");assert.equal(eve.time,"No karaoke");
+ const profile=read("src/app/oregon/venues/[slug]/page.tsx");
+ assert.ok(profile.includes("KJ Instagram")&&profile.includes("KJ SoundCloud"));
+});
