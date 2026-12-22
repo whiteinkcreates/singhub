@@ -4,7 +4,7 @@ import {mkdirSync,readFileSync} from "node:fs";
 const schedule=JSON.parse(readFileSync(new URL("../src/app/oregon/schedule.json",import.meta.url),"utf8"));
 const coordinates=JSON.parse(readFileSync(new URL("../src/app/oregon/coordinates.json",import.meta.url),"utf8"));
 assert.ok(schedule.venues.every(v=>typeof v.description==="string"&&v.description.trim().length>30),"Every public Oregon venue needs a meaningful description");
-const mapped=(date)=>schedule.venues.filter(v=>coordinates[v.id]?.address===v.address&&(!date||schedule.holiday.some(h=>h.venueId===v.id&&h.date===date))).length;
+const mapped=(date,includeChanges=false)=>schedule.venues.filter(v=>coordinates[v.id]?.address===v.address&&(!date||schedule.holiday.some(h=>h.venueId===v.id&&h.date===date&&(includeChanges||["confirmed","advertised"].includes(h.status))))).length;
 const browser=await chromium.launch({headless:true});
 const base="http://127.0.0.1:3100";
 mkdirSync("/tmp/oregon-beta-qa",{recursive:true});
@@ -45,30 +45,40 @@ try{
     assert.equal(await page.locator("#christmas").count(),1);
     assert.equal(await page.locator("#regular").count(),1);
     assert.equal(await page.locator("#regular article").count(),schedule.venues.length);
-    assert.match(await page.locator("#day-2026-12-21").innerText(),/JC.s Bar.*Grill[\s\S]*8 PM start/);
-    for(const date of ["2026-12-22","2026-12-23"]){
-      assert.match(await page.locator("#day-"+date).innerText(),/Direct holiday confirmation[\s\S]*The Capitol[\s\S]*Lorin Atzen/);
+    // Every visible holiday performer card is a show, never a cancellation or unresolved event.
+    for(const event of schedule.holiday){
+      const venue=schedule.venues.find(v=>v.id===event.venueId);
+      const card=page.locator("#day-"+event.date+" article").filter({hasText:venue.name});
+      if(["confirmed","advertised"].includes(event.status)){
+        assert.equal(await card.count(),1,venue.name);
+        assert.ok((await card.textContent()).includes(event.time));
+      }else{
+        assert.equal(await card.count(),0,venue.name+" must not be in the show lineup");
+      }
     }
-    for(const date of ["2026-12-24","2026-12-25"]){
-      const jc=page.locator("#day-"+date+" article").filter({hasText:"JC\u0027s Bar + Grill"});
-      assert.match(await jc.innerText(),/Cancelled \/ closed[\s\S]*Closed/);
-    }
-    const commonFri=page.locator("#day-2026-12-25 article").filter({hasText:"The Commonwealth Pub"});
-    assert.match(await commonFri.innerText(),/Cancelled \/ closed[\s\S]*No karaoke/);
+    const changes=page.locator("#holiday-changes");
+    assert.equal(await changes.getAttribute("open"),null);
+    assert.ok((await changes.textContent()).includes("The Commonwealth Pub"));
+    assert.ok((await changes.textContent()).includes("Cancelled / closed"));
+    await changes.locator("summary").click();
+    assert.ok(await changes.getByText("The Commonwealth Pub",{exact:true}).isVisible());
+    await changes.locator("summary").click();
     const commonSat=page.locator("#day-2026-12-26 article").filter({hasText:"The Commonwealth Pub"});
-    assert.match(await commonSat.innerText(),/10 PM–12:30 AM[\s\S]*Will Walsh/);
-    const annex=page.locator("#day-2026-12-25 article").filter({hasText:"The Annex Sports Bar"});
-    assert.match(await annex.innerText(),/9 PM start[\s\S]*DJ Chuck Boogie/);
-    assert.ok(await page.locator("#christmas").innerText().then(s=>s.includes("Holiday beta.")));
+    assert.ok((await commonSat.textContent()).includes("Will Walsh"));
+    assert.ok((await page.locator("#day-2026-12-24").textContent()).includes("No dated karaoke announcement yet"));
+    assert.equal(await page.locator("#day-2026-12-24 article").count(),0);
     assert.ok(await page.locator("#regular").innerText().then(s=>s.includes("Corey's Bar & Grill")&&s.includes("The Astro Lounge")));
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow");
     await page.screenshot({path:"/tmp/oregon-beta-qa/"+label+".png",fullPage:true});
-    const day=page.locator("#day-2026-12-24");
+    const day=page.locator("#day-2026-12-25");
+    const earlier=page.locator("details").filter({has:page.getByText("Earlier this week",{exact:true})});
+    if(await day.isHidden() && await earlier.count()) await earlier.locator("summary").first().click();
+    await day.getByText("Share this lineup",{exact:true}).click();
     await day.getByRole("button",{name:"Save Story image"}).waitFor();
     const downloadPromise=page.waitForEvent("download");
     await day.getByRole("button",{name:"Save Story image"}).click();
     const download=await downloadPromise;
-    assert.equal(download.suggestedFilename(),"SingHUB-Oregon-2026-12-24.png");
+    assert.equal(download.suggestedFilename(),"SingHUB-Oregon-2026-12-25.png");
     // The sticky hero is deliberately covered by the sheet after scrolling.
     // Return to the top before testing its visible navigation CTA.
     await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
@@ -82,16 +92,19 @@ try{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"map horizontal overflow");
     await page.screenshot({path:"/tmp/oregon-beta-qa/"+label+"-map.png",fullPage:true});
     await page.getByLabel("Holiday date").selectOption("2026-12-24");
-    await page.waitForFunction(n=>document.querySelectorAll(".leaflet-marker-icon").length===n,mapped("2026-12-24"));
-    const notices=await page.getByRole("list",{name:"Matching venue links"}).innerText();
-    assert.match(notices,/Conflicting information/);
-    assert.match(notices,/Cancelled \/ closed/);
+    await page.getByText(/No dated karaoke shows found/).waitFor();
+    assert.equal(await page.locator(".leaflet-marker-icon").count(),0);
     await page.getByLabel("Holiday date").selectOption("2026-12-25");
     await page.waitForFunction(n=>document.querySelectorAll(".leaflet-marker-icon").length===n,mapped("2026-12-25"));
-    assert.match(await page.getByRole("list",{name:"Matching venue links"}).innerText(),/Cancelled \/ closed/);
-    await page.getByLabel("Holiday date").selectOption("2026-12-24");
+    const showLinks=page.getByRole("list",{name:"Matching venue links"});
+    assert.match(await showLinks.innerText(),/Bunk\+Brew/);
+    assert.doesNotMatch(await showLinks.innerText(),/Cancelled \/ closed|Conflicting information/);
+    await page.getByLabel("Include cancellations and unresolved schedules").check();
+    await page.waitForFunction(n=>document.querySelectorAll(".leaflet-marker-icon").length===n,mapped("2026-12-25",true));
+    assert.match(await showLinks.innerText(),/Cancelled \/ closed/);
+    await page.getByLabel("Include cancellations and unresolved schedules").uncheck();
     await page.getByRole("combobox",{name:/Town/}).selectOption("La Pine");
-    await page.getByText("No holiday-specific notice found for this selection.").waitFor();
+    await page.getByText(/No dated karaoke shows found/).waitFor();
     assert.equal(await page.locator(".leaflet-marker-icon").count(),0);
     await page.getByRole("button",{name:"List view"}).click();
     await page.locator("#regular article").first().waitFor();
