@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "holidayStart": "2026-12-20",
   "holidayEnd": "2026-12-26",
   "venues": [
@@ -9,12 +9,14 @@
       "city": "Bend",
       "address": "190 NW Oregon Ave, Bend, OR",
       "kind": "Public karaoke",
-      "schedule": "Tuesdays & Wednesdays · 8 PM–midnight (calendar times; host confirmed both Dec 22–23 dates). Occasional Thursdays by availability.",
+      "schedule": "Tuesdays & Wednesdays · 8 PM to close (confirmed Dec 22–23); occasional Thursdays by availability.",
       "host": "Lorin Atzen (Lorin @ZEN)",
-      "evidence": "organizer",
+      "evidence": "venue",
       "source": "https://visitbend.com/event/karaoke-night-at-the-capitol-with-lorin-zen/2026-12-22/",
       "contact": "https://thecapitolbend.com/",
-      "description": "A basement music venue and nightclub in downtown Bend, with a full bar, live performances and DJ nights. Lorin @ZEN brings karaoke to the same sound-equipped performance space."
+      "description": "A basement music venue and nightclub in downtown Bend, with a full bar, live performances and DJ nights. Karaoke is hosted by Lorin @ZEN, a musician, producer and audio engineering graduate.",
+      "hostInstagram": "https://www.instagram.com/lorinatzen/",
+      "hostSoundCloud": "https://soundcloud.com/lorinatzen/"
     },
     {
       "id": "bunk-brew",
@@ -340,23 +342,34 @@
       "id": "capitol-2026-12-22",
       "venueId": "capitol",
       "date": "2026-12-22",
-      "time": "8 PM–midnight",
+      "time": "8 PM to close",
       "status": "confirmed",
       "source": "https://visitbend.com/event/karaoke-night-at-the-capitol-with-lorin-zen/2026-12-22/",
-      "note": "Lorin Atzen confirmed this night by email on Dec. 21. Hours are from the dated organizer calendar; midnight end time was not separately restated.",
+      "note": "Lorin Atzen directly confirmed karaoke from 8 PM until close. No exact closing time was stated.",
       "confirmedOn": "2026-12-21",
-      "confirmation": "Direct host email to SingHUB on December 21, 2026 confirms both December 22 and 23 karaoke dates. Exact end time not separately restated."
+      "confirmation": "Direct host email on December 21, 2026 confirms 8 PM to close on December 22 and December 23."
     },
     {
       "id": "capitol-2026-12-23",
       "venueId": "capitol",
       "date": "2026-12-23",
-      "time": "8 PM–midnight",
+      "time": "8 PM to close",
       "status": "confirmed",
       "source": "https://visitbend.com/event/karaoke-night-at-the-capitol-with-lorin-zen/2026-12-23/",
-      "note": "Lorin Atzen confirmed this night by email on Dec. 21. Hours are from the dated organizer calendar; midnight end time was not separately restated.",
+      "note": "Lorin Atzen directly confirmed karaoke from 8 PM until close. No exact closing time was stated.",
       "confirmedOn": "2026-12-21",
-      "confirmation": "Direct host email to SingHUB on December 21, 2026 confirms both December 22 and 23 karaoke dates. Exact end time not separately restated."
+      "confirmation": "Direct host email on December 21, 2026 confirms 8 PM to close on December 22 and December 23."
+    },
+    {
+      "id": "capitol-2026-12-24",
+      "venueId": "capitol",
+      "date": "2026-12-24",
+      "time": "No karaoke",
+      "status": "cancelled",
+      "source": "https://thecapitolbend.com/",
+      "note": "Lorin confirmed no karaoke on Christmas Eve. Venue closure was not stated.",
+      "confirmedOn": "2026-12-21",
+      "confirmation": "Direct host email on December 21, 2026 explicitly confirmed no Christmas Eve karaoke."
     },
     {
       "id": "bunk-brew-2026-12-24",
