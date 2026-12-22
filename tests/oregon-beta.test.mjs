@@ -4,6 +4,7 @@ import {readFileSync} from "node:fs";
 const read = path => readFileSync(new URL("../"+path, import.meta.url),"utf8");
 const data=JSON.parse(read("src/app/oregon/schedule.json"));
 const page=read("src/app/oregon/page.tsx");
+const existsHolidaySplit=()=>page.includes("event.date === date && isShow(event)") && page.includes("!isShow(event)") && page.includes("Holiday archived={false} today={today}/><Regular/><OregonSingBoard/>");
 test("Oregon holiday and regular evidence remain separate and identifiable",()=>{
   const ids=new Set();
   for(const v of data.venues){
@@ -58,6 +59,9 @@ test("Oregon hero is independently editable and retains SEO copy",()=>{
  assert.ok(heroSection.includes("karaoke-alley-mic.webp"));
  assert.ok(!heroSection.includes("christmas-santa-flyover"));
  assert.ok(holidaySection.includes("christmas-santa-flyover.webp"));
+ assert.ok(page.includes('event.status==="confirmed" || event.status==="advertised"'));
+ assert.ok(page.includes('id="holiday-changes"'));
+ assert.ok(existsHolidaySplit());
  assert.ok(page.includes('data-scroll-page="oregon"')&&page.includes("data-page-hero")&&page.includes("data-page-surface"));
  assert.equal(readFileSync(new URL("../public/images/oregon/karaoke-alley-mic.webp",import.meta.url)).subarray(8,12).toString(),"WEBP");
  const style=read("src/components/layout/mainPageHero.css");
@@ -85,6 +89,7 @@ test("Oregon map coordinates are separate, sourced and address-bound",()=>{
  assert.ok(explorer.includes('useState<"list"|"map">("list")'));
  assert.ok(explorer.includes("loc.address===entry.venue.address"));
  assert.ok(explorer.includes("h.date===date"));
+ assert.ok(explorer.includes('useState(false)') && explorer.includes('includeChanges || h.status==="confirmed" || h.status==="advertised"'));
  assert.ok(explorer.includes("This does not mean venues are closed."));
  assert.ok(map.includes("SingHubBasemap")&&map.includes("createVenueMapPin"));
 });
