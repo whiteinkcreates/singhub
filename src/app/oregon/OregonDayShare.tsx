@@ -11,7 +11,7 @@ export function OregonDayShare({date,rows}:{date:string;rows:ShareRow[]}){
  const [showText,setShowText]=useState(false);
  const [busy,setBusy]=useState(false);
  const url=dayUrl(date);
- const summary=["Central Oregon karaoke • "+format(date),...rows.map(r=>r.venue+" ("+r.city+") · "+r.time+" | "+(statusText[r.status]??"Unverified")),"Holiday notices only. Check with the venue before traveling.",url].join("\n");
+ const summary=["Central Oregon karaoke • "+format(date),...rows.map(r=>r.venue+" ("+r.city+") · "+r.time+" | "+(statusText[r.status]??"Unverified")),"Confirmed and advertised shows. Check with the venue before traveling.",url].join("\n");
  async function copy(){
   try{await navigator.clipboard.writeText(summary);setMessage("Lineup copied. Ready to paste into a post or message.");trackEvent("oregon_day_share",{holiday_date:date,share_method:"copy"});}
   catch{setShowText(true);setMessage("Select and copy the lineup below.");}
@@ -42,7 +42,7 @@ export function OregonDayShare({date,rows}:{date:string;rows:ShareRow[]}){
    write("CENTRAL OREGON • CHRISTMAS WEEK",72,260,38,"#67e8f9");
    const day=new Intl.DateTimeFormat("en-US",{timeZone:"UTC",weekday:"long",month:"short",day:"numeric"}).format(new Date(date+"T12:00:00Z"));
    let y=wrap(day,72,330,84,"#ffffff",800,936)+30;
-   write("2026  |  Holiday karaoke notices",72,y,38,"#cbd5e1",600);y+=84;
+   write("2026  |  Holiday karaoke lineup",72,y,38,"#cbd5e1",600);y+=84;
    const shown=rows.slice(0,3);
    for(const r of shown){
     ctx.fillStyle="#1e293b";ctx.fillRect(72,y,936,2);y+=24;
@@ -50,7 +50,7 @@ export function OregonDayShare({date,rows}:{date:string;rows:ShareRow[]}){
     y=wrap(r.city+" • "+r.time,72,y,36,"#e2e8f0",600,936)+5;
     y=wrap(statusText[r.status]??"Unverified",72,y,32,r.status==="confirmed"?"#6ee7b7":r.status==="cancelled"?"#fda4af":r.status==="conflict"?"#fcd34d":"#67e8f9",700,936)+24;
    }
-   if(rows.length>shown.length)write("More notices in the live guide",72,y,36,"#cbd5e1");
+   if(rows.length>shown.length)write("More shows in the live guide",72,y,36,"#cbd5e1");
    ctx.fillStyle="#071226";ctx.fillRect(0,1580,1080,340);
    wrap("Check directly before traveling. Regular schedules are not holiday confirmations.",72,1610,36,"#cbd5e1",600,936);
    write("singhub.app/oregon",72,1770,56,"#67e8f9",800);
