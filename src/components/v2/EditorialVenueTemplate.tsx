@@ -107,7 +107,7 @@ export function EditorialVenueTemplate({venue,events,kjHosts=[],enhancement,week
     <div className="ve-hero-bottom">
      <p className="ve-kicker ve-kicker-accent">{venueVibe}</p>
      <h1 id="venue-name">{venue.venueName}</h1>
-     <div className="ve-hero-meta"><span>{row.trust.replace(/^✓\s*/,"")}</span>{row.tags.slice(0,3).map(tag=><span key={tag}>{tag}</span>)}</div>
+     <div className="ve-hero-meta"><span>{row.trust.replace(/^✓\s*/,"")}</span>{onlyDated?<><span>{events.length} confirmed dates</span>{venue.slug==="richs-san-diego"?<span>Hillcrest since 1991</span>:null}</>:row.tags.slice(0,3).map(tag=><span key={tag}>{tag}</span>)}</div>
      <div className="ve-hero-links"><a className="ve-hero-jump" href="#ve-next-mic">See the karaoke schedule <span aria-hidden="true">↘</span></a>{venue.website?<a className="ve-hero-jump ve-hero-website" href={venue.website} target="_blank" rel="noopener noreferrer">Official website <span aria-hidden="true">↗</span></a>:null}</div>
     </div>
    </section>
