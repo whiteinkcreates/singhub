@@ -343,3 +343,7 @@ At Corey's request, moved the existing Santa flyover artwork to the top of the C
 ## Oregon Capitol confirmation, December 22, 2026
 
 Direct host email from Lorin Atzen on December 21 supersedes previously published calendar end times: December 22 and 23 karaoke runs 8 PM until close, no karaoke December 24; no exact closing hour or venue closure inferred. Recurring Tuesday and Wednesday schedule retains occasional Thursday availability. Added host bio and public Instagram/SoundCloud links to the existing venue profile. SCOUT evidence reconciled; no other newly confirmed Oregon corrections identified. Commonwealth and JC's were already published. No unrelated market or hero changes.
+
+## Rich’s San Diego Phase 1, December 23, 2026
+
+Review branch only (`richs-phase-1-review`, draft PR #662). Owner supplied five main-room photos and confirmed Jan 7, 14, 21 karaoke. Stage nightclub-first enhanced profile, gallery, venue calendar, confirmed dates without inferring karaoke times or hosts, and a dated-event label in the editorial template. Production unchanged. Before launch: approve visual preview, reconcile the persisted venue_enhancements profile with the approved version, verify canonical dates and deploy. Karaoke/front-room photos expected in January.
