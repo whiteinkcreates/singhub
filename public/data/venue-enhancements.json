@@ -859,6 +859,36 @@
     "about": "This is Rich’s. San Diego’s largest and most iconic LGBTQ+ nightclub, right in the heart of Hillcrest. Since 1991, Rich’s has been a destination for big nights, self-expression and a dance floor that brings the community together.\n\nTwo dance floors, a massive outdoor patio and a VOID sound system set the stage for DJs, drag performances and unforgettable themed parties. On select Thursdays, karaoke joins the lineup, giving singers their own moment in the spotlight. Come as you are, dress to express, find your people and be unapologetically yourself.",
     "heroImageAlt": "A packed Rich’s main dance floor under red lighting and disco balls",
     "venueEventsPartial": true,
-    "eventCalendarUrl": "https://richssandiego.com/calendar/"
+    "eventCalendarUrl": "https://richssandiego.com/calendar/",
+    "businessHours": [
+      {
+        "day": "Monday",
+        "hours": "Closed"
+      },
+      {
+        "day": "Tuesday",
+        "hours": "Closed"
+      },
+      {
+        "day": "Wednesday",
+        "hours": "10 PM–2 AM"
+      },
+      {
+        "day": "Thursday",
+        "hours": "10 PM–2 AM"
+      },
+      {
+        "day": "Friday",
+        "hours": "9 PM–2 AM"
+      },
+      {
+        "day": "Saturday",
+        "hours": "9 PM–4 AM"
+      },
+      {
+        "day": "Sunday",
+        "hours": "9 PM–2 AM"
+      }
+    ]
   }
 }
