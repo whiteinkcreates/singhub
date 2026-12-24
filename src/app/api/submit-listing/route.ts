@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { notifySingHubOperator } from "@/lib/operationalAlerts.server";
+import { buildListingReviewEvidence } from "@/lib/listingReviewEvidence";
 
 function cleanString(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
@@ -48,6 +49,10 @@ export async function POST(request: Request) {
   const isEventRequest=submissionType==="karaoke_event_inquiry";
   const isKjBookingOptin=submissionType==="kj_booking_optin";
   const isVenueGroupOptin=submissionType==="venue_group_optin";
+  const listingReview=isClaimRequest||(isSupportRequest&&cleanString(payload.supportCategory)==="listing");
+  const evidence=buildListingReviewEvidence(payload,listingReview,new Date().toISOString());
+  if(!evidence.ok)return NextResponse.json({error:evidence.error},{status:400});
+  if(evidence.reviewNotes!==null)payload={...payload,notes:evidence.reviewNotes};
   if(isSupportRequest||isClaimRequest||isPartnerInquiry){
     const email=cleanString(payload.submitterContact);
     const notes=cleanString(payload.notes);
