@@ -667,5 +667,198 @@
       "enabled": false,
       "title": ""
     }
+  },
+  "richs-san-diego": {
+    "enabled": true,
+    "gallery": [
+      {
+        "url": "/images/venues/richs-san-diego/gold-room.webp",
+        "alt": "Crowd dancing under warm golden lights at Rich’s",
+        "caption": "A night on the main floor"
+      },
+      {
+        "url": "/images/venues/richs-san-diego/blue-room.webp",
+        "alt": "Blue laser beams over the nightclub crowd",
+        "caption": "Main room after dark"
+      },
+      {
+        "url": "/images/venues/richs-san-diego/gold-crowd.webp",
+        "alt": "A packed dance floor under amber stage lights",
+        "caption": "Hillcrest nightlife in full swing"
+      },
+      {
+        "url": "/images/venues/richs-san-diego/laser-room.webp",
+        "alt": "Nightclub crowd under colorful lasers",
+        "caption": "Lights, sound and a room full of energy"
+      }
+    ],
+    "tagline": "Hillcrest’s nightlife icon since 1991.",
+    "featured": false,
+    "singHere": {
+      "mode": "instructions",
+      "linkLabel": "Join the list",
+      "instructions": "Head up to the KJ and ask to join the karaoke list."
+    },
+    "vibeTags": [
+      "Big Crowd",
+      "Party Crowd",
+      "LGBTQ-Friendly",
+      "Late Night"
+    ],
+    "amenities": [
+      "Dance floor",
+      "Good for groups",
+      "Full bar",
+      "21+",
+      "Two dance rooms",
+      "VIP booths",
+      "Private event room",
+      "Outdoor patios"
+    ],
+    "dailyDeals": [],
+    "venueEvents": [
+      {
+        "date": "2026-10-21",
+        "time": "10 PM–2 AM",
+        "title": "Mischief Wednesdays",
+        "category": "special",
+        "sourceUrl": "https://richssandiego.com/"
+      },
+      {
+        "date": "2026-10-22",
+        "time": "9 PM–2 AM",
+        "title": "PIXL",
+        "category": "special",
+        "sourceUrl": "https://richssandiego.com/"
+      },
+      {
+        "date": "2026-10-23",
+        "time": "9 PM–2 AM",
+        "title": "Electro-POP with Crystal Methyd",
+        "category": "special",
+        "sourceUrl": "https://richssandiego.com/"
+      },
+      {
+        "date": "2026-10-24",
+        "time": "9 PM–4 AM",
+        "title": "Circuit Papi",
+        "category": "special",
+        "sourceUrl": "https://richssandiego.com/"
+      },
+      {
+        "date": "2026-10-25",
+        "time": "9 PM–2 AM",
+        "title": "STUNT!",
+        "category": "special",
+        "sourceUrl": "https://richssandiego.com/"
+      },
+      {
+        "date": "2026-10-28",
+        "time": "10 PM–2 AM",
+        "title": "Mischief Wednesdays",
+        "category": "special",
+        "sourceUrl": "https://richssandiego.com/"
+      },
+      {
+        "date": "2026-10-29",
+        "time": "9 PM–2 AM",
+        "title": "Big Gay Haunted Rave",
+        "category": "special",
+        "sourceUrl": "https://richssandiego.com/"
+      },
+      {
+        "date": "2026-10-30",
+        "time": "9 PM–2 AM",
+        "title": "F-Word",
+        "category": "special",
+        "sourceUrl": "https://richssandiego.com/"
+      },
+      {
+        "date": "2026-10-31",
+        "time": "8 PM–4 AM",
+        "title": "Halloween MASSIVE!",
+        "category": "special",
+        "sourceUrl": "https://richssandiego.com/"
+      },
+      {
+        "date": "2026-11-05",
+        "time": "7 PM–10 PM",
+        "title": "CatHaus Burlesque & Pole Dance Revue",
+        "category": "special",
+        "sourceUrl": "https://richssandiego.com/"
+      },
+      {
+        "date": "2026-11-07",
+        "time": "9 PM–4 AM",
+        "title": "Darude: The Hype Tour",
+        "category": "special",
+        "sourceUrl": "https://richssandiego.com/"
+      },
+      {
+        "title": "PopRocks + karaoke",
+        "date": "2027-01-07",
+        "time": "Doors 9 PM–2 AM",
+        "detail": "No cover all night. Karaoke confirmed; performance times to be confirmed.",
+        "category": "karaoke"
+      },
+      {
+        "title": "Karaoke night",
+        "date": "2027-01-14",
+        "time": "Event 9 PM–2 AM",
+        "detail": "Event name to be announced. Free before 11 PM, $5 after. Karaoke confirmed; performance times to be confirmed.",
+        "category": "karaoke"
+      },
+      {
+        "title": "PopSound + karaoke",
+        "date": "2027-01-21",
+        "time": "Doors 9 PM–2 AM",
+        "detail": "Free before 10:30 PM, $10 after. Karaoke confirmed; performance times to be confirmed.",
+        "category": "karaoke"
+      }
+    ],
+    "heroImageUrl": "/images/venues/richs-san-diego/red-room.webp",
+    "heroPosition": "center",
+    "logoImageUrl": "https://res.cloudinary.com/dy3lyejkk/image/upload/v1792535550/singhub/venues/richs-san-diego/rc0rog5vktk3tscsasjz.jpg",
+    "singhubOffer": {
+      "title": "",
+      "enabled": false
+    },
+    "heroPlacement": {
+      "mobile": {
+        "x": 50,
+        "y": 48,
+        "zoom": 1
+      },
+      "desktop": {
+        "x": 50,
+        "y": 45,
+        "zoom": 1
+      }
+    },
+    "logoPlacement": {
+      "mobile": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1.05
+      },
+      "desktop": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1.15
+      }
+    },
+    "weeklySpecials": [],
+    "partnerConfirmed": true,
+    "standoutFeatures": [
+      "Two dance floors",
+      "Huge outdoor patio",
+      "VOID sound system",
+      "DJs and drag performances",
+      "Themed nightlife events"
+    ],
+    "about": "This is Rich’s. San Diego’s largest and most iconic LGBTQ+ nightclub, right in the heart of Hillcrest. Since 1991, Rich’s has been a destination for big nights, self-expression and a dance floor that brings the community together.\n\nTwo dance floors, a massive outdoor patio and a VOID sound system set the stage for DJs, drag performances and unforgettable themed parties. On select Thursdays, karaoke joins the lineup, giving singers their own moment in the spotlight. Come as you are, dress to express, find your people and be unapologetically yourself.",
+    "heroImageAlt": "A packed Rich’s main dance floor under red lighting and disco balls",
+    "venueEventsPartial": true,
+    "eventCalendarUrl": "https://richssandiego.com/calendar/"
   }
 }
