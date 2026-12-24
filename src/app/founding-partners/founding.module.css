@@ -1,0 +1,19 @@
+.page{padding:clamp(16px,4vw,48px) 12px;background:radial-gradient(ellipse at center,#1b122f 0,#0b0d17 54%,#07080e 85%);color:#fff;min-height:70vh}
+.frame{max-width:1100px;margin:auto;border:1px solid #30263c;border-radius:20px;padding:22px 12px;text-align:center}
+.year,.closing{font-size:clamp(12px,1.8vw,18px);font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#b8b2c6;margin:12px 0}
+.ring{position:relative;isolation:isolate;height:clamp(720px,83vw,960px)}
+.ring::before,.ring::after{content:"";position:absolute;border:1px solid #30253d;border-radius:50%;inset:7% 12%;z-index:-1;pointer-events:none}
+.ring::after{inset:14% 18%;border-color:#252035}
+.message{position:absolute;width:48%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.brand{width:min(90%,390px);height:auto;margin:0 auto 15px;display:block}
+.kicker{font-size:clamp(13px,1.6vw,19px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff91e2;margin:0 0 12px}
+.message h1{font-size:clamp(32px,4.7vw,57px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:0 auto 16px}
+.copy{font-size:clamp(17px,2.05vw,23px);line-height:1.45;color:#e1deed;margin:auto;max-width:410px}
+.partner{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;width:21%;color:#f2eff8;text-decoration:none;transition:opacity .15s}
+.partner:hover{text-decoration:underline}.partner:focus-visible{outline:2px solid #72e9ff;outline-offset:8px;border-radius:8px}
+.art{width:100%;height:clamp(90px,13vw,138px);display:flex;align-items:center;justify-content:center}
+.art img{width:100%;height:100%;object-fit:contain}
+.round{max-width:min(100%,138px);border-radius:50%}
+.name{font-size:clamp(12px,1.55vw,17px);line-height:1.25;font-weight:700}
+.northWest{left:28%;top:18%}.northEast{left:72%;top:18%}.west{left:12%;top:50%}.east{left:88%;top:50%}.southWest{left:28%;top:82%}.southEast{left:72%;top:82%}
+@media(max-width:760px){.frame{padding:14px 10px}.ring{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 12px;padding:15px 0 22px}.ring::before,.ring::after{display:none}.message{position:static;transform:none;width:100%;grid-column:1/-1;padding:8px 10px 20px}.brand{width:min(74%,280px);margin-bottom:15px}.message h1{font-size:clamp(34px,9vw,49px)}.copy{max-width:340px;font-size:17px}.partner{position:static;transform:none;width:100%;min-width:0}.art{height:105px}.art img{max-width:175px}.round{max-width:105px!important}.name{font-size:13px}.closing{margin-top:20px}}
