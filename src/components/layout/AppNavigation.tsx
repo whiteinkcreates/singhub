@@ -1,9 +1,9 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {useEffect,useRef,useState} from "react";
-import {accountClient} from "@/lib/v2/singerAccount";
+import {useEffect,useRef} from "react";
+import {usePicks} from "@/components/night/Picks";
 import styles from "./AppNavigation.module.css";
 
 const destinations = [
@@ -15,22 +15,24 @@ const destinations = [
 ];
 function AccountIcon(){return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M5.5 18c1-4.5 12-4.5 13 0"/></svg>;}
 
+function NavIcon({name}:{name:string}){
+  const paths:Record<string,string>={
+    search:'M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M15.5 15.5 21 21',
+    location_on:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z',
+    local_activity:'M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V5Zm11 1v1m0 4v2m0 4v1',
+    mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0V5Zm-4 6a7 7 0 0 0 14 0m-7 7v4m-3 0h6',
+    menu:'M4 6h16M4 12h16M4 18h16'
+  };
+  return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.9" aria-hidden="true"><path d={paths[name]}/></svg>;
+}
+
 export function AppNavigation() {
   const pathname = usePathname();
   const desktopMoreRef = useRef<HTMLDetailsElement>(null);
   const mobileMoreRef = useRef<HTMLDetailsElement>(null);
-  const [authStatus,setAuthStatus]=useState<"checking"|"signed-in"|"signed-out">("checking");
-  useEffect(()=>{
-    let mounted=true;let unsubscribe:(()=>void)|undefined;
-    try{
-      const auth=accountClient().auth;
-      void auth.getUser().then(({data,error})=>{if(mounted)setAuthStatus(!error&&data.user?"signed-in":"signed-out");})
-        .catch(()=>{if(mounted)setAuthStatus("signed-out");});
-      const {data}=auth.onAuthStateChange((_event,session)=>{if(mounted)setAuthStatus(session?.user?"signed-in":"signed-out");});
-      unsubscribe=()=>data.subscription.unsubscribe();
-    }catch{queueMicrotask(()=>{if(mounted)setAuthStatus("signed-out");});}
-    return ()=>{mounted=false;unsubscribe?.();};
-  },[]);
+  const {owner,device}=usePicks();
+  const guestPicks=owner===null&&device.length>0;
+  const authStatus=owner===undefined?"checking":owner?"signed-in":"signed-out";
   useEffect(() => {
     // A menu should not float over the page after the visitor starts
     // scrolling/swiping the content behind it.
@@ -55,19 +57,23 @@ export function AppNavigation() {
     if (desktopMoreRef.current) desktopMoreRef.current.open = false;
     if (mobileMoreRef.current) mobileMoreRef.current.open = false;
   }, [pathname]);
-  const accountHref=authStatus==="signed-out"?"/account?signin=1":"/account";
-  const accountLabel=authStatus==="signed-out"?"Sign in":"My SingHUB";
+  const accountHref=guestPicks?"/account#device-picks":authStatus==="signed-out"?"/account?signin=1":"/account";
+  const accountLabel=guestPicks?"My picks":authStatus==="signed-out"?"Sign in":"My SingHUB";
   function active(href: string) {
     if (href === "/find-karaoke") return pathname === href || pathname.startsWith("/venues/") || pathname === "/places";
     return pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
   }
   const accountActive = pathname === "/account";
+  const installAction = <button type="button" className={styles.install} onClick={event=>{
+    event.currentTarget.closest('details')?.removeAttribute('open');
+    window.dispatchEvent(new Event('singhub:request-install'));
+  }}>Add to Home Screen</button>;
   return <>
     <header className={styles.header} data-app-navigation="">
-      <Link href="/" className={styles.brand} aria-label="SingHUB home"><img src="/images/singhub-v2/singhub-wordmark.png" width={128} height={52} alt="SingHUB" /></Link>
-      <nav className={styles.primary} aria-label="Primary">{destinations.map(item => <Link key={item.href} href={item.href} className={item.href==="/backyard"?styles.backyardLink:undefined} aria-current={active(item.href) ? "page" : undefined}>{item.label}</Link>)}<details ref={desktopMoreRef} className={styles.more}><summary>More</summary><div className={styles.moreMenu}><a href="https://whiteinkcreates.com/pages/singhub-merch-table">Merch Table</a><Link href="/hotel">For Hotels</Link><Link href="/plan-karaoke">Plan an Event</Link><Link href="/hire-a-kj">Hire a KJ</Link><Link href="/venues/premium">For Venues</Link><Link href="/submit-listing">Submit a Listing</Link>{!['/oregon','/admin','/auth','/scout'].some(prefix=>pathname===prefix||pathname.startsWith(prefix+'/'))&&<a href="#band-notes" onClick={event=>{event.preventDefault();if(desktopMoreRef.current)desktopMoreRef.current.open=false;if(mobileMoreRef.current)mobileMoreRef.current.open=false;window.dispatchEvent(new Event('singhub:open-tour'));}}>Show me around</a>}<Link href="/support">Help & Report a Problem</Link></div></details></nav>
-      <Link href={accountHref} className={styles.account} aria-label={authStatus==="signed-out"?"Sign in to My SingHUB":"My SingHUB account"} aria-current={accountActive ? "page" : undefined}><span>{accountLabel}</span><i className="material-symbols-rounded" aria-hidden="true"><AccountIcon/></i></Link>
+      <Link href="/" className={styles.brand} aria-label="SingHUB home"><Image src="/images/singhub-v2/SingHUB-canonical-wordmark.png" width={128} height={43} loading="eager" alt="SingHUB" /></Link>
+      <nav className={styles.primary} aria-label="Primary">{destinations.map(item => <Link key={item.href} href={item.href} className={item.href==="/backyard"?styles.backyardLink:undefined} aria-current={active(item.href) ? "page" : undefined}>{item.label}</Link>)}<details ref={desktopMoreRef} className={styles.more}><summary>More</summary><div className={styles.moreMenu}><a href="https://whiteinkcreates.com/pages/singhub-merch-table">Merch Table</a><Link href="/hotel">For Hotels</Link><Link href="/plan-karaoke">Plan an Event</Link><Link href="/hire-a-kj">Hire a KJ</Link><Link href="/venues/premium">For Venues</Link><Link href="/submit-listing">Submit a Listing</Link>{!['/oregon','/admin','/auth','/scout'].some(prefix=>pathname===prefix||pathname.startsWith(prefix+'/'))&&<a href="#band-notes" onClick={event=>{event.preventDefault();if(desktopMoreRef.current)desktopMoreRef.current.open=false;if(mobileMoreRef.current)mobileMoreRef.current.open=false;window.dispatchEvent(new Event('singhub:open-tour'));}}>Show me around</a>}{installAction}<Link href="/support">Help & Report a Problem</Link></div></details></nav>
+      <Link href={accountHref} className={styles.account} aria-label={guestPicks?"My picks":authStatus==="signed-out"?"Sign in to My SingHUB":"My SingHUB account"} aria-current={accountActive ? "page" : undefined}><span>{accountLabel}</span><i className="material-symbols-rounded" aria-hidden="true"><AccountIcon/></i></Link>
     </header>
-    <nav className={styles.mobile} aria-label="Mobile navigation">{[...destinations.filter(item=>item.href!=="/singboard"), { href: accountHref, label: accountLabel, icon: "account_circle" }].map(item => <Link key={item.href} href={item.href} className={item.href==="/backyard"?styles.backyardLink:undefined} aria-current={(item.icon==="account_circle"?accountActive:active(item.href)) ? "page" : undefined}><i className="material-symbols-rounded" aria-hidden="true">{item.icon==="account_circle"?<AccountIcon/>:item.icon}</i><span>{item.href==="/backyard"?"Backyard":item.label}</span></Link>)}<details ref={mobileMoreRef} className={styles.mobileMore}><summary><i className="material-symbols-rounded" aria-hidden="true">menu</i><span>More</span></summary><div className={styles.mobileMoreMenu}><a href="https://whiteinkcreates.com/pages/singhub-merch-table">Merch Table</a><Link href="/singboard">SingBOARD</Link><Link href="/hotel">For Hotels</Link><Link href="/plan-karaoke">Plan an Event</Link><Link href="/hire-a-kj">Hire a KJ</Link><Link href="/venues/premium">For Venues</Link><Link href="/submit-listing">Submit Listing</Link>{!['/oregon','/admin','/auth','/scout'].some(prefix=>pathname===prefix||pathname.startsWith(prefix+'/'))&&<a href="#band-notes" onClick={event=>{event.preventDefault();if(desktopMoreRef.current)desktopMoreRef.current.open=false;if(mobileMoreRef.current)mobileMoreRef.current.open=false;window.dispatchEvent(new Event('singhub:open-tour'));}}>Show me around</a>}<Link href="/support">Help & Support</Link></div></details></nav>
+    <nav className={styles.mobile} aria-label="Mobile navigation">{[...destinations.filter(item=>item.href!=="/singboard"), { href: accountHref, label: accountLabel, icon: "account_circle" }].map(item => <Link key={item.href} href={item.href} className={item.href==="/backyard"?styles.backyardLink:undefined} aria-current={(item.icon==="account_circle"?accountActive:active(item.href)) ? "page" : undefined}><i className="material-symbols-rounded" aria-hidden="true">{item.icon==="account_circle"?<AccountIcon/>:<NavIcon name={item.icon}/>}</i><span>{item.href==="/backyard"?"Backyard":item.label}</span></Link>)}<details ref={mobileMoreRef} className={styles.mobileMore}><summary><i className="material-symbols-rounded" aria-hidden="true"><NavIcon name="menu"/></i><span>More</span></summary><div className={styles.mobileMoreMenu}><a href="https://whiteinkcreates.com/pages/singhub-merch-table">Merch Table</a><Link href="/singboard">SingBOARD</Link><Link href="/hotel">For Hotels</Link><Link href="/plan-karaoke">Plan an Event</Link><Link href="/hire-a-kj">Hire a KJ</Link><Link href="/venues/premium">For Venues</Link><Link href="/submit-listing">Submit Listing</Link>{!['/oregon','/admin','/auth','/scout'].some(prefix=>pathname===prefix||pathname.startsWith(prefix+'/'))&&<a href="#band-notes" onClick={event=>{event.preventDefault();if(desktopMoreRef.current)desktopMoreRef.current.open=false;if(mobileMoreRef.current)mobileMoreRef.current.open=false;window.dispatchEvent(new Event('singhub:open-tour'));}}>Show me around</a>}{installAction}<Link href="/support">Help & Support</Link></div></details></nav>
   </>;
 }

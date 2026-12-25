@@ -140,3 +140,21 @@ test('versioned listing reports with missing or invalid evidence fail before ext
   assert.equal(calls.length,0);
  }
 });
+
+test('community area tips need a place and independent lead with a source',async()=>{
+ const payload={submissionType:'support_request',supportCategory:'listing',listingEvidenceVersion:1,sourceLink:'/',evidenceSource:'Saw a flyer outside the room.',areaTip:{city:'Exampleville',state:'ca',clue:'Example Room'}};
+ const {calls,submitPayload}=routeFixture();
+ for(const change of [
+  {areaTip:{...payload.areaTip,clue:''}}, {areaTip:{...payload.areaTip,clue:'exampleville'}},
+  {areaTip:{...payload.areaTip,state:''}}, {areaTip:{...payload.areaTip,city:' '}},
+  {listingEvidenceVersion:undefined}, {evidenceSource:''}, {supportCategory:'other'}
+ ])assert.equal((await submitPayload({...payload,...change})).status,400);
+ assert.equal(calls.length,0);
+ assert.equal((await submitPayload(payload)).status,200);
+ assert.equal(calls.length,2);
+ const review=calls[0].body.payload;
+ assert.equal(review.neighborhood,'Exampleville, CA');
+ assert.match(review.notes,/Local lead: Example Room/);
+ assert.match(review.notes,/unverified.*Saw a flyer/);
+ assert.match(review.notes,/Evidence received \(UTC\)/);
+});

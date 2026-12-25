@@ -18,14 +18,6 @@
 .moreMenu a {padding:12px!important;}
 .more[open] summary {color:white;}
 .mobile { display:none; }
-:global(body:has([data-app-navigation]) :is(.v2-discovery,.v2-directory,.v2-enhanced,.v2-account,.v2-hotel) > .appbar),
-:global(body:has([data-app-navigation]) .host-appbar),
-:global(body:has([data-app-navigation]) .hotel-index-appbar),
-:global(body:has([data-app-navigation]) .v2-basic .app-header img),
-:global(body:has([data-app-navigation]) .v2-basic .basic-browse-nav),
-:global(body:has([data-app-navigation]) :is(.v2-discovery,.v2-directory,.v2-enhanced,.v2-account,.v2-hotel) > nav.mobile-nav),
-:global(body:has([data-app-navigation]) .hotel-index-mobile-nav) { display:none; }
-:global(body:has([data-app-navigation]) .v2-basic .app-header) { position:static; display:flex; justify-content:space-between; align-items:center; height:48px; min-height:48px; padding:4px 16px; }
 @media (max-width:950px) {
  .header { grid-template-columns:112px 1fr; height:62px; padding:4px 14px; }
  .brand { width:112px; height:48px; }
@@ -35,7 +27,6 @@
  .mobile a { display:grid; justify-items:center; align-content:center; gap:4px; min-height:48px; font-size:10px; font-weight:700; white-space:nowrap; }
  .mobile i { display:block; width:1em; height:1em; overflow:hidden; line-height:1; font-size:22px; font-style:normal; }
  .mobile a[aria-current="page"] { color:#ff19a8; }
- :global(body:has([data-app-navigation])) { padding-bottom:74px; }
 }
 
 .mobileMore{position:relative;align-content:center;text-align:center}.mobileMore summary{display:grid;justify-items:center;cursor:pointer;list-style:none}.mobileMoreMenu{position:absolute;bottom:100%;right:0;display:grid;min-width:170px;padding:8px;background:#0b1119;border:1px solid #344452}.mobileMoreMenu a{padding:10px;font-size:12px}
@@ -59,3 +50,18 @@
 .account[aria-label="Sign in to My SingHUB"]{color:#a7eefe}
 .account[aria-label="Sign in to My SingHUB"] i{border-color:rgba(0,200,255,.65);color:#8be9ff}
 .mobile a[href="/account?signin=1"]{color:#93e8fb}
+.header,.mobile { background:rgba(15,16,24,.96); backdrop-filter:blur(18px); }
+.header .account { min-height:44px; }
+.primary a,.primary a.backyardLink { border-radius:14px; }
+.primary a[aria-current="page"] { background:#ff58bb15; box-shadow:inset 0 -2px #ff6bba; }
+.mobile i svg { display:block; width:100%; height:100%; }
+.mobile a[aria-current="page"] i { color:#fff; filter:drop-shadow(0 0 3px #ff259c) drop-shadow(0 0 6px #ff259c); }
+.mobile .backyardLink[aria-current="page"] i { filter:drop-shadow(0 0 4px #00c8ff); }
+.mobile a[aria-current="page"] { color:#ff7dc6; }
+.mobileMoreMenu,.moreMenu { max-height:72dvh; min-width:204px; overflow:auto; overscroll-behavior:contain; border-radius:18px; background:var(--sh-deck); }
+.mobileMoreMenu a,.moreMenu a { min-height:44px; text-align:left; }
+.mobileMore summary:focus-visible,.more summary:focus-visible { outline:2px solid var(--sh-blue); }
+.install { color:inherit; font:inherit; font-weight:700; text-align:left; background:none; border:0; padding:12px; min-height:44px; cursor:pointer; }
+.mobileMoreMenu .install { font-size:.84rem; }
+.install:hover { color:white; }
+@media(display-mode:standalone) { .install { display:none; } }
