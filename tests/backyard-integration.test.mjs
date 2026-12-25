@@ -48,7 +48,12 @@ function routeFixture({webhookOk=true, emailOk=true,recipientSetting="owner@exam
   exports:alerts,require:()=>({}),process:{env},fetch:mockFetch,AbortSignal,console:{error(){}},
  });
  vm.runInNewContext(ts.transpileModule(readFileSync('src/app/api/submit-listing/route.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{
-  exports,process:{env},console:{error(){}},require:id=>id==='@/lib/operationalAlerts.server'?alerts:{NextResponse:{json:Response.json}},
+  exports,process:{env},console:{error(){}},require:id=>{
+   if(id==='@/lib/operationalAlerts.server')return alerts;
+   if(id==='@/lib/listingReviewEvidence')return load('src/lib/listingReviewEvidence.ts');
+   if(id==='next/server')return {NextResponse:{json:Response.json}};
+   throw new Error('Unexpected submit-listing dependency: '+id);
+  },
   fetch:mockFetch,URL,
  });
  const submit=contact=>exports.POST(new Request('https://singhub.example.test/api/submit-listing',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({submissionType:'activity_search_request',notes:'Please find bowling in La Mesa this weekend.',submitterContact:contact,sourceLink:'/backyard'})}));
@@ -109,4 +114,29 @@ test('legacy venue listings still notify the operator when optional recipients a
 
 test('non-object submissions are rejected without persistence or notifications',async()=>{
  for(const value of [null,[],7,'text']){const {calls,submitPayload}=routeFixture();assert.equal((await submitPayload(value)).status,400);assert.equal(calls.length,0);}
+});
+
+test('source-backed listing reports reach the existing inbox and operator with original page and evidence separate',async()=>{
+ const shared={listingEvidenceVersion:1,notes:'Wednesday karaoke time needs correction.',evidenceSource:'The KJ confirmed the change in person.',sourceLink:'/hosts/example',listingEntityType:'host'};
+ for(const type of ['support_request','claim_update','venue_claim_request']){
+  const {calls,submitPayload}=routeFixture();
+  const payload={...shared,submissionType:type,supportCategory:'listing',venueName:'Example Bar',submitterContact:type==='support_request'?'':'owner@example.com'};
+  assert.equal((await submitPayload(payload)).status,200,type);
+  assert.equal(calls.length,2);
+  const saved=calls[0].body.payload;
+  assert.equal(saved.sourceLink,shared.sourceLink);
+  assert.equal(saved.evidenceSource,shared.evidenceSource);
+  assert.match(saved.notes,/Wednesday karaoke time needs correction/);
+  assert.match(saved.notes,/Reported information source \(unverified\): The KJ confirmed the change in person\./);
+  assert.match(saved.notes,/Evidence received \(UTC\): \d{4}-\d{2}-\d{2}T/);
+  assert.match(calls[1].body.text,/The KJ confirmed the change in person/);
+ }
+});
+test('versioned listing reports with missing or invalid evidence fail before external writes',async()=>{
+ const base={submissionType:'support_request',supportCategory:'listing',venueName:'Example Bar',notes:'Wednesday karaoke time needs correction.',sourceLink:'/venues/example',listingEvidenceVersion:1,listingEntityType:'venue'};
+ for(const changes of [{evidenceSource:''},{evidenceSource:'x'.repeat(351)},{evidenceSource:'Flyer',listingEntityType:'invalid'},{evidenceSource:'Flyer',listingEvidenceVersion:2}]){
+  const {calls,submitPayload}=routeFixture();
+  assert.equal((await submitPayload({...base,...changes})).status,400);
+  assert.equal(calls.length,0);
+ }
 });
