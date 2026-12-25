@@ -123,7 +123,7 @@ return <div className={"v2-discovery"+(mode==="week" ? " week-mode" : "")} data-
 })}</div>
 <div id="empty-state" className={'empty'+(visible.length ? '' : ' show')}><strong>{plus?"No karaoke+ overlap for this selection yet.":"No matching rooms yet."}</strong><p>{"Try another time, activity, venue, neighborhood or host."}</p></div>
 {!plus&&<div className="backyard-bridge"><span>More than karaoke? Explore games, live music, trivia and specials at karaoke venues.</span><Link href="/backyard">The Backyard ↗</Link></div>}
-<section className="install-panel" aria-labelledby="install-title"><Image width={128} height={43} className="install-logo" src="/images/singhub-v2/SingHUB-canonical-wordmark.png" alt="SingHUB" /><div className="install-copy"><p className="eyebrow">{"KEEP IT HANDY"}</p><h3 id="install-title">{"Karaoke stays one tap away."}</h3><p>{"Install SingHUB for faster access to tonight’s rooms and your saved places."}</p></div><button className="install-button" id="install-button">{"Install SingHUB"}</button></section>
+<section className="install-panel" aria-labelledby="install-title"><Image width={128} height={43} className="install-logo" src="/images/SingHUB-canonical-wordmark.png" alt="SingHUB" /><div className="install-copy"><p className="eyebrow">{"KEEP IT HANDY"}</p><h3 id="install-title">{"Karaoke stays one tap away."}</h3><p>{"Install SingHUB for faster access to tonight’s rooms and your saved places."}</p></div><button className="install-button" id="install-button">{"Install SingHUB"}</button></section>
 
 
 </section>

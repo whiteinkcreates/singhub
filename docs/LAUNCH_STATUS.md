@@ -354,7 +354,7 @@ Corey approved moving from review to the permanent public profile. Added officia
 
 ## 2027 discovery and device picks | December 25, 2026
 
-Draft PR #664 only. The draft incorporates the Rich’s launch work from main at 922aec3. No production release, database migration, public listing change or outreach. The new header uses the original supplied PNG. San Diego discovery and the Central Oregon beta remain separate. New community leads go through the existing listing support queue with a required source. Review is required before publication.
+Draft PR #664 only. The draft incorporates the Rich’s launch work from main at 922aec3. No production release, database migration, public listing change or outreach. The header uses a 512px proportional PNG export of the supplied canonical artwork. The v37 asset directory stays unchanged. San Diego discovery and the Central Oregon beta remain separate. New community leads go through the existing listing support queue with a required source. Review is required before publication.
 
 - Guests can bookmark a result and follow a live venue or host. My picks keeps them in this browser. Signed-in singers explicitly choose whether to add those picks to their account. Duplicate records preserve existing settings. A partial import keeps the device copy for retry.
 - Local evidence from the edited routes and their dependencies: 48 passing tests, TypeScript clean, lint with no errors. Chromium mobile checks covered area choice, city tip with intercepted submit, search, bookmarks, follows, reload, removal, sign-in handoff, install help and tour. Simulated member requests covered consent, partial failure, retry, preserving opt-ins, updating notifications and re-saving. No verification emails or live account writes.
