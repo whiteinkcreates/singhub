@@ -12,7 +12,7 @@ Candidate output compared with the currently committed public data.
 ### Added or changed sample
 
 ```text
-venue-0149	Junkyard Sports Bar & Grill	junkyard-sports-bar-grill-oceanside	basic	verified	live_bar	Oceanside	Oceanside	North County	3617 Ocean Ranch Blvd #100, Oceanside, CA 92056	33.2098	-117.3118	https://junkyardsportsbar.com/		/images/venues/junkyard/stage-verified.webp	Junkyard Sports Bar & Grill entertainment stage with venue signage		Wednesday, Saturday, Monday	8:00 PM / 7:00 PM	12:00 AM / 9:00 PM	TJ, John	Oceanside, North County, Monday Karaoke, Wednesday Karaoke, Saturday Karaoke, Karaoke + Dance Party, Sports Bar, 26 TVs, Scratch-Made Food, Trivia, Live Music, DJ TJ, Beginner Friendly, Pro Sound System, Custom DJ Booth	Oceanside sports bar with karaoke Mondays, Wednesdays and Saturdays, a dedicated entertainment stage, a $17,000 sound system and a custom 1957 Chevy-inspired DJ booth. Enjoy scratch-made food, rotating drafts, cocktails and big-screen sports. Walk-in karaoke signup; no cover advertised.			Scratch-made burgers, wings, nachos, and Junkyard Dogs			All ages 8-10 PM; 21+ after 10 PM (per venue-organized karaoke event listing)					FALSE	96	2026-12-18 direct partner call and Corey confirmation: Monday John, scheduled 8 PM-midnight (may vary); Wednesday TJ 8 PM-midnight; Saturday TJ 7-9 PM. Older Saturday timing superseded. GPS approximate.	https://www.eventbrite.com/e/karaoke-nights-at-junkyard-sports-bar-grill-tickets-1979100016425	https://visitoceanside.org/events/karaoke-at-junkyard-sports-bar-grill/?occurrence=2026-10-07		2026-12-18
+venue-0119	Rich's San Diego	richs-san-diego	basic	verified	live_bar	San Diego	Hillcrest	Central San Diego	1051 University Ave, San Diego, CA 92103	32.7482	-117.154	https://richssandiego.com/calendar/	@richssd				Thursday	10:00 PM / 9:00 PM	2:00 AM	DJ Niko	Hillcrest, LGBTQ+, Nightclub, Pop Sing-Alongs, Front Room Karaoke, Pop Rocks, Thursday Karaoke	Hillcrest nightclub with Thursday Pop Rocks and front-room karaoke hosted by DJ Niko on selected dates. September 2026 owner-confirmed karaoke dates: Sep 3, 10 PM-2 AM; Sep 10, 9 PM-2 AM; Sep 17, 10 PM-2 AM; no karaoke Sep 24. Pop Rocks is no cover with 20% off the bar.	Hillcrest LGBTQ+ nightclub and nightlife destination since 1991, with two dance floors, huge outdoor patio, VOID sound, DJs, drag and themed events. Karaoke on select dates.										FALSE	100	Ryan directly confirmed karaoke normally runs during Thursday Pop Rocks unless another event replaces it. September schedule: Sep 3 10 PM-2 AM; Sep 10 9 PM-2 AM; Sep 17 10 PM-2 AM; no karaoke Sep 24. Early shows can push karaoke from 9 PM to 10 PM. Every Pop Rocks is no cover and 20% off the bar.	Direct email from Ryan Bedrosian, Owner - Rich's San Diego, 2026-09-02	Rich's official Pop Rocks / events calendar	Direct owner email, 2026-12-23	2026-09-02
 venue-0145	Watra Night Club	watra-night-club-chicago	basic	ai_scouted	live_bar	Chicago	Archer Heights	Chicago	4758 S Pulaski Rd, Chicago, IL 60632												Chicago, Archer Heights, Karaoke, Travel Find, On the Radar	Chicago nightlife venue saved as a travel karaoke find. A current flyer reports Wednesday karaoke from 9 PM to 2 AM with DJ Oswaldo Rivera.											FALSE	85	Venue identity and 4758 S Pulaski Rd location are corroborated by current business listings. The supplied flyer reports Wednesday karaoke 9 PM-2 AM with DJ Oswaldo Rivera, no cover, and free pizza on the first Wednesday of the month. Schedule is not yet SingHUB-verified.	Corey supplied Facebook karaoke flyer 2026-10-08	Current Chicago business listings		2026-10-08
 venue-0147	Sugar Monkey Brewing & Social Club	sugar-monkey-brewing-el-segundo	basic	ai_scouted	live_bar	El Segundo	El Segundo	Los Angeles	339 Indiana St, El Segundo, CA 90245	33.9201903	-118.3974377		@sugarmonkeybrewing								El Segundo, Los Angeles, Brewery, Karaoke, Travel Find, On the Radar, Wednesday Karaoke	El Segundo craft brewery and social club saved to SingHUB Radar after a current first-party karaoke post for Wednesday, October 14, 2026.											FALSE	100	Official Sugar Monkey post advertises Wednesday Night Karaoke on Oct. 14 at 6 PM at 339 Indiana St. Other local event coverage also shows karaoke/game-night activity on multiple Wednesdays, but recurrence is not yet being promoted as verified.	Official @sugarmonkeybrewing Instagram post supplied by Corey 2026-10-13	Current El Segundo business listings; local El Segundo event coverage		2026-10-13
 ```
@@ -20,32 +20,33 @@ venue-0147	Sugar Monkey Brewing & Social Club	sugar-monkey-brewing-el-segundo	ba
 ### Removed or changed sample
 
 ```text
-venue-0149	Junkyard Sports Bar & Grill	junkyard-sports-bar-grill-oceanside	basic	verified	live_bar	Oceanside	Oceanside	North County	3617 Ocean Ranch Blvd #100, Oceanside, CA 92056	33.2098	-117.3118	https://junkyardsportsbar.com/		/images/venues/junkyard/stage-verified.webp	Junkyard Sports Bar & Grill entertainment stage with venue signage		Monday, Wednesday, Saturday	8:00 PM / 7:00 PM	12:00 AM / 9:00 PM	John, TJ	Oceanside, North County, Monday Karaoke, Wednesday Karaoke, Saturday Karaoke, Karaoke + Dance Party, Sports Bar, 26 TVs, Scratch-Made Food, Trivia, Live Music, DJ TJ, Beginner Friendly, Pro Sound System, Custom DJ Booth	Oceanside sports bar with karaoke Mondays, Wednesdays and Saturdays, a dedicated entertainment stage, a $17,000 sound system and a custom 1957 Chevy-inspired DJ booth. Enjoy scratch-made food, rotating drafts, cocktails and big-screen sports. Walk-in karaoke signup; no cover advertised.			Scratch-made burgers, wings, nachos, and Junkyard Dogs			All ages 8-10 PM; 21+ after 10 PM (per venue-organized karaoke event listing)					FALSE	96	Direct venue partner call and Corey confirmation 2026-12-18: John Mondays (scheduled 8 PM-midnight, may vary); TJ Wednesdays 8 PM-midnight and Saturdays 7-9 PM. GPS approximate.	https://www.eventbrite.com/e/karaoke-nights-at-junkyard-sports-bar-grill-tickets-1979100016425	https://visitoceanside.org/events/karaoke-at-junkyard-sports-bar-grill/?occurrence=2026-10-07		2026-12-18
+venue-0119	Rich's San Diego	richs-san-diego	basic	verified	live_bar	San Diego	Hillcrest	Central San Diego	1051 University Ave, San Diego, CA 92103	32.7482	-117.154	https://richssandiego.com/calendar/	https://www.instagram.com/richssd/				Thursday	10:00 PM / 9:00 PM			Hillcrest, LGBTQ+, Nightclub, Pop Sing-Alongs, Front Room Karaoke, Pop Rocks, Thursday Karaoke	Hillcrest nightclub with Thursday Pop Rocks and front-room karaoke hosted by DJ Niko on selected dates. September 2026 owner-confirmed karaoke dates: Sep 3, 10 PM-2 AM; Sep 10, 9 PM-2 AM; Sep 17, 10 PM-2 AM; no karaoke Sep 24. Pop Rocks is no cover with 20% off the bar.	Hillcrest LGBTQ+ nightclub and nightlife destination since 1991, with two dance floors, huge outdoor patio, VOID sound, DJs, drag and themed events. Karaoke on select dates.										FALSE	100	Ryan directly confirmed karaoke normally runs during Thursday Pop Rocks unless another event replaces it. September schedule: Sep 3 10 PM-2 AM; Sep 10 9 PM-2 AM; Sep 17 10 PM-2 AM; no karaoke Sep 24. Early shows can push karaoke from 9 PM to 10 PM. Every Pop Rocks is no cover and 20% off the bar.	Direct email from Ryan Bedrosian, Owner - Rich's San Diego, 2026-09-02	Direct owner confirmation of January 7, 14 and 21 karaoke events; event doors 9 PM–2 AM; karaoke times and dated hosts pending.	Direct owner email, 2026-12-23	2026-09-02		2026-12-23
 venue-0145	Watra Night Club	watra-night-club-chicago	basic	ai_scouted	live_bar	Chicago	Archer Heights		4758 S Pulaski Rd, Chicago, IL 60632												Chicago, Archer Heights, Karaoke, Travel Find, On the Radar	Chicago nightlife venue saved as a travel karaoke find. A current flyer reports Wednesday karaoke from 9 PM to 2 AM with DJ Oswaldo Rivera.											FALSE	85	Venue identity and 4758 S Pulaski Rd location are corroborated by current business listings. The supplied flyer reports Wednesday karaoke 9 PM-2 AM with DJ Oswaldo Rivera, no cover, and free pizza on the first Wednesday of the month. Schedule is not yet SingHUB-verified.	Corey supplied Facebook karaoke flyer 2026-10-08	Current Chicago business listings		2026-10-08
 venue-0147	Sugar Monkey Brewing & Social Club	sugar-monkey-brewing-el-segundo	basic	ai_scouted	live_bar	El Segundo	El Segundo		339 Indiana St, El Segundo, CA 90245	33.9201903	-118.3974377		@sugarmonkeybrewing								El Segundo, Los Angeles, Brewery, Karaoke, Travel Find, On the Radar, Wednesday Karaoke	El Segundo craft brewery and social club saved to SingHUB Radar after a current first-party karaoke post for Wednesday, October 14, 2026.											FALSE	100	Official Sugar Monkey post advertises Wednesday Night Karaoke on Oct. 14 at 6 PM at 339 Indiana St. Other local event coverage also shows karaoke/game-night activity on multiple Wednesdays, but recurrence is not yet being promoted as verified.	Official @sugarmonkeybrewing Instagram post supplied by Corey 2026-10-13	Current El Segundo business listings; local El Segundo event coverage		2026-10-13
 ```
 
 ## events_by_night.tsv
 
-- Previous non-empty lines: 236
+- Previous non-empty lines: 239
 - Candidate non-empty lines: 236
-- Added/changed lines: 3
-- Removed/changed lines: 3
+- Added/changed lines: 2
+- Removed/changed lines: 5
 
 ### Added or changed sample
 
 ```text
-weekly-junkyard-oceanside-wednesday	venue-0149	Junkyard Sports Bar & Grill	junkyard-sports-bar-grill-oceanside	Wednesday	8:00 PM	12:00 AM	tj-junkyard	TJ	TJ	TRUE	active	Wednesday karaoke with TJ, 8 PM-midnight. Walk-in paper song slips; no cover advertised.	100	Direct venue partner call with Daniel England and TJ, plus Corey host assignment confirmation, 2026-12-18	https://www.eventbrite.com/e/karaoke-nights-at-junkyard-sports-bar-grill-tickets-1979100016425	2026-12-18	verified_direct_venue_schedule	FALSE
-weekly-junkyard-oceanside-saturday	venue-0149	Junkyard Sports Bar & Grill	junkyard-sports-bar-grill-oceanside	Saturday	7:00 PM	9:00 PM	tj-junkyard	TJ	TJ	TRUE	active	Saturday karaoke with TJ, 7-9 PM.	100	Direct venue partner call with Daniel England and TJ, plus Corey host assignment confirmation, 2026-12-18	https://embed-rech-01.dialog.cm/neruspublications/docs/2026_the_best_of_north_county	2026-12-18	verified_direct_venue_schedule	FALSE
-weekly-junkyard-oceanside-monday	venue-0149	Junkyard Sports Bar & Grill	junkyard-sports-bar-grill-oceanside	Monday	8:00 PM	12:00 AM		John	John	TRUE	active	Monday karaoke with John, scheduled 8 PM-midnight. Start/end can vary; check with the venue.	95	Direct venue partner call with Daniel England and TJ, 2026-12-18	Prior Daniel England discovery call 2026-11-25 (scheduled 8 PM-midnight)	2026-12-18	verified_direct_venue_day_host_hours_followup	FALSE
+niko-richs-san-diego-2026-11-05	venue-0119	Rich's San Diego	richs-san-diego	Thursday	10:00 PM	2:00 AM	dj-niko	DJ Niko	DJ Niko	date:2026-11-05	active	Cathaus burlesque show ends before karaoke	100	Direct messages from @karaokeguysd relayed by Corey 2026-11-02		2026-11-02	verified_from_host	FALSE
+niko-richs-san-diego-2026-11-12	venue-0119	Rich's San Diego	richs-san-diego	Thursday	9:00 PM	2:00 AM	dj-niko	DJ Niko	DJ Niko	date:2026-11-12	active	No karaoke Nov 19 or Nov 26	100	Direct messages from @karaokeguysd relayed by Corey 2026-11-02		2026-11-02	verified_from_host	FALSE
 ```
 
 ### Removed or changed sample
 
 ```text
-weekly-junkyard-oceanside-monday	venue-0149	Junkyard Sports Bar & Grill	junkyard-sports-bar-grill-oceanside	Monday	8:00 PM	12:00 AM		John	John	TRUE	active	Monday karaoke with John, scheduled 8 PM-midnight. Start/end can vary; check with venue.	95	Direct venue partner call and Corey confirmation 2026-12-18	Prior venue discovery call 2026-11-25	2026-12-18	verified_direct_venue_day_host_hours_followup	FALSE
-weekly-junkyard-oceanside-wednesday	venue-0149	Junkyard Sports Bar & Grill	junkyard-sports-bar-grill-oceanside	Wednesday	8:00 PM	12:00 AM	tj-junkyard	TJ	TJ	TRUE	active	Wednesday karaoke with TJ, 8 PM-midnight. Walk-in paper song slips; no cover advertised.	100	Direct venue partner call and Corey confirmation 2026-12-18	https://www.eventbrite.com/e/karaoke-nights-at-junkyard-sports-bar-grill-tickets-1979100016425	2026-12-18	verified_direct_venue_schedule	FALSE
-weekly-junkyard-oceanside-saturday	venue-0149	Junkyard Sports Bar & Grill	junkyard-sports-bar-grill-oceanside	Saturday	7:00 PM	9:00 PM	tj-junkyard	TJ	TJ	TRUE	active	Saturday karaoke with TJ, 7-9 PM.	100	Direct venue partner call and Corey confirmation 2026-12-18	https://embed-rech-01.dialog.cm/neruspublications/docs/2026_the_best_of_north_county	2026-12-18	verified_direct_venue_schedule	FALSE
+niko-richs-san-diego-2026-11-05	venue-0119	Rich's San Diego	richs-san-diego	Thursday	10:00 PM	2:00 AM	dj-niko	DJ Niko	DJ Niko	date:2026-11-05	inactive	Cathaus burlesque show ends before karaoke	100	Direct messages from @karaokeguysd relayed by Corey 2026-11-02		2026-11-02	verified_from_host	FALSE
+niko-richs-san-diego-2026-11-12	venue-0119	Rich's San Diego	richs-san-diego	Thursday	9:00 PM	2:00 AM	dj-niko	DJ Niko	DJ Niko	date:2026-11-12	inactive	No karaoke Nov 19 or Nov 26	100	Direct messages from @karaokeguysd relayed by Corey 2026-11-02		2026-11-02	verified_from_host	FALSE
+richs-san-diego-2027-01-07	venue-0119	Rich's San Diego	richs-san-diego	Thursday						date:2027-01-07	active	PopRocks; venue event hours 9 PM–2 AM; karaoke time to be confirmed; No cover all night	100	Owner email, Ryan Bedrosian, 2026-12-23		2026-12-23	verified_from_owner	FALSE
+richs-san-diego-2027-01-14	venue-0119	Rich's San Diego	richs-san-diego	Thursday						date:2027-01-14	active	Event name TBD; venue event hours 9 PM–2 AM; karaoke time to be confirmed; Free before 11 PM; $5 after	100	Owner email, Ryan Bedrosian, 2026-12-23		2026-12-23	verified_from_owner	FALSE
+richs-san-diego-2027-01-21	venue-0119	Rich's San Diego	richs-san-diego	Thursday						date:2027-01-21	active	PopSound; venue event hours 9 PM–2 AM; karaoke time to be confirmed; Free before 10:30 PM; $10 after	100	Owner email, Ryan Bedrosian, 2026-12-23		2026-12-23	verified_from_owner	FALSE
 ```
 
 ## generated_events_review.tsv
@@ -70,19 +71,17 @@ weekly-junkyard-oceanside-saturday	venue-0149	Junkyard Sports Bar & Grill	junkya
 
 - Previous non-empty lines: 10
 - Candidate non-empty lines: 10
-- Added/changed lines: 2
-- Removed/changed lines: 2
+- Added/changed lines: 1
+- Removed/changed lines: 1
 
 ### Added or changed sample
 
 ```text
-  "generatedAt": "2026-12-18T23:45:26.067Z",
-  "authoritativeEvents": 235,
+  "generatedAt": "2026-12-25T13:55:45.186Z",
 ```
 
 ### Removed or changed sample
 
 ```text
-  "generatedAt": "2026-12-15T11:33:17.772Z",
-  "authoritativeEvents": 234,
+  "generatedAt": "2026-12-18T23:45:26.067Z",
 ```
