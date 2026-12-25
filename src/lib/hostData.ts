@@ -627,8 +627,9 @@ const getCachedVenueHostLinks = unstable_cache(
 // exact name match, rather than selecting a single arbitrary host.
 export async function getVenueHostLinks(
   events: readonly KaraokeEventListing[],
+  establishedHostIds: readonly string[] = [],
 ): Promise<VenueHostLink[]> {
-  const eventHostIds = new Set(events.map((event) => event.hostId).filter(Boolean));
+  const eventHostIds = new Set([...events.map((event) => event.hostId).filter(Boolean), ...establishedHostIds]);
   const eventHostNames = new Set(
     events.map((event) => event.hostName?.trim().toLowerCase()).filter(Boolean),
   );

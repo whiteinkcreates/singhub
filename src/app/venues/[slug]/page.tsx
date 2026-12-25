@@ -84,7 +84,8 @@ export default async function VenuePage({ params }: VenuePageProps) {
   ]);
 
   const currentEvents=applyKjSubs(events,venue.slug);
-  const kjHosts = await getVenueHostLinks([...currentEvents, ...currentEvents.map(event=>effectiveEventForNight(event))]);
+  // Rich’s established karaoke host is linked independently of individual date assignments.
+  const kjHosts = await getVenueHostLinks([...currentEvents, ...currentEvents.map(event=>effectiveEventForNight(event))], venue.slug === "richs-san-diego" ? ["dj-niko"] : []);
   return (
     <>
       <JsonLd
