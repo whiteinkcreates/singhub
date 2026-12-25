@@ -347,3 +347,7 @@ Direct host email from Lorin Atzen on December 21 supersedes previously publishe
 ## Rich’s San Diego Phase 1, December 23, 2026
 
 Review branch only (`richs-phase-1-review`, draft PR #662). Owner supplied five main-room photos and confirmed Jan 7, 14, 21 karaoke. Stage nightclub-first enhanced profile, gallery, venue calendar, confirmed dates without inferring karaoke times or hosts, and a dated-event label in the editorial template. Production unchanged. Before launch: approve visual preview, reconcile the persisted venue_enhancements profile with the approved version, verify canonical dates and deploy. Karaoke/front-room photos expected in January.
+
+## Rich’s Phase 1 launch preparation, December 25, 2026
+
+Corey approved moving from review to the permanent public profile. Added official weekly nightclub hours (https://richssandiego.com/info/), public contact number, owner-confirmed event hours/admission in the dated karaoke rows, and restored the established DJ Niko spotlight independently of date-specific assignments (December 9 recap and prior host confirmation). Actual karaoke start/end times and January host assignments remain unverified. The approved profile must also be persisted in the existing venue_enhancements record after production assets deploy; no automatic 90-day billing/activation change.

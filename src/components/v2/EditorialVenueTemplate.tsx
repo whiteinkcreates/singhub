@@ -71,6 +71,9 @@ export function EditorialVenueTemplate({venue,events,kjHosts=[],enhancement,week
  const spotlightHosts=kjHosts.filter(host=>host.slug&&host.publicDisplayName?.trim());
  const isLiveMarket=getMarketConfig(venue.metro)?.status==="live";
  const dates=(enhancement?.venueEvents||[]).filter(item=>item.date>=inSanDiegoToday()).sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title));
+ const richsNightclub=venue.slug==="richs-san-diego";
+ const programFor=(event:typeof events[number])=>richsNightclub?dates.find(item=>item.category==="karaoke"&&item.date===datedEventDate(event)):undefined;
+ const displayTime=(event:typeof events[number])=>publicEventTimeLabel(event)==="Time pending"?(programFor(event)?.time||"Time pending"):publicEventTimeLabel(event);
  const standout=(enhancement?.standoutFeatures||venue.enhancementStandoutFeatures||[]).filter(Boolean).slice(0,5);
  const roomDetails=[...new Set([...(enhancement?.amenities||[]),...venueAmenities(venue.slug)])].filter(Boolean);
  const specials=[...getTonightSpecials(enhancement,weekday),...(enhancement?.dailyDeals||[])];
@@ -125,7 +128,7 @@ export function EditorialVenueTemplate({venue,events,kjHosts=[],enhancement,week
      <div>
        <p className="ve-overline">ON THE MIC</p>
        <h2 id="ve-next-mic-title">{row.tonightCancellation?"NOT TONIGHT · Karaoke canceled":row.tonight?"Karaoke tonight":nextMicNight?(nextDatedLabel?"Next confirmed karaoke":"Next regular karaoke"):"Karaoke dates being verified"}</h2>
-       <p>{row.tonightCancellation?<strong>Not happening tonight. Next regular night: </strong>:null}{nextMicNight?<><strong>{nextDatedLabel?nextDatedLabel+" · "+nextMicNight.karaokeDay:nextMicNight.karaokeDay}</strong>{" · "+publicEventTimeLabel(nextMicNight)}{usable(nextMicNight.hostName)?" · "+nextMicNight.hostName:""}</>:"Check with the venue for its current karaoke schedule."}</p>
+       <p>{row.tonightCancellation?<strong>Not happening tonight. Next regular night: </strong>:null}{nextMicNight?<><strong>{nextDatedLabel?nextDatedLabel+" · "+nextMicNight.karaokeDay:nextMicNight.karaokeDay}</strong>{" · "+displayTime(nextMicNight)}{usable(nextMicNight.hostName)?" · "+nextMicNight.hostName:""}</>:"Check with the venue for its current karaoke schedule."}</p>
      </div>
      <a href="#ve-schedule">{onlyDated?"Upcoming karaoke dates":"Full weekly schedule"} <span aria-hidden="true">↓</span></a>
    </section>
@@ -138,17 +141,19 @@ export function EditorialVenueTemplate({venue,events,kjHosts=[],enhancement,week
       <div className="ve-section-title"><h2 id="ve-schedule-title">The karaoke schedule.</h2><span>{onlyDated?"Confirmed dates":row.rhythm}</span></div>
       {events.length?<div className="ve-nights">{events.map(event=>{
        const extras=scheduledExtrasOnDay(venue.slug,event.karaokeDay,dates);
+       const program=programFor(event);
        return <article className={"ve-night"+(eventRunsOnNight(event,weekday)?" ve-night-today":"")} key={event.eventId}>
         <div className="ve-night-day">{datedEventDate(event)?upcomingDate(datedEventDate(event)!):event.karaokeDay}</div>
-        <div className="ve-night-detail"><strong>{usable(event.hostName)?"With "+event.hostName:"Host to be confirmed"}</strong>{!datedEventDate(event)&&scheduleQualification(event)?<small>{scheduleQualification(event)}</small>:null}{extras.map(extra=><small key={extra.title}>{extra.title}{extra.status==="needs_confirmation"?" · confirm screening":""}</small>)}</div>
-        <time>{publicEventTimeLabel(event)}</time>
+        <div className="ve-night-detail"><strong>{program?.title||(usable(event.hostName)?"With "+event.hostName:"Host to be confirmed")}</strong>{program?.detail?<small>{program.detail.replace(" Karaoke confirmed; performance times to be confirmed.","")}</small>:null}{!datedEventDate(event)&&scheduleQualification(event)?<small>{scheduleQualification(event)}</small>:null}{extras.map(extra=><small key={extra.title}>{extra.title}{extra.status==="needs_confirmation"?" · confirm screening":""}</small>)}</div>
+        <time>{displayTime(event)}</time>
        </article>;
       })}</div>:<div className="ve-pending"><span aria-hidden="true">✳</span><p><strong>Next karaoke dates are being verified.</strong> Check with the venue before planning a night around the mic.</p></div>}
+      {richsNightclub&&events.length>0?<p className="ve-overline" style={{marginTop:"14px",textTransform:"none",letterSpacing:"normal"}}>Listed hours are for the nightclub event. Exact karaoke start times and host assignments are pending confirmation.</p>:null}
      </section>
 
      {spotlightHosts.length>0?<section className="ve-kj-spotlight" aria-labelledby="ve-kj-spotlight-title">
       <p className="ve-overline">BEHIND THE MIC</p>
-      <h2 id="ve-kj-spotlight-title">Meet the karaoke hosts</h2>
+      <h2 id="ve-kj-spotlight-title">{richsNightclub?"Meet Rich’s karaoke host":"Meet the karaoke hosts"}</h2>{richsNightclub?<p>DJ Niko is Rich’s established karaoke host. January date assignments are still to be confirmed.</p>:null}
       {spotlightHosts.map(host=><div key={host.hostId||host.slug} className="ve-kj-spotlight-host">
        <h3>{host.publicDisplayName}</h3>
        {host.bio?.trim()?<p>{host.bio}</p>:null}
@@ -172,8 +177,8 @@ export function EditorialVenueTemplate({venue,events,kjHosts=[],enhancement,week
       <h2 id="ve-tonight-title">{venue.venueType==="private_room"?"Book your room.":row.tonight?(hasOnlineSignup?"Let's get you signed up.":"How to join tonight."):row.tonightCancellation?"No karaoke tonight.":hasOnlineSignup?"Join the karaoke list.":"Plan your karaoke night."}</h2>
       <div className="ve-tonight-info">
        <span>{row.tonightCancellation?"Canceled for this date":row.tonight?"Karaoke tonight":nextMicNight?(nextDatedLabel?"Next confirmed date":"Next regular night"):"Karaoke information"}</span>
-       <strong>{row.tonightCancellation?"Regular weekly night returns next time":nextMicNight?(nextDatedLabel||nextMicNight.karaokeDay)+" · "+publicEventTimeLabel(nextMicNight):venue.venueType==="private_room"?"Book with the venue":"Schedule being verified"}</strong>
-       <p>{nextMicNight?(usable(nextMicNight.hostName)?"Hosted by "+nextMicNight.hostName:"Host details pending"):"Check the venue for dates and host details."}</p>
+       <strong>{row.tonightCancellation?"Regular weekly night returns next time":nextMicNight?(nextDatedLabel||nextMicNight.karaokeDay)+" · "+displayTime(nextMicNight):venue.venueType==="private_room"?"Book with the venue":"Schedule being verified"}</strong>
+       <p>{nextMicNight?(usable(nextMicNight.hostName)?"Hosted by "+nextMicNight.hostName:richsNightclub?"Karaoke is confirmed. See event details below.":"Host details pending"):"Check the venue for dates and host details."}</p>
       </div>
       <button className={"ve-singhere"+(hasOnlineSignup?" ve-singhere-linked":"")} type="button" aria-label={hasOnlineSignup?"Open SingHERE online signup":"Open SingHERE signup instructions"} data-toast="SingHERE flow opened"><SingHereMark alt="SingHERE" /></button>
       {isLiveMarket?<TourStopCheckIn venueSlug={venue.slug} venueName={venue.venueName} offer={activeOffer}/>:null}
