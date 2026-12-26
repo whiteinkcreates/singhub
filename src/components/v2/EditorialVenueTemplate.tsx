@@ -123,7 +123,7 @@ export function EditorialVenueTemplate({venue,events,kjHosts=[],enhancement,week
      {venue.instagram?<a href={venue.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>:null}
     </div>
    </div>
-   <div className="ve-quick-actions-rail"><VenueQuickActions venueId={venue.id} venueSlug={venue.slug} venueName={venue.venueName} canFollow={isLiveMarket}/></div>
+   <div className="ve-quick-actions-rail"><VenueQuickActions venueId={venue.id} venueSlug={venue.slug} venueName={venue.venueName} neighborhood={venue.neighborhood} canFollow={isLiveMarket}/></div>
    <section className="ve-next-mic" id="ve-next-mic" aria-labelledby="ve-next-mic-title">
      <div>
        <p className="ve-overline">ON THE MIC</p>

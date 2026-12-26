@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 25 national venue identity foundation
+
+The existing private source workbook now holds the initial permanent venue reference registry: 157 physical identities across 36 cities, including existing out-of-market inventory, with one duplicate legacy alias. Legacy keys and public schedules are unchanged; a nonphysical event producer remains outside the venue numbering scheme. Both sheets were read back and their labels matched. Registry validation and read-only next-ID planning are prepared on draft PR #664; no production routing, deployment or automated registry-write path is included. See [venue ID registry](venue-id-registry.md).
+
 ## December 21 Central Oregon holiday verification
 
 Scoped public Oregon allowlist update: JC's venue-branded Instagram flyer supplied by Corey confirms Dec 21 karaoke at 8 PM and explicit Dec 24/25 closures; karaoke is a dated announcement, host/end time unknown. Lorin Atzen directly confirmed Capitol Dec 22–23 by email; organizer calendar supplies 8 PM–midnight, end time not separately restated. Occasional Thursdays are not Christmas Eve confirmation. SCOUT evidence recorded; no private email or contact details published. Commonwealth remains unverified. Browser assertions updated for current venue/holiday inventory and new notices. Exact-head CI, merge and deployed phone/desktop checks remain separate gates.
@@ -351,3 +355,11 @@ Review branch only (`richs-phase-1-review`, draft PR #662). Owner supplied five 
 ## Rich’s Phase 1 launch preparation, December 25, 2026
 
 Corey approved moving from review to the permanent public profile. Added official weekly nightclub hours (https://richssandiego.com/info/), public contact number, owner-confirmed event hours/admission in the dated karaoke rows, and restored the established DJ Niko spotlight independently of date-specific assignments (December 9 recap and prior host confirmation). Actual karaoke start/end times and January host assignments remain unverified. The approved profile must also be persisted in the existing venue_enhancements record after production assets deploy; no automatic 90-day billing/activation change.
+
+## 2027 discovery and device picks | December 25, 2026
+
+Draft PR #664 only. The draft incorporates the Rich’s launch work from main at 922aec3. No production release, database migration, public listing change or outreach. The header uses a 512px proportional PNG export of the supplied canonical artwork. The v37 asset directory stays unchanged. San Diego discovery and the Central Oregon beta remain separate. New community leads go through the existing listing support queue with a required source. Review is required before publication.
+
+- Guests can bookmark a result and follow a live venue or host. My picks keeps them in this browser. Signed-in singers explicitly choose whether to add those picks to their account. Duplicate records preserve existing settings. A partial import keeps the device copy for retry.
+- Local evidence from the edited routes and their dependencies: 48 passing tests, TypeScript clean, lint with no errors. Chromium mobile checks covered area choice, city tip with intercepted submit, search, bookmarks, follows, reload, removal, sign-in handoff, install help and tour. Simulated member requests covered consent, partial failure, retry, preserving opt-ins, updating notifications and re-saving. No verification emails or live account writes.
+- Release checks still needed: physical phone installation and auth return, separately authorized live data verification, partner and hotel smoke tests, full site parity and owner review. Guest song history, new identity codes and feature artwork remain separate work. A preview is not production approval.

@@ -55,7 +55,7 @@ return <div className="v2-basic" data-responsive-basic="" ref={root}>
 {isConfirmedPartner?<div className="venue-partner-badge"><img src="/images/singhub-v2/singhub-wordmark.png" alt="SingHUB" /><span>Partner</span></div>:null}
 <p className="subline" style={{"marginTop": "10px"}}>{venue.neighborhood+' · '+venue.address}</p>
 <div className="chips">{row.tags.map(tag=><span className="chip" key={tag}>{tag}</span>)}</div>
-<VenueQuickActions venueId={venue.id} venueSlug={venue.slug} venueName={venue.venueName} canFollow={getMarketConfig(venue.metro)?.status==='live'}/>
+<VenueQuickActions venueId={venue.id} venueSlug={venue.slug} venueName={venue.venueName} neighborhood={venue.neighborhood} canFollow={getMarketConfig(venue.metro)?.status==='live'}/>
 </section>
 {isEnhanced&&(enhancement?.tagline||enhancement?.about)?<section className="section"><div className="section-heading"><h2>Why here</h2></div>{enhancement?.tagline?<strong className="partner-editorial-tagline">{enhancement.tagline}</strong>:null}{enhancement?.about?<p className="partner-editorial-about">{enhancement.about}</p>:null}</section>:null}
 <section className="section">

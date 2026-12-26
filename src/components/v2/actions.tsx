@@ -7,7 +7,6 @@ import type { KaraokeEventListing,VenueListing } from '@/types';
 import { toCanvas } from 'html-to-image';
 import type {SingHereConfig} from '@/lib/venueEnhancements';
 import { SingHereDialog } from './SingHereDialog';
-import { accountClient } from '@/lib/v2/singerAccount';
 
 function useViewer(){
  const [viewer,setViewer]=useState<{name:string;initials:string}>({name:'Your account',initials:'SH'});
@@ -32,7 +31,7 @@ export function useV2Actions(root:RefObject<HTMLDivElement|null>,options:{venue?
  useEffect(()=>{
   const node=root.current;if(!node)return;
   const listener=async(event:MouseEvent)=>{
-   const target=(event.target as Element).closest<HTMLElement>('button,a');if(!target||!node.contains(target))return;
+   const target=(event.target as Element).closest<HTMLElement>('button,a');if(!target||!node.contains(target)||target.hasAttribute('data-pick')||target.closest('#device-picks'))return;
    const message=target.dataset.toast||'';const label=target.textContent?.trim()||'';
    if(target.tagName==='A'&&target.getAttribute('href')==='#')event.preventDefault();
    if(/install/i.test(label)||target.id==='install-button'){window.dispatchEvent(new Event('singhub:request-install'));return;}
@@ -49,9 +48,6 @@ export function useV2Actions(root:RefObject<HTMLDivElement|null>,options:{venue?
     try{const jacket=node.querySelector<HTMLElement>('#jacket-zoom .jacket-layer')||node.querySelector<HTMLElement>('.jacket-layer')!;const rendered=await toCanvas(jacket,{pixelRatio:3,backgroundColor:'transparent'});const canvas=document.createElement('canvas');canvas.width=canvas.height=1080;const context=canvas.getContext('2d');if(!context)throw new Error('Export unavailable');const scale=Math.min(canvas.width/rendered.width,canvas.height/rendered.height);const width=rendered.width*scale,height=rendered.height*scale;context.drawImage(rendered,(canvas.width-width)/2,(canvas.height-height)/2,width,height);const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='my-singhub-jacket.png';a.click();toast('Jacket image downloaded');}catch{toast('The jacket image could not be exported.');}return;
    }
    if(/SingHERE/i.test(message+' '+target.getAttribute('aria-label')+' '+label)&&options.venue){setSingHereOpen(true);return;}
-   if((/Venue saved|Save venue/i.test(message)||label==='Save')&&options.venue){
-    try{const client=accountClient();const {data,error}=await client.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')throw error;if(!data.user){window.location.assign('/account?save='+encodeURIComponent(options.venue.slug));return;}const result=await client.from('singer_saved_venues').upsert({user_id:data.user.id,venue_slug:options.venue.slug,venue_name:options.venue.venueName,neighborhood:options.venue.neighborhood});if(result.error)throw result.error;toast('Venue saved');}catch(error){toast(error instanceof Error?error.message:'This venue was not saved.');}return;
-   }
    if(target.dataset.accountAction)return;
    if(/Singer Tools|All 10/i.test(message)){toast('Songbook and setlist services are not connected yet.');return;}
    if(message)toast(/opened|prepared|saved/i.test(message)?'This feature is not connected yet.':message);

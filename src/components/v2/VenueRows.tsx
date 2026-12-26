@@ -1,5 +1,5 @@
+import {PickButton} from '@/components/night/Picks';
 import {PositionedImage} from '@/components/media/PositionedImage';
-/* eslint-disable @next/next/no-img-element */
 import type { VenueRowData,HotelRowData } from '@/lib/v2/presentation';
 function Tags({tags}:{tags:string[]}){return <div className="tags">{tags.map(tag=><span key={tag}>{tag}</span>)}</div>;}
 function CheckInPerk({item,tonightOnly=false}:{item:VenueRowData;tonightOnly?:boolean}){
@@ -20,6 +20,7 @@ export function DiscoveryRow({item,mode,karaokePlus,openEarly=false}:{item:Venue
 </a>
     {hasPhoto?<a className="feature-media" href={href} aria-label={'Open '+venue.venueName}><PositionedImage placement={venue.bannerImagePlacement} position={venue.bannerImagePosition} loading="lazy" src={item.photo} alt={item.photoAlt} /><span className="feature-status"><span className="tonight-copy">{item.tonight?'Tonight at '+item.tonightTime:item.tonightTime}</span><span className="week-copy">{item.rhythm}</span></span></a>:<div className="venue-status"><span className="time-label"><span className="tonight-copy">Tonight</span><span className="week-copy">This week</span></span><strong className="venue-time"><span className="tonight-copy">{item.tonightTime}</span><span className="week-copy">{item.rhythm}</span></strong></div>}
     <Trust item={item} />
+    <PickButton compact item={{kind:'save',id:venue.id,slug:venue.slug,name:venue.venueName,neighborhood:venue.neighborhood}}/>
   </article>;
 }
 export function DirectoryRow({item}:{item:VenueRowData}){

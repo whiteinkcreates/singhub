@@ -18,6 +18,13 @@ declare global {
 const DISMISS_KEY = "singhub-install-dismissed-at";
 const VENUES_KEY = "singhub-install-venues-viewed";
 const DISMISS_DAYS = 14;
+const PROMPT_SESSION = "singhub:prompt-seen:v1";
+
+function occupied() {
+  return document.hidden || Boolean(document.querySelector(
+    'dialog[open], [role="dialog"]:not([hidden]), [aria-modal="true"], details[open], form:focus-within, input:focus, textarea:focus, .pick-feedback>div'
+  ));
+}
 
 function isStandalone() {
   return (
@@ -65,6 +72,9 @@ export function PwaInstallManager() {
     };
 
     const requestInstall = async () => {
+      if (isStandalone()) return;
+      setShowPrompt(false);
+      try { sessionStorage.setItem(PROMPT_SESSION,"manual"); } catch { /* manual help still works */ }
       trackEvent("pwa_install_clicked", { source: "install_button" });
 
       if (deferredPrompt.current) {
@@ -110,11 +120,29 @@ export function PwaInstallManager() {
     } catch { return; }
 
     if (viewed.size >= 2) {
+      const cancel = () => window.clearTimeout(timer);
       const timer = window.setTimeout(() => {
+        if (occupied() || dismissedRecently() || isStandalone()) return;
+        try {
+          if (sessionStorage.getItem(PROMPT_SESSION)) return;
+          sessionStorage.setItem(PROMPT_SESSION,"install");
+        } catch { return; }
         setShowPrompt(true);
         trackEvent("pwa_install_prompt_shown", { source: "venue_view", venue_views: viewed.size });
       }, 3500);
-      return () => window.clearTimeout(timer);
+      // A singer who has started another task should not get an offer on top of it.
+      const stop = () => { cancel(); setShowPrompt(false); };
+      for (const event of ["pointerdown","keydown","singhub:open-tour","singhub:request-install"]) {
+        window.addEventListener(event,cancel,{once:true,capture:true});
+      }
+      window.addEventListener("singhub:open-tour",stop);
+      return () => {
+        stop();
+        for (const event of ["pointerdown","keydown","singhub:open-tour","singhub:request-install"]) {
+          window.removeEventListener(event,cancel,true);
+        }
+        window.removeEventListener("singhub:open-tour",stop);
+      };
     }
   }, [pathname]);
 
@@ -146,7 +174,7 @@ export function PwaInstallManager() {
   if (pathname.startsWith("/hotelexperience/") || (!showPrompt && !showIosHelp && !showBrowserHelp)) return null;
 
   return (
-    <div className="fixed inset-x-4 bottom-[calc(74px+env(safe-area-inset-bottom))] min-[861px]:bottom-4 z-[80] mx-auto max-w-md rounded-2xl border border-white/15 bg-slate-950/95 p-4 shadow-2xl shadow-black/60 backdrop-blur">
+    <div className="fixed inset-x-4 bottom-[calc(74px+env(safe-area-inset-bottom))] min-[951px]:bottom-4 z-[80] mx-auto max-w-md rounded-2xl border border-white/15 bg-slate-950/95 p-4 shadow-2xl shadow-black/60 backdrop-blur">
       {showBrowserHelp ? (
         <>
           <p className="text-base font-black text-white">Keep SingHUB handy</p>
