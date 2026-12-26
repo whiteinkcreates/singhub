@@ -367,3 +367,6 @@ Draft PR #664 only. The draft incorporates the Rich’s launch work from main at
 ## December 26, 2026 | Singer sign-in and favorites
 
 Draft #664 builds on the venue registry commit 1d2ebba. A blue heart saves venues and a pink heart follows KJs. Venue follows and update preferences stay independent. Singer navigation opens a single email form in place, with the same entry on My SingHUB. Account imports still require consent. Local checks passed for TypeScript, lint, 54 tests including six registry tests, and simulated email request UI. Real email delivery and phone authentication remain unverified. No production release.
+
+## December 26, 2026 | Guest performance log
+Draft only. Signed-out I just sang opens a local song log at a known venue. Device songs stay in this browser, separate from account imports and stars. TypeScript, lint and nine auth/registry tests passed. Isolated Chromium component checked save, reload, removal and sign-in focus. Full local Next dev run showed saved song after reload but had chunk/router errors. Recheck on preview and phone before release. No live account writes.

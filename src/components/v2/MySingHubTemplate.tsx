@@ -1,6 +1,7 @@
 /* Literal port of authoritative Site v37. Preserve markup and CSS relationships. */
 /* eslint-disable @next/next/no-img-element */
 "use client";
+import {GuestSongs} from '@/components/night/GuestSongs';
 import {EmailEntry} from '@/components/night/EmailEntry';
 import {usePicks} from '@/components/night/Picks';
 import {DevicePicks} from '@/components/night/DevicePicks';
@@ -57,6 +58,7 @@ return <div data-scroll-page="account" className="v2-account" ref={root}>
 {state.user?<div className="account-settings" aria-label="Account settings"><div className="alias"><span>Karaoke alias</span><strong>{account?.alias||'Not set yet'}</strong><button data-account-action="alias" onClick={()=>setRequest('alias')}>{account?.alias?'Edit alias':'Set alias'}</button></div><button type="button" className="account-signout" disabled={signoutBusy} onClick={()=>void signOut()}>{signoutBusy?'Signing out…':'Sign out'}</button></div>:null}
 {state.user&&<div className="hero-actions"><button className="button primary" data-open-jacket="" onClick={()=>root.current?.querySelector<HTMLDialogElement>('#jacket-modal')?.showModal()}>{"Open My Jacket"}</button><button className="button" data-scroll="share" onClick={()=>root.current?.querySelector('#share')?.scrollIntoView({behavior:'smooth',block:'start'})}>{"Share your performance"}</button></div>}</div><span className="scroll-note">{"Scroll backstage"}</span></section>
 <main data-page-surface="" className="surface">
+{state.ready&&!state.user?<GuestSongs venues={venues}/>:null}
 <DevicePicks ready={state.ready && Boolean(account)} accountId={state.user?.id} refresh={state.refresh}/>
 <TourStopCollection venues={venues} refreshKey={account?.performanceCount||0} />
 <MyOffers key={state.user?.id||"signed-out"} userId={state.user?.id||null} venues={venues} />
