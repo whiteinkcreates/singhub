@@ -1,6 +1,7 @@
 /* Literal port of authoritative Site v37. Preserve markup and CSS relationships. */
 /* eslint-disable @next/next/no-img-element */
 "use client";
+import {marketSearch} from '@/lib/markets';
 import {MetroPicker,type Guides} from '@/components/night/MetroPicker';
 import Image from "next/image";
 import Link from "next/link";
@@ -29,6 +30,7 @@ const [startFilter,setStartFilter]=useState<KaraokeStartFilter>('any');const [ea
 const [expanded,setExpanded]=useState(false);
 const [filter,setFilter]=useState('All karaoke'); const [dismissedHotel,setDismissedHotel]=useState(false);
 const [position,setPosition]=useState<{latitude:number;longitude:number}|null>(null);
+const matchesPlus=marketSearch('san-diego',query);
 const visible=(plus?filterRows(rows,'',filter,'directory',position).filter(row=>{
   if(row.venue.slug==='winstons-beach-club')return false;
   const night=mode==='tonight'?plusNight(row.venue.slug,row.events,matchingDay,true):
@@ -43,8 +45,7 @@ const visible=(plus?filterRows(rows,'',filter,'directory',position).filter(row=>
   )))return false;
   const extras=night?[...night.amenities,...night.scheduled.map(item=>item.title)]:
     plusNightsForWeek(row.venue.slug,row.events).flatMap(day=>[...day.amenities,...day.scheduled.map(item=>item.title),day.day]);
-  const term=query.trim().toLowerCase();
-  return !term||[row.search,...extras].join(' ').toLowerCase().includes(term);
+  return matchesPlus(row.venue.city,[row.search,...extras].join(' '));
 }):filterRows(rows,query,filter,mode,position,startFilter)).filter(row=>!earlyOnly||Boolean(getEarlyOpening(row.venue.slug)));
 const actions=useV2Actions(root,{venues:visible.map(row=>row.venue),mapTitle:plus?'Karaoke+ venues in San Diego':mode==='tonight'?'Tonight’s karaoke in San Diego':'This week’s karaoke in San Diego',userLocation:position}); const selectFilter=(label:string)=>{setFilter(label);if(label==='Near me'){
  const unavailable=()=>{setFilter(previous=>previous==='Near me'?'All karaoke':previous);actions.toast('Location unavailable. Search by neighborhood.');};
@@ -70,7 +71,7 @@ return <div className={"v2-discovery"+(mode==="week" ? " week-mode" : "")} data-
 <section data-page-hero="" className="world-window" aria-labelledby="discovery-title"><PositionedImage placement={heroPlacement} position={heroPosition} className="world-photo" src={heroUrl||"/images/singhub-v2/singhub-city-discovery.webp"} alt={heroAlt||""} aria-hidden="true" /><div className="world-inner"><div data-hero-copy="" className="world-copy"><p className="eyebrow">{"SAN DIEGO KARAOKE"}</p><h1 id="discovery-title">{mode==='week'?'Find your mic this week.':'Find your mic tonight.'}</h1><p>{"Pick a night. Save a spot. No account needed."}</p></div></div><HeroScrollCue /></section>
 <section data-page-surface="" className="discovery" id="lineup" tabIndex={-1} aria-label="Karaoke discovery">
 <div className="lineup-area"><MetroPicker guides={guides}/></div>
-<div className="search-deck"><div className="hotel-context" id="hotel-context" hidden={!hotelName || dismissedHotel}><span className="at-mark">{"@"}</span><div><strong>{hotelName ? 'Exploring from '+hotelName : ''}</strong><span>{"Your hotel context stays with you while SingHUB opens up."}</span></div><button className="context-close" id="context-close" aria-label="Dismiss hotel context" onClick={() => setDismissedHotel(true)}>{"×"}</button></div><div className="search-row"><label className="search-field"><b aria-hidden="true">{"⌕"}</b><input id="venue-search" type="search" placeholder="Venue, area or host" autoComplete="off" aria-label="Search venues, neighborhoods or hosts" value={query} onChange={event => setQuery(event.target.value)} /></label><button className="map-button" data-toast="Map view opens from these same results">{"Map view"}</button></div></div>
+<div className="search-deck"><div className="hotel-context" id="hotel-context" hidden={!hotelName || dismissedHotel}><span className="at-mark">{"@"}</span><div><strong>{hotelName ? 'Exploring from '+hotelName : ''}</strong><span>{"Your hotel context stays with you while SingHUB opens up."}</span></div><button className="context-close" id="context-close" aria-label="Dismiss hotel context" onClick={() => setDismissedHotel(true)}>{"×"}</button></div><div className="search-row"><label className="search-field"><b aria-hidden="true">{"⌕"}</b><input id="venue-search" type="search" placeholder="Metro, city, venue or host" autoComplete="off" aria-label="Search venues, neighborhoods or hosts" value={query} onChange={event => setQuery(event.target.value)} /></label><button className="map-button" data-toast="Map view opens from these same results">{"Map view"}</button></div></div>
 <div className="controls">
 <div className="control-top">
   <div className="mode-switch" role="group" aria-label="When"

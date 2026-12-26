@@ -370,3 +370,8 @@ Draft #664 builds on the venue registry commit 1d2ebba. A blue heart saves venue
 
 ## December 26, 2026 | Guest performance log
 Draft only. Signed-out I just sang opens a local song log at a known venue. Device songs stay in this browser, separate from account imports and stars. TypeScript, lint and nine auth/registry tests passed. Isolated Chromium component checked save, reload, removal and sign-in focus. Full local Next dev run showed saved song after reload but had chunk/router errors. Recheck on preview and phone before release. No live account writes.
+
+## December 26, 2026 | Metro search and account shortcuts
+Draft #664. The directory, discovery and Karaoke+ share scoped city matching. San Diego and San Diego Metro include the existing region. City of San Diego narrows to city only. Keep source inventories separated by market before matching. Phoenix has six initial test cities only and remains staging. No new venue identifiers or publication changes.
+Preserve /san-diego-karaoke, /karaoke-tonight-san-diego, /karaoke-near-me and /oregon. Reserve /karaoke/az/phoenix internally. No new routes or sitemap entries. Before publication review verified inventory, distinct local content, canonical links and ongoing maintenance. Keep /account private from search.
+Local checks passed for lint, TypeScript, 13 focused tests and 390px Chromium directory filtering and guest account shortcuts with a device pick. Guest song flow also passed on clean rerun after the previous local dev errors. Local media incomplete. Signed-in phone review still needed.

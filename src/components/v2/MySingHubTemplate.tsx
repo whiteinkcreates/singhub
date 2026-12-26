@@ -1,6 +1,7 @@
 /* Literal port of authoritative Site v37. Preserve markup and CSS relationships. */
 /* eslint-disable @next/next/no-img-element */
 "use client";
+import '@/components/night/shortcuts.css';
 import {GuestSongs} from '@/components/night/GuestSongs';
 import {EmailEntry} from '@/components/night/EmailEntry';
 import {usePicks} from '@/components/night/Picks';
@@ -58,10 +59,15 @@ return <div data-scroll-page="account" className="v2-account" ref={root}>
 {state.user?<div className="account-settings" aria-label="Account settings"><div className="alias"><span>Karaoke alias</span><strong>{account?.alias||'Not set yet'}</strong><button data-account-action="alias" onClick={()=>setRequest('alias')}>{account?.alias?'Edit alias':'Set alias'}</button></div><button type="button" className="account-signout" disabled={signoutBusy} onClick={()=>void signOut()}>{signoutBusy?'Signing out…':'Sign out'}</button></div>:null}
 {state.user&&<div className="hero-actions"><button className="button primary" data-open-jacket="" onClick={()=>root.current?.querySelector<HTMLDialogElement>('#jacket-modal')?.showModal()}>{"Open My Jacket"}</button><button className="button" data-scroll="share" onClick={()=>root.current?.querySelector('#share')?.scrollIntoView({behavior:'smooth',block:'start'})}>{"Share your performance"}</button></div>}</div><span className="scroll-note">{"Scroll backstage"}</span></section>
 <main data-page-surface="" className="surface">
+{state.ready&&<nav className="night-links" aria-label="My SingHUB shortcuts">
+  <a href="/discover#lineup">Find karaoke tonight <span aria-hidden="true">↗</span></a>
+  {state.user?<a href="#recent">My setlist</a>:<a className="local-history" href="#guest-songs">My songs</a>}
+  {device.length>0&&<a href="#device-picks">Device picks ({device.length})</a>}
+</nav>}
 {state.ready&&!state.user?<GuestSongs venues={venues}/>:null}
 <DevicePicks ready={state.ready && Boolean(account)} accountId={state.user?.id} refresh={state.refresh}/>
 <TourStopCollection venues={venues} refreshKey={account?.performanceCount||0} />
-<MyOffers key={state.user?.id||"signed-out"} userId={state.user?.id||null} venues={venues} />
+<MyOffers key={"offers:"+(state.user?.id||"signed-out")} userId={state.user?.id||null} venues={venues} />
 <MyUpcomingGigs userId={state.user?.id||null} />
 <FollowedVenueUpdates userId={state.user?.id||null} />
 <section className="career-strip" aria-label="Singer progress"><div className="career-name"><strong>{viewerName}</strong><span>{'My SingHUB · San Diego'}</span></div><div className="metric star"><strong>{account?account.performanceCount:'—'}</strong><span>{"Performance stars"}</span></div><div className="metric"><strong>{account?account.achievements.length:'—'}</strong><span>{"Patches earned"}</span></div><div className="metric"><strong>{account?account.performances.length:'—'}</strong><span>{"Recent songs"}</span></div><div className="metric"><strong>{account?countSavedPicks(account):'—'}</strong><span>{"Saved picks"}</span></div></section>

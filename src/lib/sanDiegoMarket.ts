@@ -1,32 +1,7 @@
 import { isPublicVenue } from "@/lib/publicVenueFilters";
 import type { HostProfile, VenueListing } from "@/types";
 
-const SAN_DIEGO_REGION_CITIES = new Set([
-  "san diego",
-  "la mesa",
-  "chula vista",
-  "bonita",
-  "national city",
-  "imperial beach",
-  "santee",
-  "el cajon",
-  "lakeside",
-  "poway",
-  "oceanside",
-  "vista",
-  "escondido",
-  "carlsbad",
-  "encinitas",
-  "san marcos",
-  "spring valley",
-  "lemon grove",
-  "coronado",
-  "solana beach",
-  "del mar",
-  "alpine",
-  "ramona",
-  "valley center", "fallbrook",
-]);
+import { SAN_DIEGO_REGION_CITIES } from "./markets";
 
 function normalize(value: string | undefined) {
   return value?.trim().toLowerCase() ?? "";
