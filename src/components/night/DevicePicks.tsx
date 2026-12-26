@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {addToAccount,editDevice,pickKey,pickHref,type SingerPick} from '@/lib/v2/guestPicks';
 import {accountClient} from '@/lib/v2/singerAccount';
+import {PickIcon} from './PickIcon';
 import {usePicks} from './Picks';
 
 export function DevicePicks({ready,accountId,refresh}:{ready:boolean;accountId?:string;refresh:()=>Promise<void>}) {
@@ -41,13 +42,16 @@ export function DevicePicks({ready,accountId,refresh}:{ready:boolean;accountId?:
     <ul>{device.map(item=>{
       const type = item.kind==='host'?'KJ follow':item.kind==='save'?'Saved venue':'Venue follow';
       return <li key={pickKey(item)}>
-        <a href={pickHref(item)} data-kind={item.kind}><small>{type}</small>{item.name}</a>
+        <a href={pickHref(item)} data-kind={item.kind}><PickIcon kind={item.kind}/><small>{type}</small>{item.name}</a>
         <button type="button" data-pick="remove" disabled={busy} onClick={()=>remove(item)} aria-label={'Remove '+type+' for '+item.name}>Remove</button>
       </li>;
     })}</ul>
     {owner ? <button type="button" data-pick="import" className="keep-picks" disabled={busy||!ready||owner!==accountId} onClick={()=>void transfer()}>
        {busy?'Adding picks…':'Add to my account'}
-    </button> : <a className="keep-picks" href="/account?signin=1&next=%2Faccount%23device-picks">Sign in to keep my picks</a>}
+    </button> : <button className="keep-picks" type="button" onClick={()=>{
+      window.scrollTo({top:0,behavior:'instant'});
+      document.querySelector<HTMLInputElement>('.email-entry input')?.focus({preventScroll:true});
+    }}>Sign in to keep my picks</button>}
     {error && <p role="alert">{error}</p>}
   </section>;
 }

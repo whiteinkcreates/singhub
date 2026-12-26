@@ -24,11 +24,14 @@ export function DiscoveryRow({item,mode,karaokePlus,openEarly=false}:{item:Venue
   </article>;
 }
 export function DirectoryRow({item}:{item:VenueRowData}){
-  const {venue}=item;return <a className={'venue-card'+(item.photo?' has-full-profile':'')} href={'/venues/'+venue.slug} data-search={item.search}>
+  const {venue}=item;return <article className="directory-pick">
+    <a className={'venue-card'+(item.photo?' has-full-profile':'')} href={'/venues/'+venue.slug} data-search={item.search}>
     {item.photo?<div className="venue-preview"><PositionedImage placement={venue.bannerImagePlacement} position={venue.bannerImagePosition} src={item.photo} alt={item.photoAlt} /></div>:null}
     <div className="venue-info"><div className="title-line"><strong className="venue-name">{venue.venueName}</strong><span className="venue-kind">{item.kind}</span></div><p className="venue-place">{venue.neighborhood} · {venue.venueType==='private_room'?'Reservations':'Karaoke nights'}</p><CheckInPerk item={item} /><Tags tags={item.tags} /></div>
     <div className="venue-rhythm"><span className="rhythm-label">{venue.venueType==='private_room'?'Room type':'Karaoke rhythm'}</span><strong className="rhythm-value">{item.rhythm}</strong></div><Trust item={item} />
-  </a>;
+    </a>
+    <PickButton compact item={{kind:'save',id:venue.id,slug:venue.slug,name:venue.venueName,neighborhood:venue.neighborhood}}/>
+  </article>;
 }
 export function HotelVenueCard({item,hotelName,hotelSlug,onPlan,added=false}:{item:HotelRowData;hotelName:string;hotelSlug?:string;onPlan:()=>void;added?:boolean}){
   const walking=item.tier==='walkable';const minutes=Math.max(1,Math.round(item.distanceMiles*(walking?20:3)+(!walking?4:0)));

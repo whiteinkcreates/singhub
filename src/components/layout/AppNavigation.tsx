@@ -2,7 +2,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {useEffect,useRef} from "react";
+import {SignInSheet} from "@/components/night/EmailEntry";
+import {useEffect,useRef,useState} from "react";
 import {usePicks} from "@/components/night/Picks";
 import styles from "./AppNavigation.module.css";
 
@@ -64,6 +65,36 @@ export function AppNavigation() {
     return pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
   }
   const accountActive = pathname === "/account";
+  const [entry,setEntry]=useState<{path:string;destination:string}|null>(null);
+  const showSignIn=authStatus==="signed-out"&&!guestPicks;
+  const inPlace=showSignIn && (["/","/discover","/find-karaoke","/hosts"].includes(pathname) || /^\/(hosts|venues)\/[a-zA-Z0-9_-]+$/.test(pathname));
+  function startEntry(event:{preventDefault:()=>void}) {
+    if(!showSignIn) return;
+    if(accountActive) {
+      const field=document.querySelector<HTMLInputElement>('.email-entry input');
+      if(field) { event.preventDefault(); window.scrollTo({top:0,behavior:"instant"}); field.focus(); }
+      return;
+    }
+    if(!inPlace) return;
+    event.preventDefault();
+    // Only pass public navigation context. Never forward unrelated URL parameters into email.
+    const params=new URLSearchParams(location.search);
+    const next=new URL(pathname,location.origin);
+    if(pathname==='/discover'||pathname==='/find-karaoke') {
+      for(const name of ['q','when','plus','day','type','neighborhood']) {
+        const value=params.get(name);
+        if(value) next.searchParams.set(name,value.slice(0,120));
+      }
+      if(pathname==='/discover') {
+        if(document.querySelector('[data-mode=week][aria-pressed=true]')) next.searchParams.set('when','week');
+        else next.searchParams.delete('when');
+        if(document.querySelector('.karaoke-plus-toggle[aria-pressed=true]')) next.searchParams.set('plus','1');
+        else next.searchParams.delete('plus');
+        next.hash='lineup';
+      }
+    }
+    setEntry({path:pathname,destination:pathname==='/'?'/account':next.pathname+next.search+next.hash});
+  }
   const installAction = <button type="button" className={styles.install} onClick={event=>{
     event.currentTarget.closest('details')?.removeAttribute('open');
     window.dispatchEvent(new Event('singhub:request-install'));
@@ -72,8 +103,9 @@ export function AppNavigation() {
     <header className={styles.header} data-app-navigation="">
       <Link href="/" className={styles.brand} aria-label="SingHUB home"><Image src="/images/SingHUB-canonical-wordmark.png" width={128} height={43} loading="eager" alt="SingHUB" /></Link>
       <nav className={styles.primary} aria-label="Primary">{destinations.map(item => <Link key={item.href} href={item.href} className={item.href==="/backyard"?styles.backyardLink:undefined} aria-current={active(item.href) ? "page" : undefined}>{item.label}</Link>)}<details ref={desktopMoreRef} className={styles.more}><summary>More</summary><div className={styles.moreMenu}><a href="https://whiteinkcreates.com/pages/singhub-merch-table">Merch Table</a><Link href="/hotel">For Hotels</Link><Link href="/plan-karaoke">Plan an Event</Link><Link href="/hire-a-kj">Hire a KJ</Link><Link href="/venues/premium">For Venues</Link><Link href="/submit-listing">Submit a Listing</Link>{!['/oregon','/admin','/auth','/scout'].some(prefix=>pathname===prefix||pathname.startsWith(prefix+'/'))&&<a href="#band-notes" onClick={event=>{event.preventDefault();if(desktopMoreRef.current)desktopMoreRef.current.open=false;if(mobileMoreRef.current)mobileMoreRef.current.open=false;window.dispatchEvent(new Event('singhub:open-tour'));}}>Show me around</a>}{installAction}<Link href="/support">Help & Report a Problem</Link></div></details></nav>
-      <Link href={accountHref} className={styles.account} aria-label={guestPicks?"My picks":authStatus==="signed-out"?"Sign in to My SingHUB":"My SingHUB account"} aria-current={accountActive ? "page" : undefined}><span>{accountLabel}</span><i className="material-symbols-rounded" aria-hidden="true"><AccountIcon/></i></Link>
+      <Link href={accountHref} onNavigate={startEntry} aria-haspopup={inPlace?"dialog":undefined} className={styles.account} aria-label={guestPicks?"My picks":authStatus==="signed-out"?"Sign in to My SingHUB":"My SingHUB account"} aria-current={accountActive ? "page" : undefined}><span>{accountLabel}</span><i className="material-symbols-rounded" aria-hidden="true"><AccountIcon/></i></Link>
     </header>
-    <nav className={styles.mobile} aria-label="Mobile navigation">{[...destinations.filter(item=>item.href!=="/singboard"), { href: accountHref, label: accountLabel, icon: "account_circle" }].map(item => <Link key={item.href} href={item.href} className={item.href==="/backyard"?styles.backyardLink:undefined} aria-current={(item.icon==="account_circle"?accountActive:active(item.href)) ? "page" : undefined}><i className="material-symbols-rounded" aria-hidden="true">{item.icon==="account_circle"?<AccountIcon/>:<NavIcon name={item.icon}/>}</i><span>{item.href==="/backyard"?"Backyard":item.label}</span></Link>)}<details ref={mobileMoreRef} className={styles.mobileMore}><summary><i className="material-symbols-rounded" aria-hidden="true"><NavIcon name="menu"/></i><span>More</span></summary><div className={styles.mobileMoreMenu}><a href="https://whiteinkcreates.com/pages/singhub-merch-table">Merch Table</a><Link href="/singboard">SingBOARD</Link><Link href="/hotel">For Hotels</Link><Link href="/plan-karaoke">Plan an Event</Link><Link href="/hire-a-kj">Hire a KJ</Link><Link href="/venues/premium">For Venues</Link><Link href="/submit-listing">Submit Listing</Link>{!['/oregon','/admin','/auth','/scout'].some(prefix=>pathname===prefix||pathname.startsWith(prefix+'/'))&&<a href="#band-notes" onClick={event=>{event.preventDefault();if(desktopMoreRef.current)desktopMoreRef.current.open=false;if(mobileMoreRef.current)mobileMoreRef.current.open=false;window.dispatchEvent(new Event('singhub:open-tour'));}}>Show me around</a>}{installAction}<Link href="/support">Help & Support</Link></div></details></nav>
+    <nav className={styles.mobile} aria-label="Mobile navigation">{[...destinations.filter(item=>item.href!=="/singboard"), { href: accountHref, label: accountLabel, icon: "account_circle" }].map(item => <Link key={item.href} href={item.href} onNavigate={item.icon==="account_circle"?startEntry:undefined} aria-haspopup={item.icon==="account_circle"&&inPlace?"dialog":undefined} className={item.href==="/backyard"?styles.backyardLink:undefined} aria-current={(item.icon==="account_circle"?accountActive:active(item.href)) ? "page" : undefined}><i className="material-symbols-rounded" aria-hidden="true">{item.icon==="account_circle"?<AccountIcon/>:<NavIcon name={item.icon}/>}</i><span>{item.href==="/backyard"?"Backyard":item.label}</span></Link>)}<details ref={mobileMoreRef} className={styles.mobileMore}><summary><i className="material-symbols-rounded" aria-hidden="true"><NavIcon name="menu"/></i><span>More</span></summary><div className={styles.mobileMoreMenu}><a href="https://whiteinkcreates.com/pages/singhub-merch-table">Merch Table</a><Link href="/singboard">SingBOARD</Link><Link href="/hotel">For Hotels</Link><Link href="/plan-karaoke">Plan an Event</Link><Link href="/hire-a-kj">Hire a KJ</Link><Link href="/venues/premium">For Venues</Link><Link href="/submit-listing">Submit Listing</Link>{!['/oregon','/admin','/auth','/scout'].some(prefix=>pathname===prefix||pathname.startsWith(prefix+'/'))&&<a href="#band-notes" onClick={event=>{event.preventDefault();if(desktopMoreRef.current)desktopMoreRef.current.open=false;if(mobileMoreRef.current)mobileMoreRef.current.open=false;window.dispatchEvent(new Event('singhub:open-tour'));}}>Show me around</a>}{installAction}<Link href="/support">Help & Support</Link></div></details></nav>
+    {inPlace && entry?.path===pathname && <SignInSheet destination={entry.destination} close={()=>setEntry(null)}/>}
   </>;
 }

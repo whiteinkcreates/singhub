@@ -1,6 +1,7 @@
 'use client';
 import {createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore} from 'react';
 import {usePathname} from 'next/navigation';
+import {PickIcon} from './PickIcon';
 import {accountClient} from '@/lib/v2/singerAccount';
 import {addToAccount, decodePicks, editDevice, pickKey, requireOwner, snapshot, subscribe, type SingerPick} from '@/lib/v2/guestPicks';
 
@@ -23,20 +24,27 @@ export function usePicks() {
 }
 const serverSnapshot = () => null;
 
+function collectionFor(route:string) {
+  if (route==='/hosts' || route.startsWith('/hosts/')) return 'hosts';
+  if (route==='/discover' || route==='/find-karaoke') return 'saves';
+  if (route.startsWith('/venues/')) return 'venue';
+}
+
 async function loadMembership(owner:string, route:string) {
   const db = accountClient();
+  const collection = collectionFor(route);
   const active = new Map<string,boolean>();
   // One request per relevant collection, regardless of result count.
   await Promise.all([
     (async () => {
-      if (route.startsWith('/hosts/')) return;
+      if (collection === 'hosts') return;
       const {data,error} = await db.from('singer_saved_venues').select('venue_slug').eq('user_id',owner);
       if (error) throw error;
       data?.forEach(row => active.set('save:'+row.venue_slug,false));
     })(),
     (async () => {
-      if (route === '/discover') return;
-      const kind = route.startsWith('/hosts/') ? 'host' : 'venue';
+      if (collection === 'saves') return;
+      const kind = collection === 'hosts' ? 'host' : 'venue';
       const {data,error} = await db.from('singer_follows').select('target_id,notifications_enabled').eq('user_id',owner).eq('target_type',kind);
       if (error) throw error;
       data?.forEach(row => active.set(kind+':'+row.target_id,Boolean(row.notifications_enabled)));
@@ -58,12 +66,13 @@ export function PicksProvider({children}:{children:React.ReactNode}) {
     try {
       const {data} = accountClient().auth.onAuthStateChange((_event,session)=>{
         setOwner(session?.user.id ?? null);
+        if (!session) setMembers(undefined);
       });
       return ()=>data.subscription.unsubscribe();
     } catch { queueMicrotask(()=>setOwner(null)); }
   },[]);
   useEffect(()=>{
-    if (!owner || !(route==='/discover' || route.startsWith('/venues/') || route.startsWith('/hosts/'))) return;
+    if (!owner || !collectionFor(route)) return;
     let live = true;
     void loadMembership(owner,route).then(active=>{
       if (live) setMembers({owner,route,active,failed:false});
@@ -118,7 +127,7 @@ export function PickButton({item,compact=false,successLabel,children}:{
       if (!owner) {
         editDevice([item],!active);
         setPop(!active);
-        notify({text:active?'Removed from this device.':save?'Saved on this device.':'Following on this device.',device:!active});
+        notify({text:active?'Removed from My picks.':save?'Venue saved on this device.':item.kind==='host'?'KJ followed on this device.':'Venue followed on this device.',device:!active});
         return;
       }
       const db=accountClient();
@@ -136,12 +145,12 @@ export function PickButton({item,compact=false,successLabel,children}:{
           : await db.from('singer_follows').delete().eq('user_id',owner).eq('target_type',item.kind).eq('target_id',item.id);
         if (error) throw error;
         update(key,null);
-        notify({text:save?'Bookmark removed.':'Unfollowed.'});
+        notify({text:save?'Venue removed from saved picks.':'Unfollowed.'});
       } else {
         await addToAccount(db,owner,[item]);
         update(key,false);
         setPop(true);
-        notify({text:successLabel || 'Following in My SingHUB.'});
+        notify({text:successLabel || (save?'Venue saved.':'Following in My SingHUB.')});
       }
     } catch {
       notify({text:owner?'Couldn’t update My SingHUB. Try again.':'Couldn’t save on this device. Allow browser storage or sign in.',error:true});
@@ -150,11 +159,9 @@ export function PickButton({item,compact=false,successLabel,children}:{
   return <>
     <button type="button" data-pick={item.kind} data-pop={pop&&active?true:undefined} onAnimationEnd={()=>setPop(false)} className={'pick-button'+(compact?' compact':'')+(item.kind==='host'?' host-follow-button':'')}
       disabled={loading||pending} aria-pressed={active} aria-busy={loading||pending}
-      aria-label={(members?.failed?'Retry loading picks for':verb)+' '+item.name}
-      title={members?.failed?'Retry loading your picks':verb+' '+item.name} onClick={()=>void toggle()}>
-      <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" fill={active?'currentColor':'none'} aria-hidden="true">
-        <path d={members?.failed?'M3 11a9 9 0 1 1 2 7M3 4v7h7':save?'M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z':'M12 21 3.6 12.4C-1.4 6.2 6.4-1 12 6 17.6-1 25.4 6.2 20.4 12.4Z'}/>
-      </svg>
+      aria-label={(members?.failed?'Retry loading picks for':save?'Save':item.kind==='host'?'Follow KJ':'Follow venue')+' '+item.name}
+      title={members?.failed?'Retry loading your picks':(active?(save?'Unsave':'Unfollow'):verb)+' '+item.name} onClick={()=>void toggle()}>
+      <PickIcon kind={item.kind} active={active} retry={members?.failed}/>
       {!compact && <span>{members?.failed?'Retry':verb}</span>}
     </button>
     {active && owner && children?.(enabled,()=>void toggle(true),pending)}
