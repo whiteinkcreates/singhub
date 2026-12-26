@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {test} from 'node:test';
 import ts from 'typescript';
 
-function module(path, require=name=>name.includes('eventOccurrence')?module('../src/lib/eventOccurrence.ts'):{getDistanceInMiles:()=>0}) {
+function module(path, require=name=>name==='@/lib/markets'?module('../src/lib/markets.ts'):name.includes('eventOccurrence')?module('../src/lib/eventOccurrence.ts'):{getDistanceInMiles:()=>0}) {
  const source=readFileSync(new URL(path,import.meta.url),'utf8');
  const exports={};
  vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require,URL,Date,Response});
