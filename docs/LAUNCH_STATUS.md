@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 25 national venue identity foundation
+
+The existing private source workbook now holds the initial permanent venue reference registry: 157 physical identities across 36 cities, including existing out-of-market inventory, with one duplicate legacy alias. Legacy keys and public schedules are unchanged; a nonphysical event producer remains outside the venue numbering scheme. Both sheets were read back and their labels matched. Registry validation and read-only next-ID planning are prepared on draft PR #664; no production routing, deployment or automated registry-write path is included. See [venue ID registry](venue-id-registry.md).
+
 ## December 21 Central Oregon holiday verification
 
 Scoped public Oregon allowlist update: JC's venue-branded Instagram flyer supplied by Corey confirms Dec 21 karaoke at 8 PM and explicit Dec 24/25 closures; karaoke is a dated announcement, host/end time unknown. Lorin Atzen directly confirmed Capitol Dec 22–23 by email; organizer calendar supplies 8 PM–midnight, end time not separately restated. Occasional Thursdays are not Christmas Eve confirmation. SCOUT evidence recorded; no private email or contact details published. Commonwealth remains unverified. Browser assertions updated for current venue/holiday inventory and new notices. Exact-head CI, merge and deployed phone/desktop checks remain separate gates.
