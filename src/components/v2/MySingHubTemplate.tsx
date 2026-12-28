@@ -1,6 +1,7 @@
 /* Literal port of authoritative Site v37. Preserve markup and CSS relationships. */
 "use client";
 import '@/components/night/shortcuts.css';
+import Link from "next/link";
 import {trackEvent} from "@/lib/analytics";
 import {GuestSongs} from '@/components/night/GuestSongs';
 import {SingList} from '@/components/night/SingList';
@@ -111,13 +112,13 @@ return <div data-scroll-page="account" className="v2-account" ref={root}>
     <p>Find a karaoke night, then sign in and tip a chair to keep it here.</p>
   </section>}
   <div className="night-links">
-    <a href="/discover#lineup">Find karaoke tonight ↗</a>
-    <a href="/singboard">Browse SingBOARD ↗</a>
+    <Link href="/discover#lineup">Find karaoke tonight ↗</Link>
+    <Link href="/singboard">Browse SingBOARD ↗</Link>
   </div>
   <MyOffers key={"offers:"+(state.user?.id||"signed-out")} userId={state.user?.id||null} venues={venues} />
 </div>
 <div className="account-view" id="favorites" hidden={view!=="Favorites"}>
-  <div className="night-links"><a href="/find-karaoke">Find venues ↗</a><a href="/hosts">Find KJs ↗</a></div>
+  <div className="night-links"><Link href="/find-karaoke">Find venues ↗</Link><Link href="/hosts">Find KJs ↗</Link></div>
   <DevicePicks ready={state.ready && Boolean(account)} accountId={state.user?.id} refresh={state.refresh}/>
   {(state.user || !device.length) && <div className="account-pair"><section className="panel" id="venues"><header className="panel-head"><div><h2>{"Saved Picks"}</h2><p>{"Your favorite venues, saved hotels and trip plans stay one tap away."}</p></div></header><div className="venue-list">{account?.venues.length||account?.hotels.length||account?.plans.length?<>{account.venues.map(venue=><div className="venue-row" key={venue.venue_slug}><div><strong>{venue.venue_name}</strong><span>{venue.neighborhood}</span></div><button onClick={()=>location.assign('/venues/'+venue.venue_slug)}>Open</button></div>)}{account.hotels.map(hotel=><div className="venue-row" key={hotel.hotel_slug}><div><strong>{hotel.hotel_name}</strong><span>Saved hotel</span></div><button onClick={()=>location.assign('/hotel/'+hotel.hotel_slug)}>Open</button></div>)}{account.plans.map(plan=><div className="venue-row" key={plan.hotel_slug+plan.venue_slug}><div><strong>{plan.venue_name}</strong><span>{plan.hotel_name+' trip plan'}</span></div><button onClick={()=>location.assign('/venues/'+plan.venue_slug)}>Open</button></div>)}</>:<div className="venue-row"><div><strong>No saved picks</strong><span>{state.error||(!state.user?'Save a venue from Discover. Sign in for your account picks.':'Tap Save on a venue to keep it here.')}</span></div></div>}</div></section><section className="panel" id="following"><header className="panel-head"><div><h2>Following</h2><p>Karaoke hosts and venues you follow.</p></div></header><div className="venue-list">{account?.follows.length?account.follows.map(item=><div className="venue-row" key={item.target_type+item.target_id}><div><strong>{item.target_name}</strong><span>{item.target_type==="host"?"Karaoke host":"Venue"}</span></div><button onClick={()=>location.assign((item.target_type==="host"?"/hosts/":"/venues/")+item.target_slug)}>Open</button></div>):<div className="venue-row"><div><strong>No follows yet</strong><span>{state.user?"Follow a KJ to keep their schedule handy.":"Follow a host from their profile."}</span></div></div>}</div></section></div>}
   <FollowedVenueUpdates userId={state.user?.id||null} />
