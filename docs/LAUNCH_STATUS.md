@@ -1,5 +1,13 @@
 # SingHUB launch status
 
+## December 28 profile and My SingHUB handoff (draft #664)
+
+Continue on revamp/2027-foundation. Preserve metro filters, venue IDs, intake and sign-in. The discussed Plans/Favorites/Songs/Backstage layout was absent at 03fdabc. Reuse SingList in Songs if that layout returns. GuestSongs and Recent Setlist are performance history. SingList holds songs to try and external performance bookmarks in separate browser storage per account/guest. No cloud sync, uploads, public singer sharing, profile claims or verified performance credit. Plan explicit transfer before adding account sync. Venue video support is deferred.
+
+Beyond the Mic sits below the schedule on individual host pages. Keep existing karaoke booking and claim actions. Only after host approval and editorial review, set optional host source fields beyond_the_mic_approved to yes and beyond_the_mic_json to an array like [{"role":"DJ","description":"Upcoming sets","action":"View dates","href":"https://example.org/shows"}]. Up to three public cards. Keep unapproved details out of the public source. Clear both fields on withdrawal. No source changes made. Verify source sync and approval before publishing any cards. Do not infer availability for hire from a role or a social link.
+
+Focused lint and profile-links tests passed locally. Full CI and mobile integration QA still required. Check reload, storage denial, guest/account switching, removal, existing schedule/gallery layout and a profile without cards.
+
 ## December 25 national venue identity foundation
 
 The existing private source workbook now holds the initial permanent venue reference registry: 157 physical identities across 36 cities, including existing out-of-market inventory, with one duplicate legacy alias. Legacy keys and public schedules are unchanged; a nonphysical event producer remains outside the venue numbering scheme. Both sheets were read back and their labels matched. Registry validation and read-only next-ID planning are prepared on draft PR #664; no production routing, deployment or automated registry-write path is included. See [venue ID registry](venue-id-registry.md).

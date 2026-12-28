@@ -1,3 +1,4 @@
+import { approvedWork } from "./profileLinks";
 import { cache } from "react";
 import fs from "node:fs";
 import { unstable_cache } from "next/cache";
@@ -458,6 +459,10 @@ function rowToHost(row: HostSourceRow): HostProfile {
     tiktokUrl: getCellAny(row, ["tiktok_url", "TikTok URL"]),
     websiteUrl: getCellAny(row, ["website_url", "Website URL"]),
     tipLink: getCellAny(row, ["tip_link", "Tip Link"]) || recoveredLinks?.tipLink,
+    beyondTheMic: approvedWork(
+      getCellAny(row, ["beyond_the_mic_approved"]),
+      getCellAny(row, ["beyond_the_mic_json"]),
+    ),
     bookingLink: getCellAny(row, ["booking_link", "Booking Link"]),
     signupLink: getCellAny(row, ["signup_link", "Signup Link"]) || recoveredLinks?.signupLink,
     bio: getCellAny(row, ["bio", "Bio"]),

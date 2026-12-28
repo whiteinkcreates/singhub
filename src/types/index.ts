@@ -153,6 +153,7 @@ export type HostProfile = {
   websiteUrl?: string;
   tipLink?: string;
   bookingLink?: string;
+  beyondTheMic?: import("@/lib/profileLinks").Spotlight[];
   signupLink?: string;
   bio?: string;
   vibeTags: string[];

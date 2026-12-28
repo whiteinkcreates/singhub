@@ -3,6 +3,7 @@
 "use client";
 import '@/components/night/shortcuts.css';
 import {GuestSongs} from '@/components/night/GuestSongs';
+import {SingList} from '@/components/night/SingList';
 import {EmailEntry} from '@/components/night/EmailEntry';
 import {usePicks} from '@/components/night/Picks';
 import {DevicePicks} from '@/components/night/DevicePicks';
@@ -61,10 +62,12 @@ return <div data-scroll-page="account" className="v2-account" ref={root}>
 <main data-page-surface="" className="surface">
 {state.ready&&<nav className="night-links" aria-label="My SingHUB shortcuts">
   <a href="/discover#lineup">Find karaoke tonight <span aria-hidden="true">↗</span></a>
+  <a href="#singlist">My SingLIST</a>
   {state.user?<a href="#recent">My setlist</a>:<a className="local-history" href="#guest-songs">My songs</a>}
   {device.length>0&&<a href="#device-picks">Device picks ({device.length})</a>}
 </nav>}
 {state.ready&&!state.user?<GuestSongs venues={venues}/>:null}
+{state.ready&&<SingList key={state.user?.id??"guest"} owner={state.user?.id}/> }
 <DevicePicks ready={state.ready && Boolean(account)} accountId={state.user?.id} refresh={state.refresh}/>
 <TourStopCollection venues={venues} refreshKey={account?.performanceCount||0} />
 <MyOffers key={"offers:"+(state.user?.id||"signed-out")} userId={state.user?.id||null} venues={venues} />
