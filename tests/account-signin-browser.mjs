@@ -21,17 +21,17 @@ try{
   await dialog.getByRole('heading',{name:'Sign in or join'}).waitFor();
   assert.equal(await dialog.locator('input').count(),1);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'account horizontal overflow at '+width);
-  const authLink=page.locator(width<=950?'nav[aria-label="Mobile navigation"] a[href="/account"]':'header[data-app-navigation] a[aria-label="Sign in to My SingHUB"]');
+  const authLink=page.locator(width<=950?'nav[aria-label="Mobile navigation"] > a[href="/account"]':'header[data-app-navigation] a[aria-label="Sign in to My SingHUB"]');
   assert.ok(await authLink.isVisible(),'signed-out nav at '+width);
   await page.screenshot({path:out+'/account-signed-out-'+width+'.png'});
   if(width<=950){
     const bar=page.locator('nav[aria-label="Mobile navigation"]');
     assert.equal(await bar.count(),1);
-    assert.deepEqual(await bar.locator(':scope > a > span, :scope > details > summary > span').allTextContents(),['Discover','SingBOARD','KJs','My SingHUB','More']);
+    assert.deepEqual(await bar.evaluate(node=>Array.from(node.querySelectorAll(':scope > a > span, :scope > details > summary > span'),span=>span.textContent)),['Discover','SingBOARD','KJs','My SingHUB','More']);
     assert.equal(await bar.locator('a[aria-current="page"]').innerText(),'My SingHUB');
-    await bar.locator(':scope > details > summary').click();
+    await bar.getByText('More',{exact:true}).click();
     await bar.getByText('Join SingHUB',{exact:true}).waitFor();
-    await bar.locator(':scope > details > summary').click();
+    await bar.getByText('More',{exact:true}).click();
   }
   const views=page.getByRole('navigation',{name:'My SingHUB sections'});
   for(const name of ['Favorites','Songs','Backstage','Plans']){
@@ -50,10 +50,10 @@ try{
   }
   await page.goBack();
   await page.locator('#backstage').waitFor();
-  await page.goto(base+'/account#singlist');
+  await page.goto(base+'/account?from=qa#singlist');
   await page.locator('#singlist').waitFor();
   if(width===390){
-    await page.getByLabel('Where did you sing?').selectOption({index:1});
+    await page.getByRole('combobox',{name:'Where did you sing?'}).selectOption({index:1});
     await page.getByRole('button',{name:'Log a performance'}).click();
     const song=page.getByRole('dialog',{name:'What did you sing?'});
     await song.getByLabel('Song title',{exact:true}).fill('Account test song');
