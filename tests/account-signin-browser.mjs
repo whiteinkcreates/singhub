@@ -21,6 +21,7 @@ try{
   await dialog.getByRole('heading',{name:'Sign in or join'}).waitFor();
   assert.equal(await dialog.locator('input').count(),1);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'account horizontal overflow at '+width);
+  assert.equal(await page.locator('.v2-account > .toast[role="status"][aria-live="polite"]').count(),1);
   const authLink=page.locator(width<=950?'nav[aria-label="Mobile navigation"] > a[href="/account"]':'header[data-app-navigation] a[aria-label="Sign in to My SingHUB"]');
   assert.ok(await authLink.isVisible(),'signed-out nav at '+width);
   await page.screenshot({path:out+'/account-signed-out-'+width+'.png'});
