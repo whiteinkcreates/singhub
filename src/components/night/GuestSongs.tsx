@@ -44,6 +44,7 @@ export function GuestSongs({venues}:{venues:VenueListing[]}){
       setSaved(song);
       const url=new URL(location.href);
       url.searchParams.delete('perform');
+      url.hash="guest-songs";
       history.replaceState(history.state,'',url);
     }
   }
@@ -55,7 +56,12 @@ export function GuestSongs({venues}:{venues:VenueListing[]}){
           <a className="icon-button" aria-label="Back to venue" href={'/venues/'+venue.slug}>×</a></header>
         {saved?<div className="panel account-service-form" role="status">
           <strong style={{overflowWrap:'anywhere'}}>{saved.title}</strong><p>{venue.venueName} · {saved.date}</p>
-          <a className="button primary" href="/account#guest-songs">See my songs</a>
+          <button type="button" className="button primary" onClick={()=>{
+            dialog.current?.close();
+            setVenue(undefined);
+            setSaved(undefined);
+            document.getElementById("guest-songs")?.scrollIntoView({block:"start"});
+          }}>See my songs</button>
           <a className="button" href={'/venues/'+venue.slug}>Back to venue</a>
         </div>:<form className="panel account-service-form" onSubmit={submit}>
           <strong>{venue.venueName}</strong>

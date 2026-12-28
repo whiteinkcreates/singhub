@@ -23,7 +23,7 @@
  .brand { width:112px; height:48px; }
  .primary { display:none; }
  .account { justify-self:end; }
- .mobile { position:fixed; bottom:0; left:0; right:0; z-index:60; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); padding:7px 4px max(7px,env(safe-area-inset-bottom)); border-top:1px solid #292f39; background:rgba(9,11,15,.97); backdrop-filter:blur(16px); color:#9ba5b3; font-family:"Barlow",sans-serif; }
+ .mobile { position:fixed; bottom:0; left:0; right:0; z-index:60; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:7px 4px max(7px,env(safe-area-inset-bottom)); border-top:1px solid #292f39; background:rgba(9,11,15,.97); backdrop-filter:blur(16px); color:#9ba5b3; font-family:"Barlow",sans-serif; }
  .mobile a { display:grid; justify-items:center; align-content:center; gap:4px; min-height:48px; font-size:10px; font-weight:700; white-space:nowrap; }
  .mobile i { display:block; width:1em; height:1em; overflow:hidden; line-height:1; font-size:22px; font-style:normal; }
  .mobile a[aria-current="page"] { color:#ff19a8; }
@@ -42,11 +42,11 @@
 }
 @media(max-width:390px) {
  .mobile { padding-left:1px; padding-right:1px; }
- .mobile a,.mobileMore summary { font-size:9px; }
+ .mobile > a,.mobileMore > summary { font-size:clamp(9px,2.75vw,10px); }
  .mobile i,.mobileMore summary i { font-size:20px; }
 }
 
-/* Return singers can find sign-in from any screen, including the six-slot mobile bar. */
+/* Return singers can find sign-in from any screen, including the five-slot mobile bar. */
 .account[aria-label="Sign in to My SingHUB"]{color:#a7eefe}
 .account[aria-label="Sign in to My SingHUB"] i{border-color:rgba(0,200,255,.65);color:#8be9ff}
 .mobile a[href="/account?signin=1"]{color:#93e8fb}
@@ -65,3 +65,11 @@
 .mobileMoreMenu .install { font-size:.84rem; }
 .install:hover { color:white; }
 @media(display-mode:standalone) { .install { display:none; } }
+
+.mobile > a { min-width:0; padding:0; }
+.mobile > a:focus-visible { outline:2px solid #78eaff; outline-offset:-2px; }
+.mobileMoreMenu .join summary,.moreMenu .join summary { display:flex; align-items:center; justify-content:space-between; min-height:44px; padding:10px; font-size:14px; cursor:pointer; color:#9defff; }
+.mobileMoreMenu .join a,.moreMenu .join a { padding-left:20px; justify-items:start; }
+.mobileMoreMenu a { justify-items:start; }
+.mobileMoreMenu .join summary::after { content:"+"; }
+.mobileMoreMenu .join[open] summary::after { content:"−"; }
