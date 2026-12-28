@@ -12,7 +12,7 @@ export const steveReview: HostProfile = {
   entityType: "individual",
   primaryAreas: ["Gaslamp Quarter", "San Diego"],
   vibeTags: [],
-  bio: "Steve Conwai is a San Diego artist and DJ who works five nights a week at Gaslamplighter. Ask him what he loves about the room and he’ll tell you about the sound system and the cocktails. He’s also been on the lineup for Real Friends at the club on Market Street.",
+  bio: "Steve Conwai is a San Diego artist and DJ, running the mic 5 nights a week at Gaslamplighter. Ask him what he loves about the room and he’ll tell you about the sound system and the cocktails. He’s also been on the lineup for Real Friends at the club on Market Street.",
   schedule: {Monday:[], Tuesday:[], Wednesday:[], Thursday:[], Friday:[], Saturday:[], Sunday:[]},
 };
 
