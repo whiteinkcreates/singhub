@@ -1,5 +1,21 @@
 # SingHUB launch status
 
+## December 28 Singer Tools interest (draft #664)
+
+The existing #premium anchor now leads to a collapsed preview. GA4 singer_tools_open fires on expansion only. Use Event count for opens and Total users for estimated distinct visitors. The account_state parameter distinguishes guest and member when configured as a GA4 event dimension. No signup, contact capture or named interest list. Production host filters remain in place. Local mock tests cover toggle state, blocked storage, preview exclusion and event parameters. Both isolated host loaders now load the real profile link parser. All 16 focused tests passed. Preview sign-in still needs a real return-path check. No auth settings changed.
+
+## December 28 profile and My SingHUB handoff (draft #664)
+
+Continue on revamp/2027-foundation. Preserve metro filters, venue IDs, intake and sign-in. The discussed Plans/Favorites/Songs/Backstage layout was absent at 03fdabc. Reuse SingList in Songs if that layout returns. GuestSongs and Recent Setlist are performance history. SingList holds songs to try and external performance bookmarks in separate browser storage per account/guest. No cloud sync, uploads, public singer sharing, profile claims or verified performance credit. Plan explicit transfer before adding account sync. Venue video support is deferred.
+
+Beyond the Mic sits below the schedule on individual host pages. Keep existing karaoke booking and claim actions. Only after host approval and editorial review, set optional host source fields beyond_the_mic_approved to yes and beyond_the_mic_json to an array like [{"role":"DJ","description":"Upcoming sets","action":"View dates","href":"https://example.org/shows"}]. Up to three public cards. Keep unapproved details out of the public source. Clear both fields on withdrawal. No source changes made. Verify source sync and approval before publishing any cards. Do not infer availability for hire from a role or a social link.
+
+Focused lint and profile-links tests passed locally. Full CI and mobile integration QA still required. Check reload, storage denial, guest/account switching, removal, existing schedule/gallery layout and a profile without cards.
+
+## December 25 national venue identity foundation
+
+The existing private source workbook now holds the initial permanent venue reference registry: 157 physical identities across 36 cities, including existing out-of-market inventory, with one duplicate legacy alias. Legacy keys and public schedules are unchanged; a nonphysical event producer remains outside the venue numbering scheme. Both sheets were read back and their labels matched. Registry validation and read-only next-ID planning are prepared on draft PR #664; no production routing, deployment or automated registry-write path is included. See [venue ID registry](venue-id-registry.md).
+
 ## December 21 Central Oregon holiday verification
 
 Scoped public Oregon allowlist update: JC's venue-branded Instagram flyer supplied by Corey confirms Dec 21 karaoke at 8 PM and explicit Dec 24/25 closures; karaoke is a dated announcement, host/end time unknown. Lorin Atzen directly confirmed Capitol Dec 22–23 by email; organizer calendar supplies 8 PM–midnight, end time not separately restated. Occasional Thursdays are not Christmas Eve confirmation. SCOUT evidence recorded; no private email or contact details published. Commonwealth remains unverified. Browser assertions updated for current venue/holiday inventory and new notices. Exact-head CI, merge and deployed phone/desktop checks remain separate gates.
@@ -351,3 +367,23 @@ Review branch only (`richs-phase-1-review`, draft PR #662). Owner supplied five 
 ## Rich’s Phase 1 launch preparation, December 25, 2026
 
 Corey approved moving from review to the permanent public profile. Added official weekly nightclub hours (https://richssandiego.com/info/), public contact number, owner-confirmed event hours/admission in the dated karaoke rows, and restored the established DJ Niko spotlight independently of date-specific assignments (December 9 recap and prior host confirmation). Actual karaoke start/end times and January host assignments remain unverified. The approved profile must also be persisted in the existing venue_enhancements record after production assets deploy; no automatic 90-day billing/activation change.
+
+## 2027 discovery and device picks | December 25, 2026
+
+Draft PR #664 only. The draft incorporates the Rich’s launch work from main at 922aec3. No production release, database migration, public listing change or outreach. The header uses a 512px proportional PNG export of the supplied canonical artwork. The v37 asset directory stays unchanged. San Diego discovery and the Central Oregon beta remain separate. New community leads go through the existing listing support queue with a required source. Review is required before publication.
+
+- Guests can bookmark a result and follow a live venue or host. My picks keeps them in this browser. Signed-in singers explicitly choose whether to add those picks to their account. Duplicate records preserve existing settings. A partial import keeps the device copy for retry.
+- Local evidence from the edited routes and their dependencies: 48 passing tests, TypeScript clean, lint with no errors. Chromium mobile checks covered area choice, city tip with intercepted submit, search, bookmarks, follows, reload, removal, sign-in handoff, install help and tour. Simulated member requests covered consent, partial failure, retry, preserving opt-ins, updating notifications and re-saving. No verification emails or live account writes.
+- Release checks still needed: physical phone installation and auth return, separately authorized live data verification, partner and hotel smoke tests, full site parity and owner review. Guest song history, new identity codes and feature artwork remain separate work. A preview is not production approval.
+
+## December 26, 2026 | Singer sign-in and favorites
+
+Draft #664 builds on the venue registry commit 1d2ebba. A blue heart saves venues and a pink heart follows KJs. Venue follows and update preferences stay independent. Singer navigation opens a single email form in place, with the same entry on My SingHUB. Account imports still require consent. Local checks passed for TypeScript, lint, 54 tests including six registry tests, and simulated email request UI. Real email delivery and phone authentication remain unverified. No production release.
+
+## December 26, 2026 | Guest performance log
+Draft only. Signed-out I just sang opens a local song log at a known venue. Device songs stay in this browser, separate from account imports and stars. TypeScript, lint and nine auth/registry tests passed. Isolated Chromium component checked save, reload, removal and sign-in focus. Full local Next dev run showed saved song after reload but had chunk/router errors. Recheck on preview and phone before release. No live account writes.
+
+## December 26, 2026 | Metro search and account shortcuts
+Draft #664. The directory, discovery and Karaoke+ share scoped city matching. San Diego and San Diego Metro include the existing region. City of San Diego narrows to city only. Keep source inventories separated by market before matching. Phoenix has six initial test cities only and remains staging. No new venue identifiers or publication changes.
+Preserve /san-diego-karaoke, /karaoke-tonight-san-diego, /karaoke-near-me and /oregon. Reserve /karaoke/az/phoenix internally. No new routes or sitemap entries. Before publication review verified inventory, distinct local content, canonical links and ongoing maintenance. Keep /account private from search.
+Local checks passed for lint, TypeScript, 13 focused tests and 390px Chromium directory filtering and guest account shortcuts with a device pick. Guest song flow also passed on clean rerun after the previous local dev errors. Local media incomplete. Signed-in phone review still needed.

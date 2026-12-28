@@ -1,5 +1,5 @@
+import {PickButton} from '@/components/night/Picks';
 import {PositionedImage} from '@/components/media/PositionedImage';
-/* eslint-disable @next/next/no-img-element */
 import type { VenueRowData,HotelRowData } from '@/lib/v2/presentation';
 function Tags({tags}:{tags:string[]}){return <div className="tags">{tags.map(tag=><span key={tag}>{tag}</span>)}</div>;}
 function CheckInPerk({item,tonightOnly=false}:{item:VenueRowData;tonightOnly?:boolean}){
@@ -20,14 +20,18 @@ export function DiscoveryRow({item,mode,karaokePlus,openEarly=false}:{item:Venue
 </a>
     {hasPhoto?<a className="feature-media" href={href} aria-label={'Open '+venue.venueName}><PositionedImage placement={venue.bannerImagePlacement} position={venue.bannerImagePosition} loading="lazy" src={item.photo} alt={item.photoAlt} /><span className="feature-status"><span className="tonight-copy">{item.tonight?'Tonight at '+item.tonightTime:item.tonightTime}</span><span className="week-copy">{item.rhythm}</span></span></a>:<div className="venue-status"><span className="time-label"><span className="tonight-copy">Tonight</span><span className="week-copy">This week</span></span><strong className="venue-time"><span className="tonight-copy">{item.tonightTime}</span><span className="week-copy">{item.rhythm}</span></strong></div>}
     <Trust item={item} />
+    <PickButton compact item={{kind:'save',id:venue.id,slug:venue.slug,name:venue.venueName,neighborhood:venue.neighborhood}}/>
   </article>;
 }
 export function DirectoryRow({item}:{item:VenueRowData}){
-  const {venue}=item;return <a className={'venue-card'+(item.photo?' has-full-profile':'')} href={'/venues/'+venue.slug} data-search={item.search}>
+  const {venue}=item;return <article className="directory-pick">
+    <a className={'venue-card'+(item.photo?' has-full-profile':'')} href={'/venues/'+venue.slug} data-search={item.search}>
     {item.photo?<div className="venue-preview"><PositionedImage placement={venue.bannerImagePlacement} position={venue.bannerImagePosition} src={item.photo} alt={item.photoAlt} /></div>:null}
     <div className="venue-info"><div className="title-line"><strong className="venue-name">{venue.venueName}</strong><span className="venue-kind">{item.kind}</span></div><p className="venue-place">{venue.neighborhood} · {venue.venueType==='private_room'?'Reservations':'Karaoke nights'}</p><CheckInPerk item={item} /><Tags tags={item.tags} /></div>
     <div className="venue-rhythm"><span className="rhythm-label">{venue.venueType==='private_room'?'Room type':'Karaoke rhythm'}</span><strong className="rhythm-value">{item.rhythm}</strong></div><Trust item={item} />
-  </a>;
+    </a>
+    <PickButton compact item={{kind:'save',id:venue.id,slug:venue.slug,name:venue.venueName,neighborhood:venue.neighborhood}}/>
+  </article>;
 }
 export function HotelVenueCard({item,hotelName,hotelSlug,onPlan,added=false}:{item:HotelRowData;hotelName:string;hotelSlug?:string;onPlan:()=>void;added?:boolean}){
   const walking=item.tier==='walkable';const minutes=Math.max(1,Math.round(item.distanceMiles*(walking?20:3)+(!walking?4:0)));

@@ -35,9 +35,9 @@ export function TipAChair({venueSlug}:{venueSlug:string}){
   }catch(error){setMessage(error instanceof Error?error.message:'Could not save your plan.');}
   finally{setSaving(false);}
  }
- return <section aria-label="Tip a Chair" className="tip-chair">
-  <div className="tip-chair-head"><div><span>UPCOMING KARAOKE</span><h3>Tip a Chair</h3></div><p>Thinking of going? Show some interest in this night.</p></div>
-  {!signedIn&&!loading?<a className="tip-chair-signin" href="/account?signin=1">Sign in to tip a chair</a>:null}
+ return <section aria-label="Tip a Chair" className="tip-chair" id="tip-a-chair">
+  <div className="tip-chair-head"><div><span>UPCOMING KARAOKE</span><h3>Tip a Chair</h3></div><p>Planning to go? Choose “I’m going” or “Maybe.”</p></div>
+  {!signedIn&&!loading?<a className="tip-chair-signin" href={'/account?signin=1&next='+encodeURIComponent('/venues/'+venueSlug+'#tip-a-chair')}>Sign in to tip a chair</a>:null}
   {loading?<p className="tip-chair-message" role="status">Loading upcoming nights…</p>:null}
   {signedIn&&!loading&&!nights.length?<p className="tip-chair-message">Upcoming karaoke dates are being confirmed.</p>:null}
   {signedIn&&nights.length>0?<div className="tip-chair-fields">

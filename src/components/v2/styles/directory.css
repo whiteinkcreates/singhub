@@ -1,6 +1,6 @@
 /* Original declarations and media queries are retained verbatim; selectors are scoped. */
 .v2-directory { min-height:100vh; line-height:normal; font-size:16px; isolation:isolate; }
-.v2-directory :where(*) { all:revert; box-sizing:border-box; }
+.v2-directory :where(*:not(.pick-button *)) { all:revert; box-sizing:border-box; }
 
     .v2-directory { color-scheme:dark; --bg:#050609; --shell:#090b0f; --surface:#101319; --surface-2:#171b22; --line:#292f39; --line-bright:#45505e; --text:#f7f8fb; --muted:#9ba5b3; --cyan:#00c8ff; --pink:#ff19a8; --sans:"Barlow",sans-serif; --display:"Barlow Condensed",sans-serif; }
     .v2-directory * { box-sizing:border-box; }
