@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {buildListingReviewEvidence as build} from "../src/lib/listingReviewEvidence.ts";
+const at="2026-12-24T18:00:00Z";
+const payload={listingEvidenceVersion:1,evidenceSource:"The KJ confirmed it in person on Dec 23.",listingEntityType:"host",sourceLink:"/hosts/example",notes:"The Wednesday schedule is incorrect."};
+test("requires evidence, not the listing URL",()=>{assert.equal(build({...payload,evidenceSource:""},true,at).ok,false);assert.equal(build({...payload,evidenceSource:undefined},true,at).ok,false);});
+test("preserves submitted notes and separates reported evidence from affected page",()=>{const result=build(payload,true,at);assert.equal(result.ok,true);assert.match(result.reviewNotes,/Wednesday schedule/);assert.match(result.reviewNotes,/The KJ confirmed it/);assert.match(result.reviewNotes,/unverified/);assert.match(result.reviewNotes,/host/);assert.match(result.reviewNotes,/2026-12-24/);assert.doesNotMatch(result.reviewNotes,/hosts\/example/);});
+test("accepts a firsthand statement for a venue claim",()=>assert.equal(build({...payload,listingEntityType:"venue",evidenceSource:"I manage the venue"},true,at).ok,true));
+test("keeps legacy and unrelated submission flows unchanged",()=>{assert.deepEqual(build({notes:"Old report"},true,at),{ok:true,reviewNotes:null});assert.deepEqual(build(payload,false,at),{ok:true,reviewNotes:null});});
+test("bounds source and final notes",()=>{assert.equal(build({...payload,evidenceSource:"x".repeat(351)},true,at).ok,false);assert.equal(build({...payload,notes:"x".repeat(2500)},true,at).ok,false);assert.equal(build({...payload,listingEntityType:"invalid"},true,at).ok,false);});

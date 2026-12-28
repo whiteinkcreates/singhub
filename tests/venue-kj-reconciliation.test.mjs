@@ -25,7 +25,12 @@ async function loadHosts({sheet=false, explicitRodney=false,rodneyName}={}) {
     if(rodneyName!==undefined)event.hostName=rodneyName;
   }
   const output={};
+  const profileLinks = {};
+  vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/profileLinks.ts','utf8'), {
+    compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}
+  }).outputText,{exports:profileLinks,URL});
   const imports={
+    './profileLinks':profileLinks,
     'node:fs':fs,'node:path':path,
     'react':{cache:fn=>fn}, // Identity tests do not simulate the React request dispatcher.
     'next/cache':{unstable_cache:fn=>fn}, // This isolated VM tests host identity, not Next.js caching.

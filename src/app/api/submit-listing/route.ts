@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { notifySingHubOperator } from "@/lib/operationalAlerts.server";
+import { buildListingReviewEvidence } from "@/lib/listingReviewEvidence";
 
 function cleanString(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
@@ -48,6 +49,22 @@ export async function POST(request: Request) {
   const isEventRequest=submissionType==="karaoke_event_inquiry";
   const isKjBookingOptin=submissionType==="kj_booking_optin";
   const isVenueGroupOptin=submissionType==="venue_group_optin";
+  const listingReview=isClaimRequest||(isSupportRequest&&cleanString(payload.supportCategory)==="listing");
+  // National area leads use the same private, source-backed review queue.
+  if(payload.areaTip!==undefined){
+    const tip=payload.areaTip as Record<string,unknown> | null;
+    const city=cleanString(tip?.city),state=cleanString(tip?.state).toUpperCase(),clue=cleanString(tip?.clue);
+    if(!isSupportRequest||!listingReview||payload.listingEvidenceVersion!==1||
+       city.length<2||city.length>90||!/^[A-Z]{2}$/.test(state)||clue.length<2||clue.length>250||
+       [city,city+', '+state,city+' '+state].some(value=>value.toLowerCase()===clue.toLowerCase())){
+      return NextResponse.json({error:"Give us a city, state code and one local spot, host, address or link."},{status:400});
+    }
+    payload={...payload,venueName:"Community area tip",neighborhood:city+", "+state,
+      notes:["Community area tip",city+", "+state,"Local lead: "+clue].join("\n")};
+  }
+  const evidence=buildListingReviewEvidence(payload,listingReview,new Date().toISOString());
+  if(!evidence.ok)return NextResponse.json({error:evidence.error},{status:400});
+  if(evidence.reviewNotes!==null)payload={...payload,notes:evidence.reviewNotes};
   if(isSupportRequest||isClaimRequest||isPartnerInquiry){
     const email=cleanString(payload.submitterContact);
     const notes=cleanString(payload.notes);

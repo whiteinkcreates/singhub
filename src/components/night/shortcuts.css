@@ -1,0 +1,15 @@
+.v2-account .night-links {
+  display:flex; flex-wrap:wrap; gap:10px; margin:0 auto 18px; max-width:1100px;
+}
+.v2-account .night-links a {
+  display:flex; align-items:center; justify-content:center; gap:10px; flex:1 0 auto;
+  min-height:48px; padding:10px 16px; border-radius:18px; color:#fff;
+  background:linear-gradient(165deg,#384358,#202737);
+  border:1px solid #526079; box-shadow:inset 0 1px #ffffff20,0 5px 12px #07081630;
+  font-size:15px; font-weight:700; text-decoration:none;
+}
+.v2-account .night-links a:first-child {color:#a5edff}
+.v2-account .night-links a:focus-visible {outline:3px solid #ff84c6;outline-offset:3px}
+.v2-account .night-links a:active {border-color:#ff75c0;box-shadow:0 0 12px #ff409344}
+.v2-account .surface:not(:has(#guest-songs)) .local-history {display:none}
+.v2-account :is(#recent,#guest-songs,#device-picks) {scroll-margin-top:100px}
