@@ -81,10 +81,10 @@ export function SingList({ owner }: { owner?: string }) {
     </div>
     {clips && <p>Save a link from Instagram, YouTube or TikTok. No video is uploaded. The original must stay available.</p>}
     <form key={String(clips)} onSubmit={save}>
-      <label>{clips ? "Performance title" : "Song title"}<input required name="title" maxLength={100}/></label>
+      <label>{clips ? "Performance title" : "Song to try"}<input required name="title" maxLength={100}/></label>
       {clips ? <label>Video link<input required type="url" name="link" maxLength={2048} placeholder="https://…"/></label>
-        : <label>Artist (optional)<input name="artist" maxLength={80}/></label>}
-      <button type="submit" disabled={!ready}>{clips ? "Save link" : "Save song"}</button>
+        : <label>Original artist (optional)<input name="artist" maxLength={80}/></label>}
+      <button type="submit" disabled={!ready}>{clips ? "Save link" : "Add to SingLIST"}</button>
     </form>
     <p role="status">{message}</p>
     {visible.length > 0 && <ul>{visible.map(row =>
