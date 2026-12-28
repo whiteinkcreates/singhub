@@ -269,3 +269,15 @@
 .v2-account .my-offers-empty,.v2-account .my-offers-note{margin:0;padding:0 20px 20px;color:#c5d8e5;font-size:.83rem;line-height:1.5}
 .v2-account .my-offers-note{font-size:.75rem;color:#a9bdca}
 @media(max-width:640px){.v2-account .my-offers-list{padding-inline:14px}.v2-account .my-offers-row{align-items:flex-start}.v2-account .my-offers-open{width:100%}.v2-account .my-offers-empty,.v2-account .my-offers-note{padding-inline:14px}}
+
+.v2-account .singer-tools-preview { margin-top:18px; scroll-margin-top:140px; }
+.v2-account .singer-tools-preview h2 { margin:0; }
+.v2-account .singer-tools-toggle {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  width:100%; min-height:52px; padding:14px 18px; border:0; cursor:pointer;
+  text-align:left; font:700 1rem/1.4 var(--body, sans-serif); color:#fff;
+  background:linear-gradient(110deg,#27384e,#202633);
+}
+.v2-account .singer-tools-toggle span:last-child { font-size:1.4rem; color:#80edff; }
+.v2-account .singer-tools-toggle:hover { background:#30415a; }
+.v2-account .singer-tools-toggle:focus-visible { outline:3px solid #80edff; outline-offset:-4px; }

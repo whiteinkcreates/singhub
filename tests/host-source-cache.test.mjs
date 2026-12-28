@@ -10,7 +10,12 @@ function loader({rotationPolicy,mediaPolicy,guidelines,bryonSignup,bryonTip}={})
  const exports={},env={};let calls=0,fail=false,book='canonical';const cache=new Map();const keys=[];
  const rows=parseTsv(fs.readFileSync('public/data/kj_profiles.tsv','utf8'));
  const live=rows.map(row=>({...row,bio:row.slug==='dj-loy'?'New approved live profile':row.bio,rotation_policy:rotationPolicy,singer_guidelines:guidelines,...(row.host_id==='bryon-bea'?{signup_link:bryonSignup===undefined?row.signup_link:bryonSignup,tip_link:bryonTip===undefined?row.tip_link:bryonTip}:{})}));
- const imports={
+ const profileLinks = {};
+  vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/profileLinks.ts','utf8'), {
+    compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}
+  }).outputText,{exports:profileLinks,URL});
+  const imports={
+    './profileLinks':profileLinks,
  'node:fs':fs,'node:path':path,
     'react':{cache:fn=>fn}, // Identity tests do not simulate the React request dispatcher.
  'next/cache':{unstable_cache:(fn,parts,options)=>{assert.equal(options.revalidate,parts[0]==='singhub-host-sheet-rows-v3'?3600:300);return async(...args)=>{const key=JSON.stringify([parts,args]);keys.push(key);if(cache.has(key))return cache.get(key);const value=await fn(...args);cache.set(key,value);return value;};}},

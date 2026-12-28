@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 28 Singer Tools interest (draft #664)
+
+The existing #premium anchor now leads to a collapsed preview. GA4 singer_tools_open fires on expansion only. Use Event count for opens and Total users for estimated distinct visitors. The account_state parameter distinguishes guest and member when configured as a GA4 event dimension. No signup, contact capture or named interest list. Production host filters remain in place. Local mock tests cover toggle state, blocked storage, preview exclusion and event parameters. Both isolated host loaders now load the real profile link parser. All 16 focused tests passed. Preview sign-in still needs a real return-path check. No auth settings changed.
+
 ## December 28 profile and My SingHUB handoff (draft #664)
 
 Continue on revamp/2027-foundation. Preserve metro filters, venue IDs, intake and sign-in. The discussed Plans/Favorites/Songs/Backstage layout was absent at 03fdabc. Reuse SingList in Songs if that layout returns. GuestSongs and Recent Setlist are performance history. SingList holds songs to try and external performance bookmarks in separate browser storage per account/guest. No cloud sync, uploads, public singer sharing, profile claims or verified performance credit. Plan explicit transfer before adding account sync. Venue video support is deferred.
