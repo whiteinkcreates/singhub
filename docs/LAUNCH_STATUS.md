@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 28 Steve mobile profile polish (proposed)
+
+Keep the existing direct-only /hosts/steve-conwai link and shared KJ profile. Artist profiles without approved hero imagery now use a compact editorial header instead of the default booth image and empty schedule gap, omit a missing-photo initials placeholder, show the complete introductory sentence and prioritize Beyond the Mic tracks above venue information. Approved portrait/hero assets and other host templates remain unchanged. No directory, schedule, booking or database changes. Exact-head build, mobile/desktop review and release-controller verification pending.
+
 ## December 28 Steve Conwai profile review
 
 Use /hosts/steve-conwai, the shared host template and Beyond the Mic. Direct link only until approval. No sitemap entry or active directory record for the review. Source is the artist's voice note, Gaslamplighter's existing venue hours, the Real Friends lineup and Apple Music 1689509073. No individual schedule assigned. After approval add a single active canonical KJ record under this same slug with confirmed shifts and approved media. The existing host route prefers that record and retains the original music section. Retire the temporary review fallback on activation or withdrawal. No artist directory.

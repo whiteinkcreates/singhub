@@ -63,3 +63,29 @@
 .host-member-pronouns{font-size:15px;color:#cfdde7;letter-spacing:.04em;margin-top:5px!important}
 .host-gallery-figure{margin:0;min-width:0}
 .host-gallery-figure figcaption{font-size:14px;color:#dce4ec;line-height:1.4;padding:9px 4px}
+
+/* Artist profiles without approved cover art use a deliberately compact, type-led identity. */
+.host-system--compact-artist .host-profile-hero--compact-artist{min-height:0;overflow:hidden;background:linear-gradient(120deg,#172437 0%,#1b2037 55%,#32243c 100%);border-bottom:2px solid var(--host-pink)}
+.host-profile-hero--compact-artist::before{content:"";position:absolute;right:-4%;top:-36%;width:clamp(230px,40vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d58ac0 0 2%,#283347 2.5% 17%,transparent 17.5%),repeating-radial-gradient(circle,#101923 0 3px,#354355 4px 5px);opacity:.34;z-index:-1;pointer-events:none}
+.host-system--compact-artist .host-profile-hero--compact-artist .host-identity{padding:76px 3.4% 32px;max-width:780px;position:relative}
+.host-system--compact-artist .host-profile-hero--compact-artist .host-status:empty,.host-system--compact-artist .host-vibes:empty{display:none}
+.host-profile-hero--compact-artist .host-eyebrow{margin-bottom:8px;color:#8deaff;letter-spacing:.12em;font-size:15px}
+.host-system--compact-artist .host-profile-hero--compact-artist .host-name-row h1{font-size:clamp(44px,7.5vw,84px);max-width:100%;letter-spacing:-.025em;line-height:1.03;overflow-wrap:anywhere}
+.host-system--compact-artist .host-profile-hero--compact-artist .host-location{font-size:18px;color:#d1dbe9}
+.host-system--compact-artist .host-profile-hero--compact-artist .host-tagline{display:block;-webkit-line-clamp:unset;overflow:visible;font:500 19px/1.45 Barlow,sans-serif;max-width:35em;color:#e2e8f0;margin-top:14px!important}
+.host-system--compact-artist .host-profile-body{max-width:1250px}
+.host-system--compact-artist .host-profile-body h2{font-size:clamp(30px,4vw,44px)}
+.host-system--compact-artist #beyond-heading{font-size:clamp(30px,4vw,44px)}
+.host-system--compact-artist section[aria-labelledby="beyond-heading"]{margin-top:0}
+.host-system--compact-artist .host-bio{line-height:1.5}
+.host-system--compact-artist .host-next-night{position:relative;inset:auto;margin:0 3.4% 24px;max-width:calc(100% - 6.8%)}
+@media(max-width:600px){
+ .host-system--compact-artist .host-profile-hero--compact-artist .host-identity{padding:60px 18px 25px;max-width:100%}
+ .host-system--compact-artist .host-profile-hero--compact-artist .host-name-row{gap:10px}
+ .host-system--compact-artist .host-profile-hero--compact-artist .host-name-row h1{font-size:clamp(40px,12vw,56px)}
+ .host-system--compact-artist .host-profile-hero--compact-artist .host-location{font-size:16px;margin-top:10px!important}
+ .host-system--compact-artist .host-profile-hero--compact-artist .host-tagline{font-size:16px;line-height:1.45;margin-top:10px!important}
+ .host-system--compact-artist .host-profile-body{padding:22px 16px 30px;gap:22px}
+ .host-system--compact-artist .host-next-night{margin:0 18px 18px;max-width:calc(100% - 36px)}
+ .host-system--compact-artist section[aria-labelledby="beyond-heading"] .host-button{width:100%;text-align:center}
+}
