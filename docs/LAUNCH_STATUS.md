@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 28 Steve Conwai profile review
+
+Use /hosts/steve-conwai, the shared host template and Beyond the Mic. Direct link only until approval. No sitemap entry or active directory record for the review. Source is the artist's voice note, Gaslamplighter's existing venue hours, the Real Friends lineup and Apple Music 1689509073. No individual schedule assigned. After approval add a single active canonical KJ record under this same slug with confirmed shifts and approved media. The existing host route prefers that record and retains the original music section. Retire the temporary review fallback on activation or withdrawal. No artist directory.
+
 ## December 28 navigation and account reconciliation
 
 Production 6c052c7 included SingLIST and the tracked Singer Tools disclosure but still used six destinations and one account stack. This follow-up removes the duplicate account chrome and restores the shared five-item bar. My SingHUB always opens the account, including for guests. The header keeps sign-in. Plans, Favorites, Songs and Backstage preserve section fragments, device lists and performance entry. Check the mobile and desktop account workflow before release. No authentication or storage policy changes.
