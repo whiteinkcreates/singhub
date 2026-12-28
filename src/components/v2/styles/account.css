@@ -305,3 +305,7 @@ body .v2-account .surface[data-page-surface] { scroll-margin-top:var(--main-head
 .v2-account .song-venue select { display:block; margin-top:8px; width:100%; min-height:46px; padding:8px; background:#0d1625; color:white; border-radius:10px; border:1px solid #788ba1; font-size:16px; }
 .v2-account .account-views a:focus-visible,.v2-account .song-venue :focus-visible { outline:2px solid #81eaff; outline-offset:-2px; }
 @media(max-width:950px){body .v2-account[data-scroll-page]{--main-header-height:62px}}
+
+/* Automatic award dialogs must remain visible even outside Backstage. */
+.v2-account .account-awards[data-active=false] > .achievement-history { display:none; }
+.v2-account .account-awards #achievements { scroll-margin-top:calc(var(--main-header-height) + 70px); }

@@ -52,6 +52,15 @@ try{
   await page.locator('#backstage').waitFor();
   await page.goto(base+'/account#singlist');
   await page.locator('#singlist').waitFor();
+  if(width===390){
+    await page.getByLabel('Where did you sing?').selectOption({index:1});
+    await page.getByRole('button',{name:'Log a performance'}).click();
+    const song=page.getByRole('dialog',{name:'What did you sing?'});
+    await song.getByLabel('Song title',{exact:true}).fill('Account test song');
+    await song.getByRole('button',{name:'Save on this device'}).click();
+    await page.getByRole('button',{name:'See my songs'}).click();
+    await page.locator('#guest-songs').getByText('Account test song').waitFor();
+  }
   await page.goto(base+'/account');
   await dialog.getByRole('heading',{name:'Sign in or join'}).waitFor();
   assert.ok(await dialog.getByRole('textbox',{name:'Email address'}).isVisible());
