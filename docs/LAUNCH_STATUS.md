@@ -1,8 +1,8 @@
 # SingHUB launch status
 
-## December 28 Steve Conwai artist review
+## December 28 Steve Conwai profile review
 
-Standalone public link at /artists/steve-conwai with noindex and no directory or sitemap entry. Source is the artist's voice note, the existing Gaslamplighter venue schedule, Apple Music artist 1689509073 and the Real Friends September 13 lineup. No individual dates assigned, photo or booking claim. Use the live link for artist feedback. No host or venue records changed.
+Use /hosts/steve-conwai, the shared host template and Beyond the Mic. Direct link only until approval. No sitemap entry or active directory record for the review. Source is the artist's voice note, Gaslamplighter's existing venue hours, the Real Friends lineup and Apple Music 1689509073. No individual schedule assigned. After approval add a single active canonical KJ record under this same slug with confirmed shifts and approved media. The existing host route prefers that record and retains the original music section. Retire the temporary review fallback on activation or withdrawal. No artist directory.
 
 ## December 28 navigation and account reconciliation
 
