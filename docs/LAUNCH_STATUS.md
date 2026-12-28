@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 28 navigation and account reconciliation
+
+Production 6c052c7 included SingLIST and the tracked Singer Tools disclosure but still used six destinations and one account stack. This follow-up removes the duplicate account chrome and restores the shared five-item bar. My SingHUB always opens the account, including for guests. The header keeps sign-in. Plans, Favorites, Songs and Backstage preserve section fragments, device lists and performance entry. Check the mobile and desktop account workflow before release. No authentication or storage policy changes.
+
 ## December 28 Singer Tools interest (draft #664)
 
 The existing #premium anchor now leads to a collapsed preview. GA4 singer_tools_open fires on expansion only. Use Event count for opens and Total users for estimated distinct visitors. The account_state parameter distinguishes guest and member when configured as a GA4 event dimension. No signup, contact capture or named interest list. Production host filters remain in place. Local mock tests cover toggle state, blocked storage, preview exclusion and event parameters. Both isolated host loaders now load the real profile link parser. All 16 focused tests passed. Preview sign-in still needs a real return-path check. No auth settings changed.
