@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 28 Steve Conwai artist review
+
+Standalone public link at /artists/steve-conwai with noindex and no directory or sitemap entry. Source is the artist's voice note, the existing Gaslamplighter venue schedule, Apple Music artist 1689509073 and the Real Friends September 13 lineup. No individual dates assigned, photo or booking claim. Use the live link for artist feedback. No host or venue records changed.
+
 ## December 28 navigation and account reconciliation
 
 Production 6c052c7 included SingLIST and the tracked Singer Tools disclosure but still used six destinations and one account stack. This follow-up removes the duplicate account chrome and restores the shared five-item bar. My SingHUB always opens the account, including for guests. The header keeps sign-in. Plans, Favorites, Songs and Backstage preserve section fragments, device lists and performance entry. Check the mobile and desktop account workflow before release. No authentication or storage policy changes.
