@@ -93,6 +93,7 @@ test("public venue reads never archive SingBOARD flyers as a side effect", () =>
   assert.doesNotMatch(venuePage,/getActiveSingBoardFlyers\(\)/);
 });
 
+
 test("uploaded artwork renders as a flyer and links from the venue calendar", () => {
  const board=readFileSync(new URL("../src/components/singboard/LivingSingBoard.tsx",import.meta.url),"utf8");
  const venue=readFileSync(new URL("../src/components/v2/EditorialVenueTemplate.tsx",import.meta.url),"utf8");
@@ -108,4 +109,12 @@ test("uploaded artwork renders as a flyer and links from the venue calendar", ()
  assert.ok(thumbs.includes('object-contain'));
  assert.ok(thumbs.includes('"/events/"+encodeURIComponent(post.id)'));
  assert.ok(event.includes('event.imageUrl&&<img'));
+});
+
+test("SingBOARD preserves the featured-event fallback and text-only note styling", () => {
+ const board=readFileSync(new URL("../src/components/singboard/LivingSingBoard.tsx",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../src/components/singboard/living-board.css",import.meta.url),"utf8");
+ assert.ok(board.includes('filtered.find(post=>/monthly mic #001/i.test(post.title))||'));
+ assert.ok(board.includes('const notes=rest.filter(post=>!post.imageUrl)'));
+ assert.ok(css.includes('.sb-poster__media:not(.sb-poster__media--note)'));
 });

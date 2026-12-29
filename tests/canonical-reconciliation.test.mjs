@@ -50,8 +50,10 @@ test('newer 710 verification survives canonical reconciliation and stale Winston
 });
 test('Ramona and Valley Center are included in the San Diego County public market',()=>{
   const exports={};
+  const markets={};
+  vm.runInNewContext(ts.transpileModule(readFileSync('src/lib/markets.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:markets});
   const source=readFileSync('src/lib/sanDiegoMarket.ts','utf8');
-  vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports,require:()=>({isPublicVenue:()=>true})});
+  vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports,require:name=>name==='./markets'?markets:({isPublicVenue:()=>true})});
   for(const city of ['Ramona','Valley Center','Fallbrook','La Mesa']) assert.equal(exports.isSanDiegoRegionVenue({city}),true);
   assert.equal(exports.isSanDiegoRegionVenue({city:'Boston'}),false);
   // All public venues tagged to a local market must survive the app's geographic filter.

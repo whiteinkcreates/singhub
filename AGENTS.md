@@ -35,6 +35,8 @@ Keep these states distinct:
 - ready to publish
 - public/canonical
 
+Before approving a new physical venue, follow `docs/venue-id-registry.md`: look up the existing identity, allocate the next permanent state/city/venue reference only if new, and preserve all legacy keys and metro definitions. Do not allocate numbers to raw SCOUT leads or publish the private registry.
+
 ## SCOUT
 
 SCOUT is the karaoke intelligence and expansion engine.

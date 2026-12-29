@@ -1,3 +1,4 @@
+import {marketSearch} from '@/lib/markets';
 import { eventRunsOnNight, effectiveEventForNight, getEventOverride, getVenueNightCancellation, scheduleQualification } from "@/lib/eventOccurrence";
 import type { VenueListing,KaraokeEventListing } from '@/types';
 import type { VenueEnhancement } from '@/lib/venueEnhancements';
@@ -65,12 +66,12 @@ export function makeVenueRow(venue:VenueListing,events:KaraokeEventListing[],wee
   const everydayTags=venue.vibeTags.filter(tag=>!/^live karaoke$|^public karaoke$|^karaoke bar$|^karaoke venue$/i.test(tag.trim())&&!/^live[- ]?band/i.test(tag)&&!/(monday|tuesday|wednesday|thursday|friday|saturday|sunday) karaoke/i.test(tag)&&tag.toLowerCase()!==venue.neighborhood.toLowerCase());
   const tags=[nightCount===7?'Seven nights':nightCount?nights:'',...qualifications,liveBandDays.length?'Live band '+liveBandDays.join(' / '):'',...everydayTags,usable(venue.agePolicy)].filter(Boolean);
   const liveBandTonight=liveBandEvents.some(event=>today.includes(event));
-  const tonightTags=[nightCount===7?'Seven nights':nightCount?nights:'',liveBandTonight?'Live band tonight':'',...everydayTags,usable(venue.agePolicy)].filter(Boolean).slice(0,4);
+  const tonightTags=[...new Set([nightCount===7?'Seven nights':nightCount?nights:'',liveBandTonight?'Live band tonight':'',...everydayTags,usable(venue.agePolicy)].filter(Boolean))].slice(0,4);
   const photo=venue.bannerImageUrl || enhancement?.heroImageUrl;
   const checkInPerkTonight=Boolean(venue.checkInPerk && (!venue.checkInPerk.days?.length || venue.checkInPerk.days.some(day=>day.toLowerCase()===weekday.toLowerCase())));
   const liveBand=liveBandEvents[0];
   const search=[venue.venueName,venue.neighborhood,venue.city,venue.description,kind,...tags,photo?'photos':'',venue.venueType==='private_room'?'private rooms':'public stage',...events.map(event=>event.hostName||''),liveBand?'live band':'',venue.checkInPerk?'check-in perk '+venue.checkInPerk.title:''].join(' ').toLowerCase().replaceAll('lgbtq+','lgbtq');
-  return {venue,events,tonight:today[0],nightCount,kind,rhythm,tags:tags.slice(0,4),tonightTags,liveBandTonight,photo,photoAlt:enhancement?.heroImageAlt||venue.bannerImageAlt||venue.venueName,
+  return {venue,events,tonight:today[0],nightCount,kind,rhythm,tags:[...new Set(tags)].slice(0,4),tonightTags,liveBandTonight,photo,photoAlt:enhancement?.heroImageAlt||venue.bannerImageAlt||venue.venueName,
     trust:verified?'✓ Verified karaoke':venue.listingStatus==='claimed'?'Updated listing':'Schedule awaiting verification',
     verification:date?(verified?'Verified ':'Updated ')+new Date(date.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}):'Verification date pending',
     verificationDate:date,
@@ -81,7 +82,8 @@ export function makeVenueRow(venue:VenueListing,events:KaraokeEventListing[],wee
 }
 export function filterRows(rows:VenueRowData[],query:string,filter:string,mode:'tonight'|'week'|'directory',position?:{latitude:number;longitude:number}|null,startFilter:KaraokeStartFilter='any'){
   const term=query.trim().toLowerCase();const f=filter.toLowerCase();
-  let visible=rows.filter(row=>row.search.includes(term));
+  const matches=marketSearch('san-diego',term);
+  let visible=rows.filter(row=>matches(row.venue.city,row.search));
   if(mode==='tonight')visible=visible.filter(row=>row.tonight||row.venue.venueType==='private_room');
   if(mode==='week')visible=visible.filter(row=>row.events.length||row.venue.venueType==='private_room');
   if(startFilter!=='any')visible=visible.filter(row=>(mode==='tonight'?row.tonight?[row.tonight]:[]:row.events).some(event=>matchesKaraokeStart(event.startTime,startFilter)));

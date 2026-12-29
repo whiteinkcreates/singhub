@@ -128,7 +128,7 @@ test("external redirect destinations fall back to the singer account", async () 
 });
 
 test("only actual email send failures trigger client email failure alerts", () => {
-  const source = readFileSync("src/components/v2/AccountServiceDialog.tsx", "utf8");
+  const source = readFileSync("src/components/night/EmailEntry.tsx", "utf8");
   assert.match(source, /failed.status!==429&&failed.code!=='over_email_send_rate_limit'/);
   assert.equal((source.match(/code:'email_send_failed'/g) || []).length, 1);
   assert.match(source, /Too many sign-in emails requested/);

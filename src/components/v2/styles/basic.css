@@ -1,6 +1,6 @@
 /* Original declarations and media queries are retained verbatim; selectors are scoped. */
 .v2-basic { min-height:100vh; line-height:normal; font-size:16px; isolation:isolate; }
-.v2-basic :where(*) { all:revert; box-sizing:border-box; }
+.v2-basic :where(*:not(.venue-quick-actions,.venue-quick-actions *,.tip-chair,.tip-chair *)) { all:revert; box-sizing:border-box; }
 
     .v2-basic {
       color-scheme: dark;

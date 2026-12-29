@@ -33,6 +33,11 @@ export function ClaimListingForm({ venues, selectedVenueSlug }: ClaimListingForm
     const contactName = value(data, "name");
     const role = value(data, "role");
     const changes = value(data, "changes");
+    const evidenceSource = value(data, "evidence-source");
+    if (evidenceSource.length < 3 || evidenceSource.length > 350) {
+      setErrorMessage("Tell us how you know this information (for example, a venue manager told you, a flyer, or a link).");
+      return;
+    }
     if (!venueName || !email || (intent === "claim" && (!contactName || !role)) || (intent === "correction" && !changes)) {
       setErrorMessage(intent === "claim"
         ? "Please include the venue, your name, role and email."
@@ -48,6 +53,9 @@ export function ClaimListingForm({ venues, selectedVenueSlug }: ClaimListingForm
       submitterName: contactName,
       submitterContact: email,
       sourceLink: selectedSlug ? `/venues/${selectedSlug}` : "/claim-listing",
+      listingEvidenceVersion: 1,
+      evidenceSource,
+      listingEntityType: "venue",
       companyWebsite: value(data, "company-website"),
       notes: [
         intent === "claim" ? "Request to establish venue authority" : "Public venue listing correction",
@@ -130,8 +138,13 @@ export function ClaimListingForm({ venues, selectedVenueSlug }: ClaimListingForm
           </label>
         )}
         <label className="block md:col-span-2">
+          <span className="text-sm font-semibold text-slate-200">How do you know? <span className="text-cyan-300">*</span></span>
+          <input name="evidence-source" className={fieldStyle} required minLength={3} maxLength={350} placeholder="I manage this venue, the KJ told me, a flyer, or a link..." />
+          <span className="mt-1 block text-xs text-slate-400">A direct conversation, firsthand observation or public link is fine. Include when you learned it if you can. No private documents or passwords.</span>
+        </label>
+        <label className="block md:col-span-2">
           <span className="text-sm font-semibold text-slate-200">{intent === "claim" ? "Anything to update or add? (optional)" : "What needs to change?"}</span>
-          <textarea name="changes" rows={4} required={intent === "correction"} className={fieldStyle}
+          <textarea name="changes" rows={4} maxLength={1000} required={intent === "correction"} className={fieldStyle}
             placeholder={intent === "claim" ? "Photos, KJs, more events, or anything else you'd like us to know." : "Tell us the current and correct details, with a source if possible."} />
         </label>
       </div>

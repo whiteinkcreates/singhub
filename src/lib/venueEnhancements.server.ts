@@ -13,6 +13,8 @@ type EnhancementRow = {
 
 export async function getPersistedVenueEnhancement(slug: string) {
   const fallback = getVenueProfileData(slug);
+  // Branch-only partner review: use the staged Rich’s profile, never shared production data.
+  if (slug === "richs-san-diego" && process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "richs-phase-1-review") return fallback;
 
   try {
     const supabase = createAdminClient();
