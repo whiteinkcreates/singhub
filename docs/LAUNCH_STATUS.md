@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 29 founding venue onboarding reconciliation
+
+Verified six persisted enabled Enhanced records and confirmed Partner badges in Supabase; newly enabled The Regal and confirmed Full Circle and Junkyard without changing billing. The Regal's official site provided hours, phone, specials and NYE information; Jan 1 karaoke listing conflicts with a canonical cancellation and requires owner confirmation. The six official website/Instagram fields and Regal phone were reconciled in Venues_Canonical, with manual canonical sync run #446 dispatched; production URL verification is separate. Junkyard's owner-supplied DSC04204.jpg is converted to WebP, metadata stripped, and staged at `/images/venues/junkyard/owners-best-of-north-county-2026.webp`; do not claim photo live until the public URL and gallery read-back are verified. No unrelated profile, schedule or code changes.
+
 ## December 28 animated founding record (draft #663)
 
 Reworked the existing founding venue recognition page with a vinyl platter: exact canonical center artwork and six transparency-checked sourced marks, real neighborhoods, profile links, rotation with an upright venue at each stop, accessible stationary roster and pause/reduced-motion support. Name/location slugs match canonical data. No schedule, membership, partner tier or billing changes. Logo variant/permission review, exact-head checks and release approval pending.
