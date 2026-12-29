@@ -58,7 +58,12 @@ useEffect(()=>{
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(()=>{
       const target = location.hash.slice(1);
-      if (!target || new URLSearchParams(location.search).has("authError")) return;
+      const params = new URLSearchParams(location.search);
+      if (state.ready && !state.user && ["signin","signup","authError","next","save","followHost"].some(key=>params.has(key))) {
+        document.getElementById("account-signin")?.scrollIntoView({block:"start"});
+        return;
+      }
+      if (!target) return;
       const panel = document.getElementById(target);
       if (panel?.getClientRects().length) panel.scrollIntoView({block:"start"});
       else document.getElementById(next.toLowerCase())?.scrollIntoView({block:"start"});
@@ -68,7 +73,7 @@ useEffect(()=>{
   window.addEventListener("hashchange",syncView);
   window.addEventListener("popstate",syncView);
   return ()=>{ cancelAnimationFrame(frame); window.removeEventListener("hashchange",syncView); window.removeEventListener("popstate",syncView); };
-},[state.ready]);
+},[state.ready,state.user]);
 const [signoutBusy,setSignoutBusy]=useState(false);
 const [exportStatus,setExportStatus]=useState({busy:false,error:""});
 const exportReady=Boolean(state.ready&&state.user&&account&&!state.error);
@@ -87,8 +92,7 @@ const openPatch=(value:{name:string;className:string})=>{setPatch(value);root.cu
 
 return <div data-scroll-page="account" className="v2-account" ref={root}>
 
-<section data-page-hero="" className="hero" aria-labelledby="page-title" >{heroUrl?<PositionedImage className="main-hero-override" placement={heroPlacement} position={heroPosition} src={heroUrl} alt={heroAlt||""} aria-hidden="true" />:null}<div data-hero-copy="" className="hero-inner"><h1 id="page-title" hidden={!state.user} style={!state.user?{display:'none'}:undefined}>My SingHUB</h1>
-{state.ready&&!state.user?<EmailEntry picks={device.length>0} action={new URLSearchParams(location.search).has('perform')?'Sign in to log the song you sang at this venue.':undefined}/>:null}
+<section data-page-hero="" className="hero" aria-labelledby="page-title" >{heroUrl?<PositionedImage className="main-hero-override" placement={heroPlacement} position={heroPosition} src={heroUrl} alt={heroAlt||""} aria-hidden="true" />:null}<div data-hero-copy="" className="hero-inner"><div className="account-heading"><div><h1 id="page-title">My SingHUB</h1><p>{state.user ? "Your karaoke nights, music and progress." : "Your next night starts here."}</p></div>{state.ready&&!state.user?<button type="button" className="account-entry-link" onClick={()=>document.getElementById("account-signin")?.scrollIntoView({block:"start",behavior:"auto"})}>Sign in / Join</button>:null}</div>
 {state.user?<div className="account-settings" aria-label="Account settings"><div className="alias"><span>Karaoke alias</span><strong>{account?.alias||'Not set yet'}</strong><button data-account-action="alias" onClick={()=>setRequest('alias')}>{account?.alias?'Edit alias':'Set alias'}</button></div><button type="button" className="account-signout" disabled={signoutBusy} onClick={()=>void signOut()}>{signoutBusy?'Signing out…':'Sign out'}</button></div>:null}
 </div></section>
 <main data-page-surface="" className="surface">
@@ -107,13 +111,16 @@ return <div data-scroll-page="account" className="v2-account" ref={root}>
 </nav>
 <div className="account-view" id="plans" hidden={view!=="Plans"}>
   {state.user ? <MyUpcomingGigs userId={state.user?.id||null} /> : <section className="plan-start">
-    <p className="eyebrow">MY PLANS</p>
     <h2>Where are you singing tonight?</h2>
-    <p>Find a karaoke night, then sign in and tip a chair to keep it here.</p>
+    <p>Find a karaoke night. Tip a chair when you are planning to go.</p>
   </section>}
-  <div className="night-links">
+  <div className="night-links account-plan-actions">
     <Link href="/discover#lineup">Find karaoke tonight ↗</Link>
     <Link href="/singboard">Browse SingBOARD ↗</Link>
+  </div>
+  <div className="account-shortcuts" aria-label="Pick up where you left off">
+    <a href="#songs"><strong>Songs to sing</strong><span>Open your SingLIST</span></a>
+    <a href="#favorites"><strong>Saved places &amp; KJs</strong><span>{account ? `${account.venues.length} saved venues · ${account.follows.length} following` : device.length ? `${device.length} saved on this device` : "Keep your favorites handy"}</span></a>
   </div>
   <MyOffers key={"offers:"+(state.user?.id||"signed-out")} userId={state.user?.id||null} venues={venues} />
 </div>
@@ -149,6 +156,7 @@ return <div data-scroll-page="account" className="v2-account" ref={root}>
 <div className="account-awards" data-active={view==="Backstage"}>
   <AchievementCelebrations key={state.user?.id||"signed-out"} userId={state.user?.id||null} alias={account?.alias||"Singer"} refreshKey={account}/>
 </div>
+{state.ready&&!state.user?<section id="account-signin" className="account-entry" aria-label="Sign in or join SingHUB"><EmailEntry picks={device.length>0} action={new URLSearchParams(location.search).has("perform")?"Sign in to log the song you sang at this venue.":undefined}/></section>:null}
 </main>
 <div className="toast" role="status" aria-live="polite"></div>
 <dialog id="jacket-modal" aria-labelledby="jacket-modal-title" onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close();}} onClose={()=>setPatch(null)}><div className="modal-shell"><header className="modal-head"><strong id="jacket-modal-title">{"My Jacket"}</strong><div className="skin-switch" aria-label="Jacket material"><button data-skin="denim" className={skin === 'denim' ? 'active' : ''} onClick={()=>setSkin('denim')}>{"Denim · Free"}</button><button data-skin="neon" className={skin === 'neon' ? 'active' : ''} onClick={()=>setSkin('neon')}>{"Black Neon · Premium"}</button></div><button className="icon-button" id="close-jacket" aria-label="Close jacket" onClick={()=>{setPatch(null);root.current?.querySelector<HTMLDialogElement>('#jacket-modal')?.close();}}>{"×"}</button></header><div className="jacket-viewport"><aside className="patch-detail" id="patch-detail" hidden={patch === null}><div className="patch-detail-top"><span className="eyebrow">{"ACHIEVEMENT PATCH"}</span><button className="icon-button" id="close-patch" aria-label="Close patch details" onClick={()=>setPatch(null)}>{"×"}</button></div><div id="patch-detail-art" className={'patch-detail-art '+(patch?.className||'p1')}></div><h3 id="patch-detail-name">{patch?.name || 'Achievement patch'}</h3><p>{selectedAward?achievementLevelLabel(selectedAward.level)+" · "+(selectedRule?.howToEarn||"Previously awarded SingHUB patch."):"Tap an earned patch to see its award details."}</p>{selectedAward&&<p>{selectedAward.level>1?"First awarded "+readableAwardDate(selectedAward.awarded_at)+". Upgraded to "+achievementLevelLabel(selectedAward.level)+" on "+readableAwardDate(selectedAward.updated_at||selectedAward.awarded_at)+".":"Awarded "+readableAwardDate(selectedAward.awarded_at)+"."}{" Activity is singer-reported and not independently verified."}</p>}</aside><div className="jacket-zoom" id="jacket-zoom" style={{'--zoom':zoom} as CSSProperties}><MyJacket skin={skin} patches={patches} performanceStars={account?.performanceCount||0} onPatch={openPatch} /></div></div><footer className="modal-foot"><label htmlFor="zoom-range">{"Zoom"}</label><input id="zoom-range" type="range" min="1" max="2.4" defaultValue="1" step="0.1" onChange={event=>setZoom(Number(event.target.value))} /><span>{"Drag the slider, then scroll around the jacket."}</span><button className="button" type="button" data-account-action="export" disabled={!exportReady||exportStatus.busy} onClick={()=>root.current?.querySelector<HTMLButtonElement>("#jacket-export-portrait")?.click()}>{exportStatus.busy?"Preparing portrait…":"Export portrait"}</button>{exportStatus.error&&<p className="jacket-share-error" role="alert">{exportStatus.error}</p>}</footer></div></dialog>
