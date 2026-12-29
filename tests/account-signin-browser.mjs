@@ -18,8 +18,13 @@ try{
   const response=await page.goto(base+'/account',{waitUntil:'domcontentloaded'});
   assert.equal(response.status(),200,'account route at '+width);
   const dialog=page.locator('.email-entry');
+  assert.equal(await page.getByRole('heading',{name:'My SingHUB',exact:true}).count(),1);
+  await page.getByRole('navigation',{name:'My SingHUB sections'}).waitFor();
+
   await dialog.getByRole('heading',{name:'Sign in or join'}).waitFor();
   assert.equal(await dialog.locator('input').count(),1);
+  assert.ok(await page.locator('#plans').evaluate(node=>!!(node.compareDocumentPosition(document.getElementById('account-signin')) & Node.DOCUMENT_POSITION_FOLLOWING)),'dashboard precedes guest sign-in');
+  assert.ok(await page.getByRole('button',{name:'Sign in / Join',exact:true}).isVisible());
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'account horizontal overflow at '+width);
   assert.equal(await page.locator('.v2-account > .toast[role="status"][aria-live="polite"]').count(),1);
   const authLink=page.locator(width<=950?'nav[aria-label="Mobile navigation"] > a[href="/account"]':'header[data-app-navigation] a[aria-label="Sign in to My SingHUB"]');
@@ -84,7 +89,7 @@ try{
    assert.equal(await dialog.getByRole('button',{name:'Verify code & sign in'}).count(),0,'no code verification button');
    assert.ok(await dialog.getByRole('button',{name:'Send a new link or change email'}).isVisible(),'link recovery available');
   }
-  for(const path of ['/account?signup=1','/account?signin=1&next=%2Fvenues%2Fredwing-bar-grill']){
+  for(const path of ['/account?signup=1','/account?signin=1&next=%2Fvenues%2Fredwing-bar-grill','/account?perform=redwing-bar-grill']){
    await page.goto(base+path,{waitUntil:'domcontentloaded'});
    await dialog.getByRole('textbox',{name:'Email address'}).waitFor();
   }
