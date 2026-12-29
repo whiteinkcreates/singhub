@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 28 animated founding record (draft #663)
+
+Reworked the existing founding venue recognition page with a vinyl platter: exact canonical center artwork and six transparency-checked sourced marks, real neighborhoods, profile links, rotation with an upright venue at each stop, accessible stationary roster and pause/reduced-motion support. Name/location slugs match canonical data. No schedule, membership, partner tier or billing changes. Logo variant/permission review, exact-head checks and release approval pending.
+
 ## December 28 Steve mobile profile polish (proposed)
 
 Keep the existing direct-only /hosts/steve-conwai link and shared KJ profile. Artist profiles without approved hero imagery now use a compact editorial header instead of the default booth image and empty schedule gap, omit a missing-photo initials placeholder, show the complete introductory sentence and prioritize Beyond the Mic tracks above venue information. Approved portrait/hero assets and other host templates remain unchanged. Use Corey’s requested wording, “running the mic 5 nights a week.” Venue schedule already contains six individual Tuesday–Sunday entries; Steve’s five specific shifts require the missing day-off distinction, so no host assignment is invented. No directory or booking changes. Exact-head build, mobile/desktop review and release-controller verification pending.
