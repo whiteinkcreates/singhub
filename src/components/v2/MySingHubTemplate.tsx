@@ -59,7 +59,7 @@ useEffect(()=>{
     frame = requestAnimationFrame(()=>{
       const target = location.hash.slice(1);
       const params = new URLSearchParams(location.search);
-      if (state.ready && !state.user && ["signin","signup","authError","next","save","followHost"].some(key=>params.has(key))) {
+      if (state.ready && !state.user && ["signin","signup","authError","next","save","followHost","perform"].some(key=>params.has(key))) {
         document.getElementById("account-signin")?.scrollIntoView({block:"start"});
         return;
       }

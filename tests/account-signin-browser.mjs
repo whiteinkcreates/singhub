@@ -89,7 +89,7 @@ try{
    assert.equal(await dialog.getByRole('button',{name:'Verify code & sign in'}).count(),0,'no code verification button');
    assert.ok(await dialog.getByRole('button',{name:'Send a new link or change email'}).isVisible(),'link recovery available');
   }
-  for(const path of ['/account?signup=1','/account?signin=1&next=%2Fvenues%2Fredwing-bar-grill']){
+  for(const path of ['/account?signup=1','/account?signin=1&next=%2Fvenues%2Fredwing-bar-grill','/account?perform=redwing-bar-grill']){
    await page.goto(base+path,{waitUntil:'domcontentloaded'});
    await dialog.getByRole('textbox',{name:'Email address'}).waitFor();
   }
