@@ -10,7 +10,7 @@
 .venue-follow-control summary{list-style:none;width:max-content;max-width:100%;color:#9fcede;font-size:.72rem;cursor:pointer;font-weight:700}
 .venue-follow-control summary::-webkit-details-marker{display:none}
 .venue-follow-control summary::before{content:"⚙ ";color:#76d9e8}
-.venue-follow-preferences{position:absolute;top:calc(100% + 4px);left:0;z-index:20;width:min(295px,80vw);padding:13px;border:1px solid #4c6475;border-radius:12px;background:#111d2a;box-shadow:0 15px 35px #0008;color:#e8f6ff}
+.venue-follow-preferences{position:absolute;top:calc(100% + 4px);left:calc(-100% - 8px);z-index:20;width:min(295px,80vw);padding:13px;border:1px solid #4c6475;border-radius:12px;background:#111d2a;box-shadow:0 15px 35px #0008;color:#e8f6ff}
 .venue-follow-preferences label{display:flex;align-items:center;gap:10px;font-size:.8rem;line-height:1.4;cursor:pointer}
 .venue-follow-preferences input{width:18px;height:18px;accent-color:#f52aa6;flex:none}
 .venue-follow-preferences small{display:block;margin-top:8px;color:#b3bdca;font-size:.72rem;line-height:1.45}

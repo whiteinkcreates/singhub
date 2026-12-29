@@ -1,0 +1,13 @@
+#singlist{background:#142033;color:#fff;border:1px solid #42526a;border-radius:20px;padding:clamp(14px,3vw,26px);margin:16px 0;scroll-margin-top:100px;overflow-wrap:anywhere;min-width:0}
+#singlist h2{font-size:1.6rem;font-weight:800}
+#singlist p{color:#c8d7e9;line-height:1.5;margin:6px 0;font-size:.94rem}
+#singlist :is(form,li,[role=group]){display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:14px}
+#singlist label{flex:1 1 13rem;min-width:0;font-weight:600}
+#singlist input{display:block;width:100%;min-width:0;background:#0d1625;color:white;border:1px solid #7288a2;border-radius:10px;padding:10px;margin-top:5px;font:inherit;font-size:16px;min-height:46px}
+#singlist button{background:#24374d;color:white;border:1px solid #63788d;border-radius:24px;font-weight:700;min-height:46px;padding:8px 15px;cursor:pointer}
+#singlist [aria-pressed=true]{border-color:#ff8ed6;color:#ffbde9}
+#singlist [type=submit]{background:#74e9fd;color:#081523}
+#singlist li{justify-content:space-between;align-items:center;border-top:1px solid #415367;padding-top:8px}
+#singlist a{color:#80ecff;text-decoration:underline;padding:12px 0}
+#singlist :focus-visible{outline:3px solid #ffd4ed;outline-offset:3px}
+#singlist ul{max-height:19rem;overflow:auto;padding:7px}

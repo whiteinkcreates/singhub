@@ -1,4 +1,60 @@
 # SingHUB launch status
+
+## December 28 animated founding record (draft #663)
+
+Reworked the existing founding venue recognition page with a vinyl platter: exact canonical center artwork and six transparency-checked sourced marks, real neighborhoods, profile links, rotation with an upright venue at each stop, accessible stationary roster and pause/reduced-motion support. Name/location slugs match canonical data. No schedule, membership, partner tier or billing changes. Logo variant/permission review, exact-head checks and release approval pending.
+
+## December 28 Steve mobile profile polish (proposed)
+
+Keep the existing direct-only /hosts/steve-conwai link and shared KJ profile. Artist profiles without approved hero imagery now use a compact editorial header instead of the default booth image and empty schedule gap, omit a missing-photo initials placeholder, show the complete introductory sentence and prioritize Beyond the Mic tracks above venue information. Approved portrait/hero assets and other host templates remain unchanged. Use Corey’s requested wording, “running the mic 5 nights a week.” Venue schedule already contains six individual Tuesday–Sunday entries; Steve’s five specific shifts require the missing day-off distinction, so no host assignment is invented. No directory or booking changes. Exact-head build, mobile/desktop review and release-controller verification pending.
+
+Junkyard: owner-supplied December 28 programming draft used to update persisted enhanced profile (story, specials, weekly non-karaoke programming and NYE/New Year’s Day events; 20 specials, 9 weekly programs, 3 dated events read back). Existing media, badge status and singer signup preserved. Tentative menu launch, playoff specials and January 25 override not promoted. Canonical Events_Canonical rows 228 and 253 updated to 8 PM to close rather than fixed midnight with source notes; canonical publication remains separate.
+
+## December 28 Steve Conwai profile review
+
+Use /hosts/steve-conwai, the shared host template and Beyond the Mic. Direct link only until approval. No sitemap entry or active directory record for the review. Source is the artist's voice note, Gaslamplighter's existing venue hours, the Real Friends lineup and Apple Music 1689509073. No individual schedule assigned. After approval add a single active canonical KJ record under this same slug with confirmed shifts and approved media. The existing host route prefers that record and retains the original music section. Retire the temporary review fallback on activation or withdrawal. No artist directory.
+
+## December 28 navigation and account reconciliation
+
+Production 6c052c7 included SingLIST and the tracked Singer Tools disclosure but still used six destinations and one account stack. This follow-up removes the duplicate account chrome and restores the shared five-item bar. My SingHUB always opens the account, including for guests. The header keeps sign-in. Plans, Favorites, Songs and Backstage preserve section fragments, device lists and performance entry. Check the mobile and desktop account workflow before release. No authentication or storage policy changes.
+
+## December 28 Singer Tools interest (draft #664)
+
+The existing #premium anchor now leads to a collapsed preview. GA4 singer_tools_open fires on expansion only. Use Event count for opens and Total users for estimated distinct visitors. The account_state parameter distinguishes guest and member when configured as a GA4 event dimension. No signup, contact capture or named interest list. Production host filters remain in place. Local mock tests cover toggle state, blocked storage, preview exclusion and event parameters. Both isolated host loaders now load the real profile link parser. All 16 focused tests passed. Preview sign-in still needs a real return-path check. No auth settings changed.
+
+## December 28 profile and My SingHUB handoff (draft #664)
+
+Continue on revamp/2027-foundation. Preserve metro filters, venue IDs, intake and sign-in. The discussed Plans/Favorites/Songs/Backstage layout was absent at 03fdabc. Reuse SingList in Songs if that layout returns. GuestSongs and Recent Setlist are performance history. SingList holds songs to try and external performance bookmarks in separate browser storage per account/guest. No cloud sync, uploads, public singer sharing, profile claims or verified performance credit. Plan explicit transfer before adding account sync. Venue video support is deferred.
+
+Beyond the Mic sits below the schedule on individual host pages. Keep existing karaoke booking and claim actions. Only after host approval and editorial review, set optional host source fields beyond_the_mic_approved to yes and beyond_the_mic_json to an array like [{"role":"DJ","description":"Upcoming sets","action":"View dates","href":"https://example.org/shows"}]. Up to three public cards. Keep unapproved details out of the public source. Clear both fields on withdrawal. No source changes made. Verify source sync and approval before publishing any cards. Do not infer availability for hire from a role or a social link.
+
+Focused lint and profile-links tests passed locally. Full CI and mobile integration QA still required. Check reload, storage denial, guest/account switching, removal, existing schedule/gallery layout and a profile without cards.
+
+## December 25 national venue identity foundation
+
+The existing private source workbook now holds the initial permanent venue reference registry: 157 physical identities across 36 cities, including existing out-of-market inventory, with one duplicate legacy alias. Legacy keys and public schedules are unchanged; a nonphysical event producer remains outside the venue numbering scheme. Both sheets were read back and their labels matched. Registry validation and read-only next-ID planning are prepared on draft PR #664; no production routing, deployment or automated registry-write path is included. See [venue ID registry](venue-id-registry.md).
+
+## December 21 Central Oregon holiday verification
+
+Scoped public Oregon allowlist update: JC's venue-branded Instagram flyer supplied by Corey confirms Dec 21 karaoke at 8 PM and explicit Dec 24/25 closures; karaoke is a dated announcement, host/end time unknown. Lorin Atzen directly confirmed Capitol Dec 22–23 by email; organizer calendar supplies 8 PM–midnight, end time not separately restated. Occasional Thursdays are not Christmas Eve confirmation. SCOUT evidence recorded; no private email or contact details published. Commonwealth remains unverified. Browser assertions updated for current venue/holiday inventory and new notices. Exact-head CI, merge and deployed phone/desktop checks remain separate gates.
+
+## December 18 Oregon hero artwork
+
+Corey approved the logo-free snowy alley karaoke microphone handoff as the main `/oregon` hero. The original Santa flyover moves to the Christmas-week section (`/oregon#christmas`), including its archive; the existing scroll-over behavior, header wordmark, admin hero overrides and all venue data remain unchanged. The approved portrait asset is delivered as WebP, with a top-focused desktop composition. Source change prepared: exact-head CI, merge and deployed mobile/desktop visual verification are separate pending gates.
+
+## December 17 Central Oregon trip rollout
+
+Map PR #643 previously merged and production verified (14 address-reviewed pins; holiday dates separated from regular schedule). Today's proposed rollout adds compact private feedback intake, shareable dated notices/Story PNG, Oregon-only analytics events and campaign attribution, direct confirmation date labels, and evergreen metadata after Dec 26. No schedule or San Diego canonical edits. Exact-head CI, production verification and GA4 real-event visibility remain separate evidence gates. SCOUT run 4ef0aa16-49cf-4e20-bde6-74267bbc5ced logged new source-backed Dogwood Dec 25 closure pending review, not public.
+
+## December 16 Central Oregon beta
+
+#644 merged and visually verified on production desktop. Follow-up proposes full-viewport sticky hero, portrait mobile art direction and rising content sheet; changes remain route-scoped and require exact-head CI and production checks.
+
+Seasonal artwork selected: Santa karaoke flyover for `/oregon`. Proposed code uses the supplied WebP during the holiday period, keeps the canonical header wordmark, gives the image its full aspect ratio above mobile copy, and restores the normal fallback after December 26. Existing admin overrides retain priority. Pending exact-head CI and production visual verification; no venue data changed.
+
+#638 and #640 merged and verified on production: landing, sitemap, SingBOARD intake and all 14 venue detail routes returned HTTP 200. Oregon-specific hero slot proposed in the existing Main Page Heroes editor, using the existing SingHUB artwork as a temporary fallback until Corey selects seasonal art. Map mode is a separate next step requiring address-reviewed Central Oregon coordinates.
+
+Proposed standalone, indexable /oregon route for the Christmas 2026 trip and ongoing regional discovery. Separate dated holiday evidence from regular venue schedules. Public beta uses a reviewed allowlist; private SCOUT and San Diego canonical sync are unchanged. See [Oregon beta operations](oregon-beta.md). Release requires exact-head validation and production verification.
 ## November 18 site and automation reconciliation
 
 Audit traced repeated sync failures to the exporter dropping a verified monthly event with unknown hours, not GitHub token access. The scoped repair preserves source-backed ordinal monthly schedules and reconciles venue summaries against the current canonical workbook (118 venues / 235 events). Production browser audit also reproduced a map Retry crash after WebGL initialization failure; safe partial-layer cleanup and regression coverage are included. See [audit evidence and remaining operational findings](SITE_AUDIT_2026-11-18.md). Local release regressions, data/assets, lint and TypeScript pass; production build, CI, deployment and renewed source-parity verification must be recorded separately. Intermittent Supabase future-issued JWT media failures remain an operational finding; protected secret values were unavailable and no credential change is claimed. A live privilege audit also found two member-write RPCs exposed contrary to repository intent; explicit server-only grants and three trigger search paths were repaired through a managed migration and verified by privilege queries and refreshed advisors. All 233 sitemap URLs returned HTTP 200.
@@ -302,3 +358,50 @@ PR #381's mobile image-fit controls were never applied to the published Shopify 
 The isolated unpublished duplicate `157062922337`, **SingHUB Merch mobile fix Oct 25**, has the patched section and CSS. Phones show the full scene above the text and CTA; desktop retains its full-screen photo treatment. Normal phone sizes retain the sticky hero; short landscape layouts scroll naturally so controls stay reachable. The theme editor offers independent mobile image sizing and position. No product, price, cart, checkout or canonical venue data is changed.
 
 Shopify's connector permits theme file writes only to unpublished themes and blocks theme publishing. The live theme remains unchanged until Corey publishes the reviewed duplicate in Shopify admin. Source/preview validation and responsive screenshots are recorded in the current Merch Table fix PR; do not report a GitHub merge as a live Shopify release.
+
+
+## Oregon public inventory reconciliation, December 21, 2026
+
+Compared all 30 Central Oregon SCOUT leads with the 17 public beta profiles. The release adds Commonwealth (direct venue verification, Will Walsh Fri/Sat 10 PM–12:30 AM, no karaoke Dec 25, confirmed Dec 26), Annex Sports Bar (organizer series, Christmas Day advertised only), and Volcanic Theatre Pub (organizer-advertised Tuesdays, variable event calendar and no Dec 22 confirmation). All 20 public profiles have original, venue-specific descriptions; 20 address-matched points, including the General Duffy’s campus location with the Annex event entrance identified separately. Public descriptions draw on venue websites, local tourism/editorial listings and current organizer calendars. Non-karaoke events are separate from karaoke; Dogwood's dated Christmas closure, JC's weekly offerings and Hardtails' website end time are included. No stale or inactive lead is promoted. No primary-market, canonical, or host tables are altered. Future reconciliation must compare SCOUT evidence and public allowlist after every verification round rather than assuming confirmation publishes automatically.
+
+
+## Oregon discovery-first guide, December 21, 2026
+
+Corey flagged the public guide's excessive closure cards and verification-centric hierarchy. Existing hero artwork retained. Holiday schedule leads with today and upcoming confirmed/advertised shows, past days and schedule changes collapsed; no cancellation cards in show lists, day sharing or Story exports. Holiday date map filters show karaoke opportunities by default; explicitly opt in to see cancellations and unresolved notices. The complete regular directory and 20 venue profiles/map pins remain intact. All original evidence, sources and verified dates remain unchanged; no SCOUT, canonical San Diego, or database changes. After the holiday window, the directory takes precedence. Validation: guardrails and desktop/mobile behavior tracked in the release PR; production alias verification remains required.
+
+
+## Christmas Week Santa hero, December 21, 2026
+
+At Corey's request, moved the existing Santa flyover artwork to the top of the Christmas Week section on /oregon, at full content width and its original aspect ratio. The separately editable main Oregon alley hero and the discovery-first show schedule, collapsed cancellations, directory, profiles and data remain unchanged. Mobile and desktop browser checks verify Santa precedes the schedule and fills the section width. Production verification tracked through the release PR.
+
+## Oregon Capitol confirmation, December 22, 2026
+
+Direct host email from Lorin Atzen on December 21 supersedes previously published calendar end times: December 22 and 23 karaoke runs 8 PM until close, no karaoke December 24; no exact closing hour or venue closure inferred. Recurring Tuesday and Wednesday schedule retains occasional Thursday availability. Added host bio and public Instagram/SoundCloud links to the existing venue profile. SCOUT evidence reconciled; no other newly confirmed Oregon corrections identified. Commonwealth and JC's were already published. No unrelated market or hero changes.
+
+## Rich’s San Diego Phase 1, December 23, 2026
+
+Review branch only (`richs-phase-1-review`, draft PR #662). Owner supplied five main-room photos and confirmed Jan 7, 14, 21 karaoke. Stage nightclub-first enhanced profile, gallery, venue calendar, confirmed dates without inferring karaoke times or hosts, and a dated-event label in the editorial template. Production unchanged. Before launch: approve visual preview, reconcile the persisted venue_enhancements profile with the approved version, verify canonical dates and deploy. Karaoke/front-room photos expected in January.
+
+## Rich’s Phase 1 launch preparation, December 25, 2026
+
+Corey approved moving from review to the permanent public profile. Added official weekly nightclub hours (https://richssandiego.com/info/), public contact number, owner-confirmed event hours/admission in the dated karaoke rows, and restored the established DJ Niko spotlight independently of date-specific assignments (December 9 recap and prior host confirmation). Actual karaoke start/end times and January host assignments remain unverified. The approved profile must also be persisted in the existing venue_enhancements record after production assets deploy; no automatic 90-day billing/activation change.
+
+## 2027 discovery and device picks | December 25, 2026
+
+Draft PR #664 only. The draft incorporates the Rich’s launch work from main at 922aec3. No production release, database migration, public listing change or outreach. The header uses a 512px proportional PNG export of the supplied canonical artwork. The v37 asset directory stays unchanged. San Diego discovery and the Central Oregon beta remain separate. New community leads go through the existing listing support queue with a required source. Review is required before publication.
+
+- Guests can bookmark a result and follow a live venue or host. My picks keeps them in this browser. Signed-in singers explicitly choose whether to add those picks to their account. Duplicate records preserve existing settings. A partial import keeps the device copy for retry.
+- Local evidence from the edited routes and their dependencies: 48 passing tests, TypeScript clean, lint with no errors. Chromium mobile checks covered area choice, city tip with intercepted submit, search, bookmarks, follows, reload, removal, sign-in handoff, install help and tour. Simulated member requests covered consent, partial failure, retry, preserving opt-ins, updating notifications and re-saving. No verification emails or live account writes.
+- Release checks still needed: physical phone installation and auth return, separately authorized live data verification, partner and hotel smoke tests, full site parity and owner review. Guest song history, new identity codes and feature artwork remain separate work. A preview is not production approval.
+
+## December 26, 2026 | Singer sign-in and favorites
+
+Draft #664 builds on the venue registry commit 1d2ebba. A blue heart saves venues and a pink heart follows KJs. Venue follows and update preferences stay independent. Singer navigation opens a single email form in place, with the same entry on My SingHUB. Account imports still require consent. Local checks passed for TypeScript, lint, 54 tests including six registry tests, and simulated email request UI. Real email delivery and phone authentication remain unverified. No production release.
+
+## December 26, 2026 | Guest performance log
+Draft only. Signed-out I just sang opens a local song log at a known venue. Device songs stay in this browser, separate from account imports and stars. TypeScript, lint and nine auth/registry tests passed. Isolated Chromium component checked save, reload, removal and sign-in focus. Full local Next dev run showed saved song after reload but had chunk/router errors. Recheck on preview and phone before release. No live account writes.
+
+## December 26, 2026 | Metro search and account shortcuts
+Draft #664. The directory, discovery and Karaoke+ share scoped city matching. San Diego and San Diego Metro include the existing region. City of San Diego narrows to city only. Keep source inventories separated by market before matching. Phoenix has six initial test cities only and remains staging. No new venue identifiers or publication changes.
+Preserve /san-diego-karaoke, /karaoke-tonight-san-diego, /karaoke-near-me and /oregon. Reserve /karaoke/az/phoenix internally. No new routes or sitemap entries. Before publication review verified inventory, distinct local content, canonical links and ongoing maintenance. Keep /account private from search.
+Local checks passed for lint, TypeScript, 13 focused tests and 390px Chromium directory filtering and guest account shortcuts with a device pick. Guest song flow also passed on clean rerun after the previous local dev errors. Local media incomplete. Signed-in phone review still needed.

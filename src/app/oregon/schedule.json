@@ -1,0 +1,532 @@
+{
+  "updated": "2026-12-22",
+  "holidayStart": "2026-12-20",
+  "holidayEnd": "2026-12-26",
+  "venues": [
+    {
+      "id": "capitol",
+      "name": "The Capitol",
+      "city": "Bend",
+      "address": "190 NW Oregon Ave, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Tuesdays & Wednesdays · 8 PM to close (confirmed Dec 22–23); occasional Thursdays by availability.",
+      "host": "Lorin Atzen (Lorin @ZEN)",
+      "evidence": "venue",
+      "source": "https://visitbend.com/event/karaoke-night-at-the-capitol-with-lorin-zen/2026-12-22/",
+      "contact": "https://thecapitolbend.com/",
+      "description": "A basement music venue and nightclub in downtown Bend, with a full bar, live performances and DJ nights. Karaoke is hosted by Lorin @ZEN, a musician, producer and audio engineering graduate.",
+      "hostInstagram": "https://www.instagram.com/lorinatzen/",
+      "hostSoundCloud": "https://soundcloud.com/lorinatzen/"
+    },
+    {
+      "id": "bunk-brew",
+      "name": "Bunk+Brew",
+      "city": "Bend",
+      "address": "42 NW Hawthorne Ave, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Fridays · 7 PM–9 PM, sometimes until 10:30 PM depending on the crowd (staff confirmed Dec 19)",
+      "host": "Morgyn",
+      "evidence": "venue",
+      "source": "https://www.bunkandbrew.com/",
+      "contact": "https://www.bunkandbrew.com/",
+      "description": "A downtown Bend hostel in the historic Lucas House, with a beer garden, food carts and community events. Stop by for karaoke or make it a gathering spot during your Central Oregon visit.",
+      "otherEvents": [
+        "Wednesday, Dec. 23: DJ from 7–10 PM (newly confirmed; more details to come)",
+        "Wednesday, Dec. 23: holiday craft night previously announced; check with venue for latest details",
+        "New Year's Eve party from 7 PM"
+      ],
+      "instagram": "https://www.instagram.com/bunkandbrew/"
+    },
+    {
+      "id": "dogwood",
+      "name": "Dogwood at the Pine Shed",
+      "city": "Bend",
+      "address": "821 NE 2nd St, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Sundays · 7–10 PM",
+      "host": "Tammy Larsen",
+      "evidence": "venue",
+      "source": "https://www.dogwoodatthepineshed.com/events",
+      "contact": "https://www.dogwoodatthepineshed.com/contact",
+      "description": "Set in the historic Pine Shed in Bend’s Makers District, Dogwood pairs seasonal cocktails with resident food trucks, DJ sets and creative community events. Sunday’s Okay Karaoke is part of its weekly music lineup.",
+      "otherEvents": [
+        "Tuesday: rotating craft nights, pop-culture trivia and B-movie bingo",
+        "Friday & Saturday: Nightcap DJ series from 9 PM (check individual dates)",
+        "December 23: Christmas Vacation outdoor movie, 7–10 PM",
+        "December 24: special hours, noon–6 PM",
+        "December 25: closed"
+      ]
+    },
+    {
+      "id": "jcs",
+      "name": "JC's Bar + Grill",
+      "city": "Bend",
+      "address": "642 NW Franklin Ave, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Mondays · 8 PM",
+      "host": "",
+      "evidence": "venue",
+      "source": "https://www.jcsbend.com/menu",
+      "contact": "https://www.jcsbend.com/",
+      "instagram": "https://www.instagram.com/jcs_bar_bend/",
+      "description": "A downtown Bend bar serving burgers, wings and draft beer. Between songs, guests can play pool, shuffleboard, foosball and oversized tabletop games.",
+      "otherEvents": [
+        "Monday: free pool and all-day happy hour",
+        "Wednesday: trivia at 7 PM (Christmas-week flyer)"
+      ]
+    },
+    {
+      "id": "mj",
+      "name": "M&J Tavern",
+      "city": "Bend",
+      "address": "102 NW Greenwood Ave, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Tuesdays · 8 PM start reported by local calendar (time not directly confirmed)",
+      "host": "",
+      "evidence": "venue",
+      "source": "https://mj-tavern.com/",
+      "contact": "https://mj-tavern.com/",
+      "description": "A downtown locals’ tavern dating back to 1946, originally serving railroad and logging workers. Today it combines billiards, pub food and live music with weekly karaoke and open mic nights.",
+      "otherEvents": [
+        "Monday: industry night",
+        "Wednesday: open mic / live music",
+        "Friday & Saturday: live music",
+        "Sunday: free pool"
+      ]
+    },
+    {
+      "id": "bridge99",
+      "name": "Bridge 99 Brewery",
+      "city": "Bend",
+      "address": "63063 Layton Ave, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Saturdays · 6–9 PM (venue's Dec 19 post)",
+      "host": "DJ Jackie J / A Fine Note Karaoke Too LLC",
+      "evidence": "venue",
+      "source": "https://www.instagram.com/bridge99brewery/",
+      "contact": "https://bridge99brewery.com/events/",
+      "description": "A Bend brewery with Saturday karaoke, food and drinks. The venue welcomes families and well-behaved dogs to the show."
+    },
+    {
+      "id": "lava-lanes",
+      "name": "Lava Lanes / 300 Club",
+      "city": "Bend",
+      "address": "1555 NE Forbes Rd, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Fridays & Saturdays · 7–11 PM (staff confirmed Dec 19)",
+      "host": "Mark Spencer",
+      "evidence": "venue",
+      "source": "https://lavalanesbend.com/",
+      "contact": "https://lavalanesbend.com/contact-us/",
+      "description": "The 300 Club is the sports bar inside Lava Lanes, a family-owned bowling center. Make an evening of bowling, arcade games, food and sports viewing before weekend karaoke."
+    },
+    {
+      "id": "coreys",
+      "name": "Corey's Bar & Grill",
+      "city": "Bend",
+      "address": "928 NW Bond St, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Coreyoke · Mondays, Wednesdays, Thursdays & Sundays · 9 PM start (staff confirmed Dec 19)",
+      "host": "Rotating hosts",
+      "evidence": "venue",
+      "source": "https://www.facebook.com/coreysbendoregon",
+      "contact": "https://www.facebook.com/coreysbendoregon",
+      "description": "A classic downtown Bend neighborhood bar with breakfast, pub food and pool. Its regular late-night singalongs go by the name Coreyoke."
+    },
+    {
+      "id": "astro",
+      "name": "The Astro Lounge",
+      "city": "Bend",
+      "address": "939 NW Bond St, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Reported Tuesday trivia/karaoke · 7:30–9 PM; Wed/Thu · 9 PM–1 AM",
+      "host": "Christina (reported Wed/Thu)",
+      "evidence": "reported",
+      "source": "https://community.bendsource.com/bend/LocationEvents?oid=2176792&type=upcoming",
+      "contact": "https://www.astroloungebend.com/",
+      "description": "A downtown cocktail lounge on Bond Street with an outdoor patio, fire pits and an established nightlife scene. Its reported karaoke schedule is still awaiting direct confirmation."
+    },
+    {
+      "id": "bend-the-mic",
+      "name": "Bend The Mic",
+      "city": "Bend",
+      "address": "50 SW Bond St, Suite 3, Bend, OR",
+      "kind": "Private rooms",
+      "schedule": "Wed–Thu · 3–11 PM; Fri · 3 PM–midnight; Sat · 11 AM–midnight; Sun · 1–10 PM",
+      "host": "",
+      "evidence": "venue",
+      "source": "https://www.bendthemic.com/",
+      "contact": "https://www.bendthemic.com/",
+      "description": "A dedicated private-room karaoke lounge in the historic Box Factory. Six bookable rooms offer two microphones, adjustable lighting and a digital song library; guests can also gather at the full-service bar and lounge. All ages until 9 PM; 18+ after."
+    },
+    {
+      "id": "mcmenamins",
+      "name": "McMenamins Old St. Francis School",
+      "city": "Bend",
+      "address": "700 NW Bond St, Bend, OR",
+      "kind": "Monthly karaoke",
+      "schedule": "Monthly dates vary · next advertised Jan 1, 2027, 7–10 PM",
+      "host": "DJ Jackie J / A Fine Note Karaoke Too!",
+      "evidence": "venue",
+      "source": "https://www.mcmenamins.com/events/279796-karaoke-night",
+      "contact": "https://www.mcmenamins.com/events/279796-karaoke-night",
+      "description": "This downtown hotel occupies a former 1936 schoolhouse, with a brewery, pub, cinema, art-filled rooms and a tiled soaking pool. Karaoke is scheduled on select dates alongside its live entertainment."
+    },
+    {
+      "id": "blacksmith",
+      "name": "Blacksmith Public House",
+      "city": "Redmond",
+      "address": "308 SW Evergreen Ave, Redmond, OR",
+      "kind": "Public karaoke",
+      "schedule": "Thursdays · 6:30–9 PM",
+      "host": "DJ Chris",
+      "evidence": "venue",
+      "source": "https://www.blacksmithpublichouse.com/events",
+      "contact": "https://www.blacksmithpublichouse.com/",
+      "description": "A former blacksmith shop turned downtown Redmond gathering spot with a full bar, food cart pod and regular live music. The venue welcomes guests of all ages."
+    },
+    {
+      "id": "hardtails",
+      "name": "Hardtails Bar & Grill",
+      "city": "Sisters",
+      "address": "175 N Larch St, Sisters, OR",
+      "kind": "Public karaoke",
+      "schedule": "Fridays & Saturdays · 9–11 PM (9 PM start confirmed by staff; end time from venue website)",
+      "host": "DJ Gaby",
+      "evidence": "venue",
+      "source": "https://hardtailsdivebarandgrill.com/",
+      "contact": "https://hardtailsdivebarandgrill.com/",
+      "otherEvents": [
+        "New Year's Eve, Dec. 31: open with karaoke (hours and host to confirm)"
+      ],
+      "description": "An outlaw-country dive bar and grill in Sisters, with breakfast, burgers, pool, large-screen sports and an outdoor music space. The venue is 21+ and uses KaraFun for its weekend karaoke."
+    },
+    {
+      "id": "wetlands",
+      "name": "Wetlands Taphouse",
+      "city": "La Pine",
+      "address": "51375 Hwy 97, La Pine, OR",
+      "kind": "Public karaoke",
+      "schedule": "Thursdays · 6–9 PM",
+      "host": "Dave",
+      "evidence": "venue",
+      "source": "https://wetlandslapine.com/events/",
+      "contact": "https://wetlandslapine.com/",
+      "description": "A La Pine taphouse overlooking wetlands and the Cascade Mountains, with rotating beers, a full bar, food trucks and outdoor seating around fire pits.",
+      "otherEvents": [
+        "Tuesday: team trivia at 6 PM",
+        "Friday & Saturday: live music (check calendar)"
+      ]
+    },
+    {
+      "id": "cassitys",
+      "name": "Cassity's Bar & Grill",
+      "city": "Bend",
+      "address": "25 SW Century Dr, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Sundays · 10 PM start (staff confirmed Dec 19)",
+      "host": "DJ Ghost Girl (spelling to confirm)",
+      "evidence": "venue",
+      "source": "https://www.cassitysbar.com/",
+      "contact": "https://www.cassitysbar.com/",
+      "description": "A westside Bend neighborhood bar with pub food, cocktails, beer, sports screens, pool and a fire-pit patio.",
+      "otherEvents": [
+        "Tuesday: trivia and poker",
+        "Wednesday: Mario Kart",
+        "Thursday: DJ"
+      ]
+    },
+    {
+      "id": "commonwealth",
+      "name": "The Commonwealth Pub",
+      "city": "Bend",
+      "address": "30 SW Century Dr #100, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Fridays & Saturdays · 10 PM–12:30 AM (last call for alcohol at midnight)",
+      "host": "Will Walsh",
+      "evidence": "venue",
+      "source": "https://thecommonwealthpub.com/events/",
+      "contact": "https://thecommonwealthpub.com/",
+      "description": "A British-inspired pub on Bend’s west side with a stage built for live music, sports on multiple screens, rotating beers and the Common Cart food truck. Weekend karaoke follows the evening entertainment.",
+      "otherEvents": [
+        "Monday: singer-songwriter open mic",
+        "Live music and sports throughout the week (see venue calendar)"
+      ],
+      "instagram": "https://www.instagram.com/thecommonwealthpub/"
+    },
+    {
+      "id": "crooked-cowboy",
+      "name": "Crooked Cowboy Public House",
+      "city": "Terrebonne",
+      "address": "5165 SW Club House Rd, Crooked River Ranch, OR",
+      "kind": "Public karaoke",
+      "schedule": "Usually Fridays · 7:30–8 PM start (staff confirmed Dec 19; end time not confirmed)",
+      "host": "Skinner",
+      "evidence": "venue",
+      "source": "https://www.thecrookedcowboy.com/",
+      "contact": "https://www.thecrookedcowboy.com/find-us",
+      "description": "Formerly the Sandbagger, this casual public house at Crooked River Ranch Golf Course serves breakfast, lunch, dinner and drinks. Golfers, locals and visitors are welcome."
+    },
+    {
+      "id": "portello",
+      "name": "Portello Lounge",
+      "city": "Bend",
+      "address": "2754 NW Crossing Drive, Bend, OR",
+      "kind": "Special event karaoke",
+      "schedule": "Special events only · no recurring karaoke schedule confirmed",
+      "host": "Rachel (owner, Dec. 26 event)",
+      "evidence": "venue",
+      "source": "https://community.bendsource.com/bend/portello-lounge/Location?oid=21808524",
+      "contact": "https://portellobend.com/",
+      "description": "A locally owned NorthWest Crossing lounge serving wine, cocktails, beer and food, with music and community events.",
+      "otherEvents": [
+        "Wednesday: music bingo",
+        "Friday & Saturday: DJ / music entertainment (check individual dates)"
+      ]
+    },
+    {
+      "id": "annex",
+      "name": "The Annex Sports Bar",
+      "city": "Redmond",
+      "address": "404 SW Forest Ave, Redmond, OR",
+      "kind": "Public karaoke",
+      "schedule": "Fridays · 9 PM start (organizer’s event series; end time not stated)",
+      "host": "DJ Chuck Boogie",
+      "evidence": "organizer",
+      "source": "https://www.eventbrite.com/e/friday-night-karaoke-with-dj-chuck-boogie-tickets-2004569426115",
+      "contact": "https://generalduffys.com/theannexbar",
+      "description": "Part of the General Duffy’s entertainment complex in downtown Redmond, this indoor sports bar serves wings, burgers and drinks, with a stage and sound system for live events. The karaoke organizer specifies the Annex entrance at 413 SW Glacier Ave, on the same General Duffy’s property.",
+      "otherEvents": [
+        "Monday: wing night",
+        "Tuesday: free pool",
+        "Wednesday: ladies night with DJ McLovin’",
+        "Saturday: hip-hop dance night"
+      ]
+    },
+    {
+      "id": "volcanic",
+      "name": "Volcanic Theatre Pub",
+      "city": "Bend",
+      "address": "70 SW Century Dr, Bend, OR",
+      "kind": "Public karaoke",
+      "schedule": "Tuesdays · 7 PM to late advertised; dates and start times can vary with the concert calendar (Dec 22 not confirmed)",
+      "host": "Avalon Disko (Dec 8 special event; regular host not confirmed)",
+      "evidence": "organizer",
+      "source": "https://www.tixr.com/groups/volcanictheatre/events/karaoke-205400",
+      "contact": "https://volcanictheatre.com/contact",
+      "description": "A Century Center performance venue with a full bar and a stage for concerts, theatre, comedy and film. Karaoke events are 21+; the venue opens on scheduled event days."
+    }
+  ],
+  "holiday": [
+    {
+      "id": "cassitys-2026-12-20",
+      "venueId": "cassitys",
+      "date": "2026-12-20",
+      "time": "10 PM start",
+      "status": "confirmed",
+      "source": "https://www.cassitysbar.com/",
+      "note": "Staff confirmed Sunday karaoke during Christmas week; end time not confirmed.",
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff confirmed Sunday karaoke during Christmas week; end time not confirmed."
+    },
+    {
+      "id": "jcs-2026-12-21",
+      "venueId": "jcs",
+      "date": "2026-12-21",
+      "time": "8 PM start",
+      "status": "advertised",
+      "source": "https://www.instagram.com/jcs_bar_bend/",
+      "note": "The venue's Christmas-week Instagram flyer lists Monday karaoke at 8 PM, free pool and all-day happy hour. Host and end time not stated."
+    },
+    {
+      "id": "capitol-2026-12-22",
+      "venueId": "capitol",
+      "date": "2026-12-22",
+      "time": "8 PM to close",
+      "status": "confirmed",
+      "source": "https://visitbend.com/event/karaoke-night-at-the-capitol-with-lorin-zen/2026-12-22/",
+      "note": "Lorin Atzen directly confirmed karaoke from 8 PM until close. No exact closing time was stated.",
+      "confirmedOn": "2026-12-21",
+      "confirmation": "Direct host email on December 21, 2026 confirms 8 PM to close on December 22 and December 23."
+    },
+    {
+      "id": "capitol-2026-12-23",
+      "venueId": "capitol",
+      "date": "2026-12-23",
+      "time": "8 PM to close",
+      "status": "confirmed",
+      "source": "https://visitbend.com/event/karaoke-night-at-the-capitol-with-lorin-zen/2026-12-23/",
+      "note": "Lorin Atzen directly confirmed karaoke from 8 PM until close. No exact closing time was stated.",
+      "confirmedOn": "2026-12-21",
+      "confirmation": "Direct host email on December 21, 2026 confirms 8 PM to close on December 22 and December 23."
+    },
+    {
+      "id": "capitol-2026-12-24",
+      "venueId": "capitol",
+      "date": "2026-12-24",
+      "time": "No karaoke",
+      "status": "cancelled",
+      "source": "https://thecapitolbend.com/",
+      "note": "Lorin confirmed no karaoke on Christmas Eve. Venue closure was not stated.",
+      "confirmedOn": "2026-12-21",
+      "confirmation": "Direct host email on December 21, 2026 explicitly confirmed no Christmas Eve karaoke."
+    },
+    {
+      "id": "bunk-brew-2026-12-24",
+      "venueId": "bunk-brew",
+      "date": "2026-12-24",
+      "time": "Not confirmed",
+      "status": "conflict",
+      "source": "https://visitbend.com/event/karaoke-bunkbrew/2026-12-24/",
+      "note": "An older calendar lists Christmas Eve karaoke. Staff reported karaoke moved to Fridays on Dec. 19, and Morgyn subsequently confirmed Christmas Day only; Christmas Eve was not explicitly addressed and remains unconfirmed."
+    },
+    {
+      "id": "blacksmith-2026-12-24",
+      "venueId": "blacksmith",
+      "date": "2026-12-24",
+      "time": "Time not confirmed",
+      "status": "conflict",
+      "source": "https://www.blacksmithpublichouse.com/events",
+      "note": "Tourism calendar lists karaoke, but the venue's dated holiday calendar omits this night. Do not rely on it without direct confirmation."
+    },
+    {
+      "id": "jcs-2026-12-24",
+      "venueId": "jcs",
+      "date": "2026-12-24",
+      "time": "Closed",
+      "status": "cancelled",
+      "source": "https://www.instagram.com/jcs_bar_bend/",
+      "note": "The venue's Christmas-week flyer explicitly says closed on Christmas Eve.",
+      "confirmedOn": "2026-12-21",
+      "confirmation": "Venue-branded Christmas-week Instagram flyer screenshot supplied by Corey and reviewed December 21, 2026; explicit closure."
+    },
+    {
+      "id": "bunk-brew-2026-12-25",
+      "venueId": "bunk-brew",
+      "date": "2026-12-25",
+      "time": "7 PM regular Friday start; holiday hours not separately specified",
+      "status": "confirmed",
+      "source": "https://www.bunkandbrew.com/",
+      "note": "Morgyn confirmed Christmas Day karaoke by email on Dec. 19. Regular Friday karaoke starts at 7 PM and ends around 9–10:30 PM depending on the crowd; exact Christmas Day hours were not restated.",
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Direct email from Morgyn to SingHUB, December 19, 2026 Pacific time: confirmed Christmas Day karaoke. Exact holiday hours not stated."
+    },
+    {
+      "id": "lava-lanes-2026-12-25",
+      "venueId": "lava-lanes",
+      "date": "2026-12-25",
+      "time": "Closed",
+      "status": "cancelled",
+      "source": "https://lavalanesbend.com/",
+      "note": "Staff confirmed the venue is closed Christmas Day; no karaoke.",
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff confirmed the venue is closed Christmas Day; no karaoke."
+    },
+    {
+      "id": "crooked-cowboy-2026-12-25",
+      "venueId": "crooked-cowboy",
+      "date": "2026-12-25",
+      "time": "Closed",
+      "status": "cancelled",
+      "source": "https://www.thecrookedcowboy.com/find-us",
+      "note": "Staff reported the venue will be closed Friday during Christmas week.",
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff reported the venue will be closed Friday during Christmas week."
+    },
+    {
+      "id": "hardtails-2026-12-25",
+      "venueId": "hardtails",
+      "date": "2026-12-25",
+      "time": "Closed Christmas night",
+      "status": "cancelled",
+      "source": "https://hardtailsdivebarandgrill.com/",
+      "note": "Staff confirmed no Christmas night karaoke. Saturday Dec. 26 is not separately confirmed.",
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff confirmed no Christmas night karaoke. Saturday Dec. 26 is not separately confirmed."
+    },
+    {
+      "id": "jcs-2026-12-25",
+      "venueId": "jcs",
+      "date": "2026-12-25",
+      "time": "Closed",
+      "status": "cancelled",
+      "source": "https://www.instagram.com/jcs_bar_bend/",
+      "note": "The venue's Christmas-week flyer explicitly says closed on Christmas Day.",
+      "confirmedOn": "2026-12-21",
+      "confirmation": "Venue-branded Christmas-week Instagram flyer screenshot supplied by Corey and reviewed December 21, 2026; explicit closure."
+    },
+    {
+      "id": "commonwealth-2026-12-25",
+      "venueId": "commonwealth",
+      "date": "2026-12-25",
+      "time": "No karaoke",
+      "status": "cancelled",
+      "source": "https://thecommonwealthpub.com/events/",
+      "note": "The venue confirmed karaoke will not take place on Christmas Day. The pub itself may be open.",
+      "confirmedOn": "2026-12-21",
+      "confirmation": "Direct venue email relayed by Corey on December 21, 2026; regular Friday/Saturday hours, Christmas Day cancellation, Saturday resumption and both-night host confirmed."
+    },
+    {
+      "id": "dogwood-2026-12-25",
+      "venueId": "dogwood",
+      "date": "2026-12-25",
+      "time": "Closed",
+      "status": "cancelled",
+      "source": "https://www.dogwoodatthepineshed.com/events",
+      "note": "The venue calendar lists Dogwood closed on Christmas Day.",
+      "confirmedOn": "2026-12-21",
+      "confirmation": "Venue December event calendar explicitly lists Dogwood closed December 25."
+    },
+    {
+      "id": "annex-2026-12-25",
+      "venueId": "annex",
+      "date": "2026-12-25",
+      "time": "9 PM start",
+      "status": "advertised",
+      "source": "https://www.eventbrite.com/o/duffys-entertainment-30484375276",
+      "note": "The organizer lists Friday karaoke with DJ Chuck Boogie on December 25 at 9 PM. Not separately confirmed by venue staff; check before traveling."
+    },
+    {
+      "id": "wetlands-2026-12-25",
+      "venueId": "wetlands",
+      "date": "2026-12-25",
+      "time": "Closed",
+      "status": "cancelled",
+      "source": "https://wetlandslapine.com/events/",
+      "note": "The venue’s events page stated it is closed on Christmas Day. Christmas Eve karaoke remains unconfirmed.",
+      "confirmedOn": "2026-12-06",
+      "confirmation": "SCOUT's December 6, 2026 first-party source observation explicitly records the Christmas Day closure; Christmas Eve was not confirmed."
+    },
+    {
+      "id": "lava-lanes-2026-12-26",
+      "venueId": "lava-lanes",
+      "date": "2026-12-26",
+      "time": "7–11 PM",
+      "status": "confirmed",
+      "source": "https://lavalanesbend.com/",
+      "note": "Staff confirmed karaoke resumes Saturday, December 26.",
+      "confirmedOn": "2026-12-19",
+      "confirmation": "Corey reported direct venue staff phone verification on December 19, 2026: Staff confirmed karaoke resumes Saturday, December 26."
+    },
+    {
+      "id": "portello-2026-12-26",
+      "venueId": "portello",
+      "date": "2026-12-26",
+      "time": "7:30–9:30 PM",
+      "status": "advertised",
+      "source": "https://community.bendsource.com/bend/portello-lounge/Location?oid=21808524",
+      "note": "Sleigh What!? First karaoke party as advertised on the venue's dated flyer. Hosted by Rachel, Portello's owner. Check with venue before visiting."
+    },
+    {
+      "id": "commonwealth-2026-12-26",
+      "venueId": "commonwealth",
+      "date": "2026-12-26",
+      "time": "10 PM–12:30 AM",
+      "status": "confirmed",
+      "source": "https://thecommonwealthpub.com/events/",
+      "note": "The venue confirmed Saturday karaoke will run as usual with Will Walsh. Last call for alcohol is midnight.",
+      "confirmedOn": "2026-12-21",
+      "confirmation": "Direct venue email relayed by Corey on December 21, 2026; regular Friday/Saturday hours, Christmas Day cancellation, Saturday resumption and both-night host confirmed."
+    }
+  ]
+}

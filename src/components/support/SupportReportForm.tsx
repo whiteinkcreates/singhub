@@ -44,6 +44,8 @@ export function SupportReportForm() {
     const fd=new FormData(form);
     const details=String(fd.get("details")||"").trim();
     const contact=String(fd.get("email")||"").trim();
+    const evidenceSource=String(fd.get("evidence-source")||"").trim();
+    if(category==="listing"&&(evidenceSource.length<3||evidenceSource.length>350)){setError("Tell us how you know the listing needs changing.");return;}
     if(!quick&&details.length<15){setError("Tell us a little more about what happened (at least 15 characters).");return;}
     if(quick&&!contact){setError("Enter an email so we can help you.");return;}
     setError("");setSuccess("");setBusy(true);
@@ -55,6 +57,7 @@ export function SupportReportForm() {
       sourceLink:pagePath,
       companyWebsite:String(fd.get("company-website")||""),
       supportCategory:category,
+      ...(category==="listing"?{listingEvidenceVersion:1,evidenceSource,listingEntityType:pagePath.startsWith("/hosts/")?"host":pagePath.startsWith("/venues/")?"venue":"unspecified"}:{}),
       notes:[
         `Support category: ${labels[category]}`,
         `Affected page: ${pagePath||"Not supplied"}`,
@@ -90,8 +93,12 @@ export function SupportReportForm() {
       <label className="sm:col-span-2 text-sm font-bold text-slate-100">{quick?"Anything else we should know? (optional)":"What happened? *"}
         <textarea required={!quick} name="details" rows={5} maxLength={1200} className={input} placeholder="For example: I tapped my sign-in email, returned to SingHUB, and saw an expired link message." />
       </label>
+      {!quick&&category==="listing"&&<label className="sm:col-span-2 text-sm font-bold text-slate-100">How do you know? *
+        <input name="evidence-source" required minLength={3} maxLength={350} className={input} placeholder="The venue or KJ told me, I was there, a flyer or a link..." />
+        <span className="mt-1 block text-xs font-normal text-slate-400">Tell us where the information came from and when, if known. Personal observations are welcome; nothing is published automatically.</span>
+      </label>}
       {!quick&&<><label className="sm:col-span-2 text-sm font-bold text-slate-100">What were you trying to do? (optional)
-        <textarea name="expected" rows={2} maxLength={500} className={input} />
+        <textarea name="expected" rows={2} maxLength={category==="listing"?250:500} className={input} />
       </label>
       <label className="text-sm font-bold text-slate-100">Name (optional)<input name="name" maxLength={120} className={input}/></label></>}
       <label className="text-sm font-bold text-slate-100">{quick?"Your email *":"Email for a reply (optional)"}<input required={quick} name="email" type="email" maxLength={160} className={input}/></label>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PositionedImage } from "@/components/media/PositionedImage";
 import { HeroScrollCue } from "@/components/layout/HeroScrollCue";
 import { SINGBOARD_STICKER_ART } from "@/lib/singboardStickerArt";
@@ -83,6 +84,7 @@ export default async function SingBoardPage() {
     </section>
     <section data-page-surface="" className="sb-surface" aria-label="SingBOARD events and notices">
       <div className="sb-shell">
+        <div className="mb-4 text-right"><Link href="/oregon#singboard" className="inline-block rounded-lg border border-fuchsia-400/40 px-4 py-2 text-sm font-semibold text-fuchsia-200 hover:text-white">Central Oregon SingBOARD</Link></div>
         <LivingSingBoard initialFlyers={listings} venues={venues} hosts={hosts}/>
       </div>
     </section>

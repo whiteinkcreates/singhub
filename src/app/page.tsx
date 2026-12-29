@@ -1,6 +1,8 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
+import {MetroPicker} from '@/components/night/MetroPicker';
+import {publicGuides} from '@/lib/publicGuides';
 import {HomepageHeroImage} from '@/components/home/HomepageHeroImage';
 import {HeroScrollCue} from '@/components/layout/HeroScrollCue';
 import {getDiscoveryData} from '@/lib/v2/data';
@@ -53,18 +55,19 @@ export default async function Home({searchParams}:{searchParams:Promise<Record<s
    <HomepageHeroImage/>
    <div className="landing-hero-layout">
     <div data-hero-copy className="landing-hero-copy">
-     <p className="landing-eyebrow">SAN DIEGO KARAOKE AND MORE</p>
+     <MetroPicker guides={publicGuides(rows)}/>
      <h1 id="landing-title">Find your mic <span>tonight.</span></h1>
-     <p className="landing-deck">Find a place to sing, see what else is going on, and maybe discover your new favorite spot.</p>
-     <form action="/discover" method="get" className="landing-search">
+     <p className="landing-deck">Find karaoke near you. Save your spots and follow your favorite hosts.</p>
+     <form action="/discover#lineup" method="get" className="landing-search">
       <label htmlFor="landing-search-input" className="sr-only">Search karaoke venues, hosts or neighborhoods</label>
-      <span aria-hidden="true" className="landing-search-icon">⌕</span>
+      <span aria-hidden="true" className="landing-search-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></span>
       <input id="landing-search-input" name="q" type="search" placeholder="Venue, neighborhood or host"/>
-      <button type="submit">Find karaoke <span aria-hidden="true">↗</span></button>
+      <button type="submit">Find karaoke <span aria-hidden="true">→</span></button>
      </form>
      <div className="landing-shortcuts">
-      <Link href="/discover">Tonight &amp; This Week <span aria-hidden="true">↗</span></Link>
-      <Link href="/discover?plus=1">Karaoke<span aria-hidden="true">➕</span><span className="sr-only"> plus</span> <span aria-hidden="true">✦</span></Link>
+      <Link href="/discover#lineup">Tonight</Link>
+      <Link href="/discover?when=week#lineup">This week</Link>
+      <Link href="/discover?plus=1#lineup">Karaoke+</Link>
      </div>
     </div>
    </div>

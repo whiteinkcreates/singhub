@@ -25,6 +25,10 @@ function getVenueSlug(pathname: string) {
   return match?.[1];
 }
 
+function getOregonVenueSlug(pathname: string) {
+  return cleanPath(pathname).match(/^\/oregon\/venues\/([^/?#]+)/)?.[1];
+}
+
 function subscribeToClientMount() {
   return () => undefined;
 }
@@ -72,6 +76,9 @@ export function AnalyticsProvider() {
       trackEvent("find_karaoke_view", { source_path: pagePath });
     }
 
+    const oregonVenue = getOregonVenueSlug(pagePath);
+    if (pagePath === "/oregon") trackEvent("oregon_guide_view", {source_path:pagePath});
+    if (oregonVenue) trackEvent("oregon_venue_view", {venue_slug:oregonVenue,source_path:pagePath});
     const venueSlug = getVenueSlug(pagePath);
     if (venueSlug) {
       trackEvent("venue_profile_view", {
@@ -92,7 +99,7 @@ export function AnalyticsProvider() {
       const declaredEvent = anchor.dataset.analyticsEvent;
       const href = anchor.getAttribute("href") || "";
       const sourcePath = cleanPath(window.location.pathname);
-      const venueSlug = anchor.dataset.venueSlug || getVenueSlug(sourcePath);
+      const venueSlug = anchor.dataset.venueSlug || getOregonVenueSlug(sourcePath) || getVenueSlug(sourcePath);
 
       if (declaredEvent) {
         trackEvent(declaredEvent, {
@@ -105,6 +112,8 @@ export function AnalyticsProvider() {
       }
 
       const destinationPath = cleanPath(new URL(href, window.location.origin).pathname);
+      const oregonVenue = getOregonVenueSlug(destinationPath);
+      if (oregonVenue) { trackEvent("oregon_venue_open", {venue_slug:oregonVenue,source_path:sourcePath,market:"central-oregon"}); return; }
       const destinationVenueSlug = getVenueSlug(destinationPath);
       if (destinationVenueSlug) {
         trackEvent("venue_profile_open", {

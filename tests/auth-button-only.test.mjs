@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 
-const dialog=readFileSync("src/components/v2/AccountServiceDialog.tsx","utf8");
+const dialog=readFileSync("src/components/night/EmailEntry.tsx","utf8");
 const email=readFileSync("docs/auth-button-only-email-template.html","utf8");
 
 test("My SingHUB sign-in presents a single button-only email path",()=>{

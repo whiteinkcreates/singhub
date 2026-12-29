@@ -61,7 +61,8 @@ export function trackEvent(eventName: string, params: AnalyticsParams = {}) {
   if (typeof window === "undefined" || isAnalyticsDisabled()) return;
   initializeAnalytics();
 
-  const eventParams: AnalyticsParams = {...hotelAnalyticsContext(), page_location: analyticsLocation(window.location.href), ...params};
+  const oregon = /^\/oregon(?:\/|$)/.test(window.location.pathname) ? {market:"central-oregon"} : {};
+  const eventParams: AnalyticsParams = {...hotelAnalyticsContext(), ...oregon, page_location: analyticsLocation(window.location.href), ...params};
   const cleanParams = Object.fromEntries(
     Object.entries(eventParams).filter((entry): entry is [string, AnalyticsValue] => entry[1] !== undefined),
   );
