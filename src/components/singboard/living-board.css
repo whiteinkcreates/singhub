@@ -158,6 +158,7 @@
 .sb-poster {min-width:0;position:relative;display:flex;flex-direction:column;border:1px solid rgba(78,159,222,.68);border-radius:13px;background:linear-gradient(155deg,#121b2c,#080d18);box-shadow:0 9px 18px #0007;overflow:visible;}
 .sb-poster:hover {border-color:#ff3ecc;box-shadow:0 0 23px #ff33c622;}
 .sb-poster__media {display:block;position:relative;aspect-ratio: 1 / .88;overflow:hidden;border-radius:12px 12px 0 0;background:radial-gradient(ellipse at 25% 30%,#282039,#081225);}
+.sb-poster__media:not(.sb-poster__media--note) {aspect-ratio:3 / 4;}
 .sb-poster__media img {width:100%;height:100%;object-fit:contain;display:block;}
 .sb-poster__media--note {display:grid;place-items:center;padding:30px 13px;background:linear-gradient(160deg,#b68b65,#d8bba5 55%,#725d59);}
 .sb-poster__media--note span {display:grid;place-items:center;min-height:100%;width:90%;padding:12px;color:#201324;text-align:center;background:#eddbb8;transform:rotate(-2deg);font-family:"Permanent Marker",sans-serif;font-size:clamp(.84rem,1.85vw,1.45rem);line-height:1.25;white-space:pre-line;overflow-wrap:anywhere;overflow:hidden;clip-path:polygon(0 1%,98% 0,100% 100%,3% 99%)}

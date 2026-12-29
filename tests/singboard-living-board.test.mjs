@@ -92,3 +92,29 @@ test("public venue reads never archive SingBOARD flyers as a side effect", () =>
   assert.match(venuePage,/getActiveVenueSingBoardFlyers\(venue\.slug, venue\.venueName\)/);
   assert.doesNotMatch(venuePage,/getActiveSingBoardFlyers\(\)/);
 });
+
+
+test("uploaded artwork renders as a flyer and links from the venue calendar", () => {
+ const board=readFileSync(new URL("../src/components/singboard/LivingSingBoard.tsx",import.meta.url),"utf8");
+ const venue=readFileSync(new URL("../src/components/v2/EditorialVenueTemplate.tsx",import.meta.url),"utf8");
+ const thumbs=readFileSync(new URL("../src/components/v2/VenueFlyerLinks.tsx",import.meta.url),"utf8");
+ const event=readFileSync(new URL("../src/app/events/[id]/page.tsx",import.meta.url),"utf8");
+ assert.ok(board.includes('const posterIsImage=Boolean(post.imageUrl)'));
+ assert.ok(board.includes('Original flyer image'));
+ assert.ok(board.includes('Post-it / community note'));
+ assert.ok(venue.includes('<VenueFlyerLinks posts={flyerPosts}/>'));
+ assert.ok(venue.indexOf('<VenueFlyerLinks posts={flyerPosts}/>')>venue.indexOf('<VenueMonthlyCalendar'));
+ assert.ok(venue.includes('notePosts.map('));
+ assert.ok(thumbs.includes('post.reviewStatus==="verified"'));
+ assert.ok(thumbs.includes('object-contain'));
+ assert.ok(thumbs.includes('"/events/"+encodeURIComponent(post.id)'));
+ assert.ok(event.includes('event.imageUrl&&<img'));
+});
+
+test("SingBOARD preserves the featured-event fallback and text-only note styling", () => {
+ const board=readFileSync(new URL("../src/components/singboard/LivingSingBoard.tsx",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../src/components/singboard/living-board.css",import.meta.url),"utf8");
+ assert.ok(board.includes('filtered.find(post=>/monthly mic #001/i.test(post.title))||'));
+ assert.ok(board.includes('const notes=rest.filter(post=>!post.imageUrl)'));
+ assert.ok(css.includes('.sb-poster__media:not(.sb-poster__media--note)'));
+});
