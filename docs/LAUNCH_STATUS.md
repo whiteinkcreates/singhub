@@ -1,5 +1,11 @@
 # SingHUB launch status
 
+## December 28 Steve mobile profile polish (proposed)
+
+Keep the existing direct-only /hosts/steve-conwai link and shared KJ profile. Artist profiles without approved hero imagery now use a compact editorial header instead of the default booth image and empty schedule gap, omit a missing-photo initials placeholder, show the complete introductory sentence and prioritize Beyond the Mic tracks above venue information. Approved portrait/hero assets and other host templates remain unchanged. Use Corey’s requested wording, “running the mic 5 nights a week.” Venue schedule already contains six individual Tuesday–Sunday entries; Steve’s five specific shifts require the missing day-off distinction, so no host assignment is invented. No directory or booking changes. Exact-head build, mobile/desktop review and release-controller verification pending.
+
+Junkyard: owner-supplied December 28 programming draft used to update persisted enhanced profile (story, specials, weekly non-karaoke programming and NYE/New Year’s Day events; 20 specials, 9 weekly programs, 3 dated events read back). Existing media, badge status and singer signup preserved. Tentative menu launch, playoff specials and January 25 override not promoted. Canonical Events_Canonical rows 228 and 253 updated to 8 PM to close rather than fixed midnight with source notes; canonical publication remains separate.
+
 ## December 28 Steve Conwai profile review
 
 Use /hosts/steve-conwai, the shared host template and Beyond the Mic. Direct link only until approval. No sitemap entry or active directory record for the review. Source is the artist's voice note, Gaslamplighter's existing venue hours, the Real Friends lineup and Apple Music 1689509073. No individual schedule assigned. After approval add a single active canonical KJ record under this same slug with confirmed shifts and approved media. The existing host route prefers that record and retains the original music section. Retire the temporary review fallback on activation or withdrawal. No artist directory.
@@ -395,6 +401,7 @@ Draft only. Signed-out I just sang opens a local song log at a known venue. Devi
 Draft #664. The directory, discovery and Karaoke+ share scoped city matching. San Diego and San Diego Metro include the existing region. City of San Diego narrows to city only. Keep source inventories separated by market before matching. Phoenix has six initial test cities only and remains staging. No new venue identifiers or publication changes.
 Preserve /san-diego-karaoke, /karaoke-tonight-san-diego, /karaoke-near-me and /oregon. Reserve /karaoke/az/phoenix internally. No new routes or sitemap entries. Before publication review verified inventory, distinct local content, canonical links and ongoing maintenance. Keep /account private from search.
 Local checks passed for lint, TypeScript, 13 focused tests and 390px Chromium directory filtering and guest account shortcuts with a device pick. Guest song flow also passed on clean rerun after the previous local dev errors. Local media incomplete. Signed-in phone review still needed.
+
 
 
 ## Proposed compact My SingHUB account dashboard
