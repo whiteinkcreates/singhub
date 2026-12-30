@@ -312,3 +312,9 @@
 @media (max-width:600px) {
  .venue-editorial .ve-calendar-and-flyers .venue-flyer-links {flex:1 1 100%;}
 }
+
+/* Equal, consistently visible calendar view controls in the existing theme. */
+.venue-editorial .calendar-view-switch {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 14px;border:1px solid var(--ve-divider);border-radius:12px;background:var(--ve-surface);max-width:100%;}
+.venue-editorial .calendar-view-switch button {min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font-size:.9rem;font-weight:800;cursor:pointer;}
+.venue-editorial .calendar-view-switch button[aria-pressed="true"] {background:var(--ve-cyan);border-color:var(--ve-cyan);color:#09121c;}
+.venue-editorial .calendar-view-switch button:focus-visible {outline:2px solid var(--ve-cyan);outline-offset:2px;}

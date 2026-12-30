@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 30 venue calendar view selector (proposed)
+
+Junkyard owner Daniel England confirmed Dec 31 Boots at the Yard is canceled and resumes Jan 7; Jan 1 has regular Friday hours and no brunch. Persisted in live Supabase Dec 30 with a scoped skipDates exception and dated notice, and verified on the live week and month views. Existing partner badge, gallery and canonical karaoke remain unchanged. The existing month calendar from #530 was still functional, but hidden beneath the weekly agenda. This candidate moves explicit Week view / Month view controls above the agenda in both Basic and Enhanced themes, retains category dots and partial-calendar disclaimer, and opens the actual current month from the current week. Regression browser checks updated; exact-head CI, preview review, explicit approval and release-controller production verification pending.
+
 ## December 28 animated founding record (draft #663)
 
 Reworked the existing founding venue recognition page with a vinyl platter: exact canonical center artwork and six transparency-checked sourced marks, real neighborhoods, profile links, rotation with an upright venue at each stop, accessible stationary roster and pause/reduced-motion support. Name/location slugs match canonical data. No schedule, membership, partner tier or billing changes. Logo variant/permission review, exact-head checks and release approval pending.

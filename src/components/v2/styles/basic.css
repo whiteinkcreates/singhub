@@ -385,3 +385,9 @@
 .v2-basic .calendar-legend-item .kind-live_music { background:var(--cyan); }
 .v2-basic .calendar-legend-item .kind-game { background:var(--amber); }
 .v2-basic .calendar-legend-item .kind-community { background:#b3a1ff; }
+
+/* Equal, consistently visible calendar view controls in the existing theme. */
+.v2-basic .calendar-view-switch {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);max-width:100%;}
+.v2-basic .calendar-view-switch button {min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font-size:.9rem;font-weight:800;cursor:pointer;}
+.v2-basic .calendar-view-switch button[aria-pressed="true"] {background:var(--cyan);border-color:var(--cyan);color:#09121c;}
+.v2-basic .calendar-view-switch button:focus-visible {outline:2px solid var(--cyan);outline-offset:2px;}

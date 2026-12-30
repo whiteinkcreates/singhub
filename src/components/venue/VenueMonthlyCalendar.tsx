@@ -54,6 +54,7 @@ export function VenueMonthlyCalendar({
   const [showAll, setShowAll] = useState(false);
   const [showMonth, setShowMonth] = useState(false);
   const [weekOffset, setWeekOffset] = useState(0);
+  const weekId = useId();
   const monthId = useId();
   // Calendar arithmetic uses the venue date, never the viewer's timezone.
   const weekStart = new Date(today + "T12:00:00Z");
@@ -98,6 +99,17 @@ export function VenueMonthlyCalendar({
       <h2>{showMonth ? (partial ? "Dates on the calendar" : "Full month lineup") : "This week at " + venueName}</h2>
       {sourceUrl ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">Venue calendar ↗</a> : null}
     </div>
+    <div className="calendar-view-switch" role="group" aria-label="Calendar view">
+      <button type="button" aria-pressed={!showMonth} aria-controls={weekId} onClick={() => setShowMonth(false)}>Week view</button>
+      <button type="button" aria-pressed={showMonth} aria-controls={monthId} onClick={() => {
+        if (showMonth) return;
+        setMonth((weekOffset === 0 ? today : weekFirst).slice(0, 7));
+        setSelectedDate(null);
+        setShowAll(false);
+        setShowMonth(true);
+      }}>Month view</button>
+    </div>
+    <div id={weekId} hidden={showMonth}>
     {!showMonth && <div className="calendar-shell">
       <div className="calendar-toolbar" aria-label="Choose event week">
         <button type="button" onClick={() => setWeekOffset(value => value - 1)} aria-label="Previous week">‹</button>
@@ -113,13 +125,9 @@ export function VenueMonthlyCalendar({
         </article>)}
       </div>
     </div>}
-    <button type="button" aria-expanded={showMonth} aria-controls={monthId} onClick={() => {
-      setShowMonth(value => !value);
-      setMonth(weekFirst.slice(0, 7));
-      setSelectedDate(null);
-      setShowAll(false);
-    }}>{showMonth ? "Show this week" : partial ? "Open listed dates calendar" : "Open full month calendar"}</button>
-    {showMonth && <div className="calendar-shell" id={monthId}>
+    </div>
+    <div id={monthId} hidden={!showMonth}>
+    {showMonth && <div className="calendar-shell">
       <div className="calendar-toolbar">
         <button type="button" onClick={() => moveMonth(-1)} aria-label="Previous month">‹</button>
         <strong aria-live="polite">{monthLabel}</strong>
@@ -154,6 +162,7 @@ export function VenueMonthlyCalendar({
         </article>)}
       </div>
     </div>}
+    </div>
     <p className="calendar-disclaimer">{partial ? "Regular programs and selected special dates are shown. This is not the venue's complete event calendar. Confirm any changes or cancellations with the venue." : "Lineup and admission may change. Check with the venue before heading out."}</p>
   </section>;
 }
