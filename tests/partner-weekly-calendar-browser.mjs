@@ -6,12 +6,13 @@ if(process.argv.includes('--prepare')){
  await writeFile('src/app/weekly-calendar-qa/page.tsx',`'use client';
 import {VenueMonthlyCalendar} from '@/components/venue/VenueMonthlyCalendar';
 import '@/components/v2/styles/basic.css';
+import '@/components/v2/styles/editorialVenue.css';
 const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
 const m=Object.fromEntries(parts.map(p=>[p.type,p.value]));
 const date=m.year+'-'+m.month+'-'+m.day;
-export default function CalendarQa(){return <main className="v2-basic" style={{minHeight:'100vh',padding:12,background:'#080d17'}}>
-<VenueMonthlyCalendar venueName="Demo Partner" events={[{date,title:'Theme Karaoke',category:'karaoke',time:'8 PM'},{date,title:'Trivia Night',category:'game',time:'6 PM'}]}/>
-<VenueMonthlyCalendar venueName="Partial Partner" partial events={[]}/>
+export default function CalendarQa(){return <main style={{minHeight:'100vh',padding:12,background:'#080d17'}}>
+<div className="v2-basic"><VenueMonthlyCalendar venueName="Demo Partner" events={[{date,title:'Theme Karaoke',category:'karaoke',time:'8 PM'},{date,title:'Trivia Night',category:'game',time:'6 PM'}]}/></div>
+<div className="venue-editorial"><VenueMonthlyCalendar venueName="Partial Partner" partial events={[]}/></div>
 </main>;}`);
  process.exit(0);
 }
@@ -29,11 +30,17 @@ try{
   assert.equal(await calendar.locator('.calendar-grid').count(),0);
   assert.equal(await calendar.getByText('Theme Karaoke',{exact:true}).count(),1);
   assert.equal(await calendar.locator('.kind-trivia').count(),1,'current category classification survives');
-  await calendar.getByRole('button',{name:'Open full month calendar'}).click();
+  const controls=calendar.getByRole('group',{name:'Calendar view'});
+  assert.equal(await controls.getByRole('button',{name:'Week view'}).getAttribute('aria-pressed'),'true');
+  assert.ok(await controls.getByRole('button',{name:'Month view'}).isVisible());
+  assert.ok(await controls.evaluate(node=>node.getBoundingClientRect().bottom<=node.parentElement.querySelector('.calendar-shell').getBoundingClientRect().top),'calendar switch is above agenda');
+  await controls.getByRole('button',{name:'Month view'}).click();
   await calendar.getByRole('heading',{name:'Full month lineup'}).waitFor();
   assert.ok(await calendar.locator('.calendar-grid .calendar-day').count()>=28);
-  assert.equal(await calendar.getByRole('button',{name:'Show this week'}).getAttribute('aria-expanded'),'true');
-  await calendar.getByRole('button',{name:'Show this week'}).click();
+  assert.equal(await controls.getByRole('button',{name:'Month view'}).getAttribute('aria-pressed'),'true');
+  assert.equal(await calendar.locator('.calendar-dots .kind-karaoke').count(),1);
+  assert.equal(await calendar.locator('.calendar-dots .kind-trivia').count(),1);
+  await controls.getByRole('button',{name:'Week view'}).click();
   await calendar.getByRole('button',{name:'Next week'}).click();
   await calendar.getByText(/No dates listed for this week/).waitFor();
   await calendar.getByRole('button',{name:'Previous week'}).click();
@@ -41,7 +48,8 @@ try{
   const partial=page.getByRole('region',{name:'Partial Partner events',exact:true});
   await partial.getByRole('heading',{name:'This week at Partial Partner'}).waitFor();
   assert.match(await partial.innerText(),/not the venue's complete event calendar/);
-  await partial.getByRole('button',{name:'Open listed dates calendar'}).click();
+  assert.ok(await partial.getByRole('button',{name:'Month view'}).isVisible());
+  await partial.getByRole('button',{name:'Month view'}).click();
   assert.equal(await partial.getByRole('heading',{name:'Dates on the calendar'}).count(),1,'partial calendar never claims complete schedule');
   const ids=await page.locator('[aria-controls]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('aria-controls')));
   assert.equal(new Set(ids).size,ids.length,'separate calendar controls have unique targets');
