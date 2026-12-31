@@ -12,6 +12,7 @@ const partners = [
   { slug: "regal", name: "The Regal Bar", logo: "regal", neighborhood: "La Mesa", width: 236, height: 131 },
   { slug: "richs-san-diego", name: "Rich’s San Diego", logo: "richs", neighborhood: "Hillcrest", width: 480, height: 260 },
   { slug: "junkyard-sports-bar-grill-oceanside", name: "Junkyard Sports Bar & Grill", logo: "junkyard", neighborhood: "Oceanside", width: 640, height: 166 },
+  { slug: "jts-tavern", name: "JT’s Tavern", logo: "jts", neighborhood: "Grantville", width: 225, height: 225 },
 ] as const;
 
 export function FoundingRecord() {
@@ -25,9 +26,9 @@ export function FoundingRecord() {
             <Image src="/images/founding-partners/singhub.webp" alt="SingHUB" width={900} height={300} priority />
           </div>
           {partners.map((venue, index) => (
-            <div key={venue.slug} className={styles.slot} style={{ "--angle": `${index * 60}deg` } as CSSProperties}>
+            <div key={venue.slug} className={styles.slot} style={{ "--angle": `${index * (360 / partners.length)}deg` } as CSSProperties}>
               <Link href={`/venues/${venue.slug}`} className={styles.partner} aria-label={`${venue.name}, ${venue.neighborhood}`}>
-                <Image src={`/images/founding-partners/${venue.logo}.webp`} alt="" width={venue.width} height={venue.height} />
+                <Image src={venue.logo === "jts" ? "https://res.cloudinary.com/dy3lyejkk/image/upload/v1791347096/singhub/venues/jts-tavern/wsiz3tahc9leftozt9os.jpg" : `/images/founding-partners/${venue.logo}.webp`} alt="" width={venue.width} height={venue.height} unoptimized={venue.logo === "jts"} className={venue.logo === "jts" ? styles.jtsLogo : undefined} />
                 <span>{venue.neighborhood}</span>
               </Link>
             </div>
