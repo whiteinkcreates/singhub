@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: "Information you provide",
-    body: "When you create an account, complete a host or venue profile, submit an event, contact us, or participate in SingHUB, you may provide your email address, display name, profile information, photos, venue or event details, and messages. Public profile information that you choose to submit may be displayed to other users.",
+    body: "When you create an account, complete a host or venue profile, submit an event, contact us, leave optional site feedback, or participate in SingHUB, you may provide your email address, display name, profile information, photos, venue or event details, and messages. Site experience feedback can be submitted without an account. We only share a written feedback quote publicly if you explicitly permit it and provide a display name. Public profile information that you choose to submit may be displayed to other users.",
   },
   {
     title: "Activity and technical information",
