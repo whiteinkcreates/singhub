@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## December 30 Steve Conwai photo review
+
+Four Corey-supplied original WebP photos added to the direct-link-only Steve artist preview: portrait, outdoor editorial, DJ decks and microphone. The compact artist header uses the actual portrait at a larger size; Beyond the Mic remains above the venue information. No canonical activation, schedule, other profiles, social repost permissions or booking changes. Maintain unlisted/noindex review status. Preview, mobile/desktop review, explicit exact-head release approval and live verification pending. Preserve photos when activating the canonical host record later.
+
 ## December 28 animated founding record (draft #663)
 
 Reworked the existing founding venue recognition page with a vinyl platter: exact canonical center artwork and six transparency-checked sourced marks, real neighborhoods, profile links, rotation with an upright venue at each stop, accessible stationary roster and pause/reduced-motion support. Name/location slugs match canonical data. No schedule, membership, partner tier or billing changes. Logo variant/permission review, exact-head checks and release approval pending.

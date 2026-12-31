@@ -12,6 +12,14 @@ export const steveReview: HostProfile = {
   entityType: "individual",
   primaryAreas: ["Gaslamp Quarter", "San Diego"],
   vibeTags: [],
+  profileImageUrl: "/images/hosts/steve-conwai/portrait.webp",
+  profileImagePosition: "center",
+  gallery: [
+    {url:"/images/hosts/steve-conwai/portrait.webp", alt:"Steve Conwai in a white sweatshirt"},
+    {url:"/images/hosts/steve-conwai/outdoor.webp", alt:"Steve Conwai outdoors in a black cap"},
+    {url:"/images/hosts/steve-conwai/dj.webp", alt:"Steve Conwai at the DJ decks with headphones"},
+    {url:"/images/hosts/steve-conwai/mic.webp", alt:"Steve Conwai smiling with a microphone"},
+  ],
   bio: "Steve Conwai is a San Diego artist and DJ, running the mic 5 nights a week at Gaslamplighter. Ask him what he loves about the room and he’ll tell you about the sound system and the cocktails. He’s also been on the lineup for Real Friends at the club on Market Street.",
   schedule: {Monday:[], Tuesday:[], Wednesday:[], Thursday:[], Friday:[], Saturday:[], Sunday:[]},
 };
