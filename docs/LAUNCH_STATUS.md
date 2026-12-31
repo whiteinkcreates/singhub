@@ -1,5 +1,10 @@
 # SingHUB launch status
 
+## December 30 JT's Tavern (draft pending activation)
+
+Proposed seven-venue founding record uses JT's existing saved profile logo and verified /venues/jts-tavern route, equal 360/7 spacing, seven dwell positions, and an updated roster/metadata. The existing six remain unchanged in production. Hold release until payment, agreement acceptance and exact-head QA are confirmed. No partner badge, billing, schedule or public profile activation changes made.
+
+
 ## December 28 animated founding record (draft #663)
 
 Reworked the existing founding venue recognition page with a vinyl platter: exact canonical center artwork and six transparency-checked sourced marks, real neighborhoods, profile links, rotation with an upright venue at each stop, accessible stationary roster and pause/reduced-motion support. Name/location slugs match canonical data. No schedule, membership, partner tier or billing changes. Logo variant/permission review, exact-head checks and release approval pending.

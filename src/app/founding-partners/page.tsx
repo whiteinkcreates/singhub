@@ -4,7 +4,7 @@ import styles from "./founding.module.css";
 
 export const metadata: Metadata = {
   title: "2026 Founding Venue Partners | SingHUB",
-  description: "Meet the six founding venue partners who believed in SingHUB and helped bring San Diego’s karaoke community together.",
+  description: "Meet the seven founding venue partners who believed in SingHUB and helped bring San Diego’s karaoke community together.",
   alternates: { canonical: "/founding-partners" },
 };
 
