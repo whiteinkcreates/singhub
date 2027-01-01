@@ -49,7 +49,7 @@ export function NewYearsHolidayWarning() {
         <div className="singhub-nye-sign">
           <div className="singhub-nye-hat" aria-hidden="true">🎉</div>
           <div className="singhub-nye-holly" aria-hidden="true">✨</div>
-          <p className="singhub-nye-kicker">NEW YEAR'S EVE NOTICE</p>
+          <p className="singhub-nye-kicker">NEW YEAR&apos;S EVE NOTICE</p>
           <h2 id="singhub-nye-title">HOLIDAY HOURS<br/>MAY APPLY.<br/><strong>CALL AHEAD.</strong></h2>
           <p id="singhub-nye-description">Before you head out to sing tonight, confirm hours and karaoke with the venue.</p>
           <div className="singhub-nye-stars" aria-hidden="true">✦ ✧ ✦</div>
