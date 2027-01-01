@@ -1,0 +1,43 @@
+.singhub-nye-backdrop{
+ position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
+ padding:14px;background:rgba(5,3,18,.85);backdrop-filter:blur(9px);
+ overflow-y:auto;overscroll-behavior:contain;
+}
+.singhub-nye-modal{
+ position:relative;isolation:isolate;width:min(100%,610px);margin:auto;padding:99px 10px 12px;
+ display:flex;flex-direction:column;align-items:center;gap:20px;color:white;text-align:center;
+ filter:drop-shadow(0 0 22px rgba(248,42,206,.35));font-family:Barlow,Arial,sans-serif;
+}
+.singhub-nye-discoball{position:absolute;top:-9px;left:50%;width:180px;height:147px;transform:translateX(-50%);pointer-events:none}
+.singhub-nye-chain{position:absolute;top:-16px;left:50%;width:5px;height:44px;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#f9d8ff 0 5px,#8463b5 5px 10px);box-shadow:0 0 8px #ba9bfd}
+.singhub-nye-ball{position:absolute;top:21px;left:50%;transform:translateX(-50%);font-size:103px;line-height:1;filter:drop-shadow(0 0 14px #fb49e8);animation:singhub-nye-sway 3.6s ease-in-out infinite alternate}
+.singhub-nye-glint{position:absolute;color:#fffbf5;text-shadow:0 0 12px #ed4dff,0 0 20px #53cfff;font-size:33px;animation:singhub-nye-twinkle 1.4s ease-in-out infinite alternate}
+.singhub-nye-glint.one{top:50px;right:-4px}.singhub-nye-glint.two{bottom:5px;left:7px;animation-delay:.6s}
+.singhub-nye-sign{
+ width:100%;position:relative;padding:36px clamp(16px,5vw,45px) 26px;border:4px solid #ff71e8;border-radius:24px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(137,54,182,.35),transparent 72%),#1a092b;
+ box-shadow:0 0 0 6px rgba(255,79,200,.19),0 0 22px #ff1bb7,inset 0 0 24px rgba(255,28,167,.27);
+}
+.singhub-nye-sign:before{
+ content:"";position:absolute;inset:8px;border:4px dotted #ffde65;border-radius:15px;pointer-events:none;
+ filter:drop-shadow(0 0 6px #ffc04e);
+}
+.singhub-nye-hat,.singhub-nye-holly{position:absolute;font-size:40px;line-height:1;filter:drop-shadow(0 0 8px #ed52e4)}
+.singhub-nye-hat{top:-24px;left:-20px;transform:rotate(-18deg)}.singhub-nye-holly{right:-17px;top:-20px}
+.singhub-nye-kicker{position:relative;font-size:clamp(13px,3vw,18px);letter-spacing:.17em;font-weight:900;color:#ffd4fa;margin:0 0 15px;text-shadow:0 0 10px #f31bff}
+.singhub-nye-sign h2{position:relative;font-family:Barlow,Arial,sans-serif;font-size:clamp(35px,8.9vw,73px);line-height:1.07;letter-spacing:-.045em;font-weight:900;margin:0;text-shadow:0 3px 12px rgba(0,0,0,.6)}
+.singhub-nye-sign h2 strong{color:#ff61d7;display:inline-block;text-shadow:0 0 10px #f900a5,0 0 24px rgba(255,0,175,.6);border-bottom:4px solid #ff63db;padding:6px 0 2px}
+.singhub-nye-sign p#singhub-nye-description{position:relative;max-width:420px;margin:24px auto 0;font-size:clamp(14px,3.2vw,18px);line-height:1.45;color:#fff0fc;font-weight:600}
+.singhub-nye-stars{margin-top:12px;color:#ffdf7e;letter-spacing:3rem;font-size:21px;text-shadow:0 0 10px #fbbd36}
+.singhub-nye-dismiss{
+ cursor:pointer;min-height:58px;width:min(85%,390px);border-radius:999px;border:2px solid white;
+ background:linear-gradient(105deg,#ff18bb,#d90090);color:white;font:900 clamp(20px,5vw,28px)/1 Barlow,Arial,sans-serif;
+ box-shadow:0 0 14px #fa10c8,inset 0 2px 7px rgba(255,255,255,.3);
+ transition:transform .15s,filter .15s;
+}
+.singhub-nye-dismiss:hover,.singhub-nye-dismiss:focus-visible{transform:scale(1.035);filter:brightness(1.1);outline:3px solid #7de9ff;outline-offset:3px}
+.singhub-nye-footer{font-size:11px;letter-spacing:.14em;font-weight:800;color:#ffdbf9;margin:0}
+@keyframes singhub-nye-twinkle{to{opacity:.32;transform:scale(.72)}}
+@keyframes singhub-nye-sway{to{transform:translateX(-50%) rotate(8deg)}}
+@media(max-height:740px){.singhub-nye-modal{padding-top:72px;gap:12px}.singhub-nye-discoball{transform:translateX(-50%) scale(.7);transform-origin:top center}.singhub-nye-sign{padding-top:22px;padding-bottom:16px}.singhub-nye-kicker{margin-bottom:8px}.singhub-nye-sign p#singhub-nye-description{margin-top:12px}.singhub-nye-dismiss{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.singhub-nye-ball,.singhub-nye-glint{animation:none}}
