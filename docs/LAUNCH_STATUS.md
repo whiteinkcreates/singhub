@@ -1,5 +1,9 @@
 # SingHUB launch status
 
+## January 1 business cards
+
+Source change for /card. Before edits, /go/card1 returned the old card via Vercel (200). Preserve the tracked redirect. Four audience panels and upcoming special, no redemption or venue commitment. Verify new QR response after deployment.
+
 ## December 28 animated founding record (draft #663)
 
 Reworked the existing founding venue recognition page with a vinyl platter: exact canonical center artwork and six transparency-checked sourced marks, real neighborhoods, profile links, rotation with an upright venue at each stop, accessible stationary roster and pause/reduced-motion support. Name/location slugs match canonical data. No schedule, membership, partner tier or billing changes. Logo variant/permission review, exact-head checks and release approval pending.
