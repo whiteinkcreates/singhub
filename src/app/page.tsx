@@ -4,6 +4,7 @@ import {redirect} from 'next/navigation';
 import {MetroPicker} from '@/components/night/MetroPicker';
 import {publicGuides} from '@/lib/publicGuides';
 import {HomepageHeroImage} from '@/components/home/HomepageHeroImage';
+import {NewYearsHolidayWarning} from '@/components/home/NewYearsHolidayWarning';
 import {HeroScrollCue} from '@/components/layout/HeroScrollCue';
 import {getDiscoveryData} from '@/lib/v2/data';
 import {getHostMediaSettings} from '@/lib/hostMedia.server';
@@ -51,6 +52,7 @@ export default async function Home({searchParams}:{searchParams:Promise<Record<s
  const featureImage=spotlight?.image||'/images/backyard/live-music.webp';
 
  return <main data-scroll-page="landing" className="singhub-landing">
+  <NewYearsHolidayWarning/>
   <section data-page-hero className="landing-hero" aria-labelledby="landing-title">
    <HomepageHeroImage/>
    <div className="landing-hero-layout">
